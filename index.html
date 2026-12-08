@@ -710,7 +710,7 @@ body.no-scroll{overflow:hidden}
    겨울방학 특강 (2026-12-08 추가)
    ========================================================= */
 .section--winter{background:var(--paper);border-bottom:1px solid var(--line)}
-.winter__lead{max-width:660px}
+.winter__lead{max-width:700px}
 .winter__cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .winter__cta .btn{min-height:50px}
 .winter__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
@@ -728,11 +728,11 @@ body.no-scroll{overflow:hidden}
 .wtime__head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 28px;margin-bottom:16px}
 .wtime__t{font-family:var(--serif);font-size:clamp(20px,2vw,24px);font-weight:700;letter-spacing:-.03em;line-height:1.4}
 .wtime__d{font-size:13.5px;color:var(--ink-mute);font-weight:300;line-height:1.7}
-.wtime__btn{display:block;width:100%;max-width:860px;margin:0 auto;padding:0;border:1px solid var(--line-strong);
+.wtime__btn{display:block;width:100%;max-width:960px;margin:0 auto;padding:0;border:1px solid var(--line-strong);
   background:#fff;border-radius:2px;overflow:hidden;cursor:zoom-in;transition:border-color .25s var(--ease)}
 .wtime__btn:hover{border-color:var(--gold)}
 .wtime__btn img{width:100%;height:auto;display:block}
-.wtime__cap{max-width:860px;margin:12px auto 0;font-size:12.5px;line-height:1.75;color:var(--ink-mute);font-weight:300;text-align:center}
+.wtime__cap{max-width:960px;margin:12px auto 0;font-size:12.5px;line-height:1.75;color:var(--ink-mute);font-weight:300;text-align:center}
 .wtime__cap a{color:var(--gold-deep);border-bottom:1px solid rgba(138,106,36,.35)}
 .wtime__cap a:hover{color:var(--navy);border-color:var(--gold)}
 
@@ -769,6 +769,10 @@ body.no-scroll{overflow:hidden}
 .lightbox__cap{max-width:1100px;margin:14px auto 0;font-size:12.5px;line-height:1.8;color:#a9b3c6;font-weight:300;text-align:center}
 .lightbox__cap a{color:var(--gold);border-bottom:1px solid rgba(201,162,90,.5)}
 
+@media (max-width:1180px){
+  .nav{gap:18px;font-size:13px}
+  .header__call{padding:10px 14px;font-size:12.5px}
+}
 @media (max-width:1080px){
   .winter__grid{grid-template-columns:1fr 1fr}
   .wcard:last-child{grid-column:span 2}
@@ -1070,7 +1074,7 @@ body.no-scroll{overflow:hidden}
         <h3 class="wcard__t">고등 수학</h3>
         <p class="wcard__who">정대원 선생님 <span>영재고 · KAIST 출신 · 예비고1 ~ 예비고3</span></p>
         <ul class="wcard__list">
-          <li><b>예비고1 공통수학1 첫 내신 대배반</b>월·수 10:00~12:00</li>
+          <li><b>예비고1 공통수학1 첫 내신 대비반</b>월·수 10:00~12:00</li>
           <li><b>공통수학1·2 실전 문풀 완성반</b>월·수 12:00~14:00</li>
           <li><b>예비고2 대수 1등급 · 미적분 1회독</b>화·금 10:00~14:00</li>
           <li><b>예비고3 미적분 심화 + 수리논술 입문반</b>일 19:00~22:00</li>
