@@ -786,8 +786,11 @@ body.no-scroll{overflow:hidden}
 }
 @media (max-width:640px){
   .winter__cta .btn{flex:1 1 100%}
-  .hero__promo{margin:-6px 0 26px;padding:11px 15px;gap:10px;font-size:13px;width:100%;justify-content:space-between}
-  .hero__promo-k{font-size:10px}
+  .hero__promo{margin:-6px 0 26px;padding:12px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;
+    grid-template-areas:"k a" "t a";gap:2px 12px;align-items:center;text-align:left;width:100%}
+  .hero__promo-k{grid-area:k;font-size:10.5px}
+  .hero__promo span:nth-child(2){grid-area:t;font-size:13.5px;line-height:1.55;font-weight:500}
+  .hero__promo .ar{grid-area:a;font-size:16px}
   .winter__foot .btn{width:100%}
   .wcard{padding:24px 20px 20px}
   .lightbox{padding:60px 8px 16px}
@@ -1093,7 +1096,7 @@ body.no-scroll{overflow:hidden}
              alt="2026-2027 겨울방학 특강 시간표 — 영어(김규태 대표원장) 문법·쓰기 완성반·남고 여고 1학년 내신 기출 체험반·1:1 인텐시브 클리닉반, 수학(곽미화 대표원장) 2×2 더블 부스터반, 고등 수학(정대원 선생님) 예비고1~예비고3 반별 요일·시간·기간·수강료">
       </button>
       <figcaption class="wtime__cap">
-        이미지를 누르면 크게 볼 수 있습니다.
+        이미지를 누르면 크게 볼 수 있습니다.<br class="br-m">
         <a href="assets/winter-special-2026-2027-full.webp" target="_blank" rel="noopener">큰 이미지 새 창에서 열기</a>
       </figcaption>
     </figure>
@@ -1101,7 +1104,7 @@ body.no-scroll{overflow:hidden}
     <div class="wnotes reveal">
       <div><b>정원 6명</b>모든 반 소수정예 · 선착순 마감</div>
       <div><b>설 연휴 휴강</b>2/7(일)~2/9(화) 공통 휴강</div>
-      <div><b>문의</b><a href="tel:032-710-0870">032-710-0870</a> · 송도 닥터플러스몰 A동 A222호</div>
+      <div><b>문의</b><a href="tel:032-710-0870">032-710-0870</a><span class="dotsep"> · </span><br class="br-m">송도 닥터플러스몰 A동 A222호</div>
     </div>
 
     <div class="winter__foot reveal">
