@@ -8,7 +8,7 @@
 
 <title>더퍼스트영어수학학원 | 인천 송도 초5~고3 영어·수학, 반 정원 6명</title>
 <meta name="description" content="인천 송도 3공구 닥터플러스몰 A동 A222호. 초5~고3 영어·수학, 반 정원 6명, 두 대표원장 직강. 영어 GW-6·5단계 완전학습, 수학 1:1 TOMA, 고등 수학 정대원T 월·수 공통수학·대수와 금요일 곽미화 대표원장 개별진도. 상담 032-710-0870.">
-<meta name="keywords" content="송도 영어수학학원, 더퍼스트영어수학학원, 송도 초5 고3 학원, 송도 소수정예 학원, 닥터플러스몰 학원, 예송중 내신, 현송중 내신, 해송중 내신, 연송고 내신, 신송고 내신, 대건고 내신, 박문여고 내신, 해송고 내신, 옥련여고 내신, GW-6, NELT, TOMA, 매쓰홀릭, 정대원 수학, 고등 공통수학, 대수">
+<meta name="keywords" content="송도 영어수학학원, 더퍼스트영어수학학원, 송도 초5 고3 학원, 송도 소수정예 학원, 닥터플러스몰 학원, 예송중 내신, 현송중 내신, 해송중 내신, 연송고 내신, 신송고 내신, 대건고 내신, 박문여고 내신, 해송고 내신, 옥련여고 내신, GW-6, NELT, TOMA, 매쓰홀릭, 정대원 수학, 고등 공통수학, 대수, 2026-2027 겨울방학 특강, 송도 겨울특강, 예비중1, 예비고1">
 <meta name="author" content="더퍼스트영어수학학원">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="geo.region" content="KR-28">
@@ -110,6 +110,16 @@
         "@type": "Service",
         "name": "고등 수학 (정대원T 월·수 · 곽미화 대표원장 금)",
         "description": "정대원 선생님이 월·수요일에 공통수학과 대수 과정을, 곽미화 대표원장이 금요일에 개별진도로 함께 지도합니다. 반 정원 6명."
+      }
+    },
+    {
+      "@type": "Offer",
+      "availabilityStarts": "2027-01-03",
+      "availabilityEnds": "2027-02-28",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "2026-2027 겨울방학 특강 (반 정원 6명)",
+        "description": "영어 김규태 대표원장 — 예비중1~예비고1 문법·쓰기 완성반(월·수), 송도 남고·여고 1학년 내신 기출 체험반(화·목), 1:1 인텐시브 클리닉반(금), 12:00~14:00. 수학 곽미화 대표원장 — 초5~고등 1:1 맞춤 개별진도 2×2 더블 부스터반(월·목 / 수·금), 12:00~14:00. 고등 수학 정대원 선생님(영재고·KAIST) — 예비고1 공통수학1 내신·실전 문풀(월·수), 예비고2 대수·미적분(화·금), 예비고3 미적분 심화·수리논술 입문(일). 모든 반 정원 6명 선착순 마감, 설 연휴 2/7~2/9 공통 휴강. 문의 032-710-0870."
       }
     }
   ]
@@ -697,6 +707,89 @@ body.no-scroll{overflow:hidden}
 }
 
 /* =========================================================
+   겨울방학 특강 (2026-12-08 추가)
+   ========================================================= */
+.section--winter{background:var(--paper);border-bottom:1px solid var(--line)}
+.winter__lead{max-width:660px}
+.winter__cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.winter__cta .btn{min-height:50px}
+.winter__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.wcard{background:#fff;border:1px solid var(--line);padding:28px 26px 24px;display:flex;flex-direction:column}
+.wcard__k{font-family:var(--latin);font-size:12.5px;letter-spacing:.2em;color:var(--gold-deep);font-weight:600;text-transform:uppercase}
+.wcard__t{font-family:var(--serif);font-size:23px;font-weight:700;letter-spacing:-.03em;margin:8px 0 4px;line-height:1.3}
+.wcard__who{font-size:14px;font-weight:700;color:var(--navy);letter-spacing:-.01em;line-height:1.6}
+.wcard__who span{display:block;font-size:12.5px;font-weight:500;color:var(--ink-mute);letter-spacing:.01em;margin-top:3px}
+.wcard__list{margin-top:16px;border-top:1px solid var(--line)}
+.wcard__list li{border-bottom:1px solid var(--line);padding:11px 0 12px;font-size:13px;line-height:1.6;color:var(--ink-mute);font-weight:300}
+.wcard__list li:last-child{border-bottom:0;padding-bottom:0}
+.wcard__list b{display:block;font-size:14px;font-weight:700;color:var(--navy);letter-spacing:-.01em;margin-bottom:2px}
+
+.wtime{margin-top:clamp(40px,4.6vw,60px)}
+.wtime__head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 28px;margin-bottom:16px}
+.wtime__t{font-family:var(--serif);font-size:clamp(20px,2vw,24px);font-weight:700;letter-spacing:-.03em;line-height:1.4}
+.wtime__d{font-size:13.5px;color:var(--ink-mute);font-weight:300;line-height:1.7}
+.wtime__btn{display:block;width:100%;max-width:860px;margin:0 auto;padding:0;border:1px solid var(--line-strong);
+  background:#fff;border-radius:2px;overflow:hidden;cursor:zoom-in;transition:border-color .25s var(--ease)}
+.wtime__btn:hover{border-color:var(--gold)}
+.wtime__btn img{width:100%;height:auto;display:block}
+.wtime__cap{max-width:860px;margin:12px auto 0;font-size:12.5px;line-height:1.75;color:var(--ink-mute);font-weight:300;text-align:center}
+.wtime__cap a{color:var(--gold-deep);border-bottom:1px solid rgba(138,106,36,.35)}
+.wtime__cap a:hover{color:var(--navy);border-color:var(--gold)}
+
+.wnotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:clamp(30px,3.6vw,44px);
+  border-top:1px solid var(--line-strong);padding-top:24px}
+.wnotes div{font-size:14px;line-height:1.7;color:var(--ink-soft);font-weight:300}
+.wnotes b{display:block;font-size:12.5px;letter-spacing:.04em;color:var(--gold-deep);font-weight:700;margin-bottom:4px}
+.wnotes a{border-bottom:1px solid rgba(138,106,36,.35)}
+.wnotes a:hover{color:var(--gold-deep);border-color:var(--gold)}
+.winter__foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;margin-top:clamp(30px,3.6vw,44px)}
+.winter__foot p{font-size:14px;line-height:1.75;color:var(--ink-soft);font-weight:300;max-width:620px}
+
+/* 히어로 특강 배너 */
+.hero__promo{display:inline-flex;align-items:center;gap:14px;margin:-12px 0 30px;padding:12px 20px;
+  border:1px solid rgba(201,162,90,.5);border-radius:2px;color:#fff;font-size:14px;font-weight:500;letter-spacing:-.01em;
+  transition:background .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease)}
+.hero__promo:hover{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+.hero__promo-k{font-family:var(--latin);font-size:11px;letter-spacing:.22em;color:var(--gold);font-weight:600;white-space:nowrap}
+.hero__promo:hover .hero__promo-k{color:var(--navy)}
+.hero__promo .ar{font-family:var(--latin);font-size:15px;line-height:1}
+.nav a.nav-live{color:var(--gold)}
+.nav a.nav-live:hover{color:#fff}
+
+/* 시간표 크게 보기 */
+.lightbox{position:fixed;inset:0;z-index:160;background:rgba(8,18,42,.94);display:block;
+  padding:56px 16px 24px;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pinch-zoom;
+  opacity:0;visibility:hidden;transition:opacity .25s var(--ease),visibility .25s}
+.lightbox.is-open{opacity:1;visibility:visible}
+.lightbox img{width:100%;max-width:1100px;height:auto;display:block;margin:0 auto;background:#fff}
+.lightbox__close{position:fixed;top:12px;right:12px;width:44px;height:44px;border:1px solid rgba(201,162,90,.55);
+  background:rgba(9,20,41,.9);color:var(--gold);border-radius:2px;display:flex;align-items:center;justify-content:center}
+.lightbox__close svg{width:18px;height:18px}
+.lightbox__close:hover{background:var(--gold);color:var(--navy)}
+.lightbox__cap{max-width:1100px;margin:14px auto 0;font-size:12.5px;line-height:1.8;color:#a9b3c6;font-weight:300;text-align:center}
+.lightbox__cap a{color:var(--gold);border-bottom:1px solid rgba(201,162,90,.5)}
+
+@media (max-width:1080px){
+  .winter__grid{grid-template-columns:1fr 1fr}
+  .wcard:last-child{grid-column:span 2}
+}
+@media (max-width:980px){
+  .winter__grid{grid-template-columns:1fr}
+  .wcard:last-child{grid-column:auto}
+  .wnotes{grid-template-columns:1fr;gap:14px}
+  .wnotes div{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;align-items:baseline}
+  .wnotes b{margin-bottom:0}
+}
+@media (max-width:640px){
+  .winter__cta .btn{flex:1 1 100%}
+  .hero__promo{margin:-6px 0 26px;padding:11px 15px;gap:10px;font-size:13px;width:100%;justify-content:space-between}
+  .hero__promo-k{font-size:10px}
+  .winter__foot .btn{width:100%}
+  .wcard{padding:24px 20px 20px}
+  .lightbox{padding:60px 8px 16px}
+}
+
+/* =========================================================
    반응형
    ========================================================= */
 @media (max-width:1080px){
@@ -812,6 +905,7 @@ body.no-scroll{overflow:hidden}
     </a>
 
     <nav class="nav" aria-label="주요 메뉴">
+      <a class="nav-live" href="#winter">겨울특강</a>
       <a href="#about">학원 소개</a>
       <a href="#program">수업 프로그램</a>
       <a href="#reels">릴스·블로그</a>
@@ -837,6 +931,7 @@ body.no-scroll{overflow:hidden}
 <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="메뉴">
   <p class="drawer__eyebrow">THE FIRST · SONGDO</p>
   <nav aria-label="모바일 메뉴">
+    <a href="#winter">겨울특강<i>W</i></a>
     <a href="#about">학원 소개<i>I</i></a>
     <a href="#program">수업 프로그램<i>II</i></a>
     <a href="#reels">릴스·블로그<i>III</i></a>
@@ -872,6 +967,11 @@ body.no-scroll{overflow:hidden}
           성적이 오르는 곳, 결과로 증명합니다.<br>
           <strong>초5~고3 영어·수학 · 반 정원 6명</strong><span class="dotsep"> · </span><br class="br-m"><span class="lead2">두 대표원장 직강</span>
         </p>
+        <a class="hero__promo" href="#winter">
+          <span class="hero__promo-k">2026-2027 WINTER</span>
+          <span>겨울방학 특강 시간표 · 정원 6명 선착순</span>
+          <span class="ar" aria-hidden="true">→</span>
+        </a>
         <div class="hero__actions">
           <a class="btn btn--gold" href="#contact">입학 상담 신청</a>
           <a class="btn btn--ghost" href="https://booking.naver.com/booking/13/bizes/1482868" target="_blank" rel="noopener">
@@ -919,6 +1019,90 @@ body.no-scroll{overflow:hidden}
       <div class="hero__fact"><b>정원 6명</b><span>반별 소수정예</span></div>
       <div class="hero__fact"><b>GW-6 · 5단계 완전학습</b><span>NELT(전국단위 영어실력평가)</span></div>
       <div class="hero__fact"><b>1:1 맞춤 클리닉</b><span>TOMA(전국단위 수학경시)</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 겨울방학 특강 (2026-2027) ==================== -->
+<section class="section section--winter" id="winter" aria-labelledby="winterTitle">
+  <div class="wrap">
+    <div class="section-head" style="margin-bottom:clamp(30px,3.8vw,46px)">
+      <div class="section-head__label"><span>Winter 2026–27</span><i aria-hidden="true"></i></div>
+      <div>
+        <h2 class="h2" id="winterTitle">2026-2027 겨울방학 특강</h2>
+        <p class="lead winter__lead" style="margin-top:18px">
+          과목별 대표원장(영어 김규태 · 수학 곽미화)과 영재고·KAIST 출신 정대원 선생님이 직접 지도하는 반 정원 6명 특강입니다.
+          반마다 개강일과 요일·시간·기간이 다르니, 아래 시간표에서 반별 수강료까지 함께 확인해 주세요.
+        </p>
+        <div class="winter__cta">
+          <a class="btn btn--gold" href="#contact">특강 상담 신청</a>
+          <a class="btn btn--line" href="tel:032-710-0870">전화 문의 032-710-0870</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="winter__grid reveal">
+      <article class="wcard">
+        <p class="wcard__k">01 · English</p>
+        <h3 class="wcard__t">영어</h3>
+        <p class="wcard__who">김규태(고디) 대표원장 <span>예비중1 ~ 예비고1</span></p>
+        <ul class="wcard__list">
+          <li><b>문법·쓰기 완성반</b>월·수 12:00~14:00 · 6~7회</li>
+          <li><b>송도 남고 1학년 내신 기출 체험반</b>화 12:00~14:00 · 7회</li>
+          <li><b>송도 여고 1학년 내신 기출 체험반</b>목 12:00~14:00 · 8회</li>
+          <li><b>1:1 인텐시브 클리닉반</b>금 12:00~14:00 · 기초·재시험·오답 집중</li>
+        </ul>
+      </article>
+
+      <article class="wcard">
+        <p class="wcard__k">02 · Math</p>
+        <h3 class="wcard__t">수학</h3>
+        <p class="wcard__who">곽미화 대표원장 <span>초5 ~ 고등</span></p>
+        <ul class="wcard__list">
+          <li><b>2×2 더블 부스터반</b>월·목 / 수·금 12:00~14:00</li>
+          <li><b>1:1 맞춤 개별진도</b>학생마다 진도·교재·과제를 따로 잡습니다</li>
+          <li><b>특강 기간</b>1월 11일 ~ 2월 26일 · 13~14회</li>
+        </ul>
+      </article>
+
+      <article class="wcard">
+        <p class="wcard__k">03 · High School Math</p>
+        <h3 class="wcard__t">고등 수학</h3>
+        <p class="wcard__who">정대원 선생님 <span>영재고 · KAIST 출신 · 예비고1 ~ 예비고3</span></p>
+        <ul class="wcard__list">
+          <li><b>예비고1 공통수학1 첫 내신 대배반</b>월·수 10:00~12:00</li>
+          <li><b>공통수학1·2 실전 문풀 완성반</b>월·수 12:00~14:00</li>
+          <li><b>예비고2 대수 1등급 · 미적분 1회독</b>화·금 10:00~14:00</li>
+          <li><b>예비고3 미적분 심화 + 수리논술 입문반</b>일 19:00~22:00</li>
+        </ul>
+      </article>
+    </div>
+
+    <figure class="wtime reveal">
+      <div class="wtime__head">
+        <p class="wtime__t">요일별 시간 · 기간 · 수강료</p>
+        <p class="wtime__d">휴대폰에서는 이미지를 눌러 크게 본 뒤 확대해 주세요.</p>
+      </div>
+      <button class="wtime__btn" id="winterZoom" type="button" aria-label="2026-2027 겨울방학 특강 시간표 크게 보기">
+        <img src="assets/winter-special-2026-2027-1200.webp" width="1200" height="1697"
+             loading="lazy" decoding="async"
+             alt="2026-2027 겨울방학 특강 시간표 — 영어(김규태 대표원장) 문법·쓰기 완성반·남고 여고 1학년 내신 기출 체험반·1:1 인텐시브 클리닉반, 수학(곽미화 대표원장) 2×2 더블 부스터반, 고등 수학(정대원 선생님) 예비고1~예비고3 반별 요일·시간·기간·수강료">
+      </button>
+      <figcaption class="wtime__cap">
+        이미지를 누르면 크게 볼 수 있습니다.
+        <a href="assets/winter-special-2026-2027-full.webp" target="_blank" rel="noopener">큰 이미지 새 창에서 열기</a>
+      </figcaption>
+    </figure>
+
+    <div class="wnotes reveal">
+      <div><b>정원 6명</b>모든 반 소수정예 · 선착순 마감</div>
+      <div><b>설 연휴 휴강</b>2/7(일)~2/9(화) 공통 휴강</div>
+      <div><b>문의</b><a href="tel:032-710-0870">032-710-0870</a> · 송도 닥터플러스몰 A동 A222호</div>
+    </div>
+
+    <div class="winter__foot reveal">
+      <p>자리가 남은 반은 선착순으로 마감됩니다. 반 선택이나 시간 조율이 필요하면 학원으로 연락 주세요.</p>
+      <a class="btn btn--gold" href="#contact">특강 상담 신청</a>
     </div>
   </div>
 </section>
@@ -1749,6 +1933,17 @@ body.no-scroll{overflow:hidden}
   </div>
 </div>
 
+<div class="lightbox" id="winterLightbox" aria-hidden="true">
+  <button class="lightbox__close" id="lightboxClose" type="button" aria-label="시간표 닫기">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>
+  </button>
+  <img src="assets/winter-special-2026-2027-full.webp" width="1860" height="2631"
+       alt="2026-2027 겨울방학 특강 시간표 전체 — 반별 요일·시간·기간·대상·수강료">
+  <p class="lightbox__cap">
+    손가락으로 모아서 확대하거나, <a href="assets/winter-special-2026-2027-full.webp" target="_blank" rel="noopener">큰 이미지 새 창에서 열기</a>를 눌러 주세요.
+  </p>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -2014,6 +2209,36 @@ body.no-scroll{overflow:hidden}
       document.body.removeChild(ta);
       return ok;
     } catch(err){ return false; }
+  }
+
+  /* ---------- 7-1. 겨울특강 시간표 크게 보기 ---------- */
+  var winterZoom = $('#winterZoom');
+  var lightbox = $('#winterLightbox');
+  if (winterZoom && lightbox){
+    var lbClose = $('#lightboxClose');
+    var lbLast = null;
+    var openLightbox = function(){
+      lbLast = document.activeElement;
+      lightbox.classList.add('is-open');
+      lightbox.setAttribute('aria-hidden', 'false');
+      lightbox.scrollTop = 0;
+      document.body.classList.add('no-scroll');
+      window.setTimeout(function(){ lbClose.focus(); }, 120);
+    };
+    var closeLightbox = function(){
+      lightbox.classList.remove('is-open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('no-scroll');
+      if (lbLast && lbLast.focus) lbLast.focus();
+    };
+    winterZoom.addEventListener('click', openLightbox);
+    lbClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', function(e){
+      if (e.target === lightbox || e.target === lightbox.querySelector('img')) closeLightbox();
+    });
+    window.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && lightbox.classList.contains('is-open')) closeLightbox();
+    });
   }
 
   /* ---------- 8. 기타 ---------- */
