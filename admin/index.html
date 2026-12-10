@@ -801,6 +801,9 @@ async function bootData(){
 }
 function errText(e){
   var m = (e && e.message) || '';
+  var body = (e && e.body) || '';
+  if (/storageQuotaExceeded|quotaExceeded|storage quota/i.test(body + ' ' + m))
+    return '구글 드라이브 저장 공간이 가득 찼습니다(용량 초과). 드라이브에서 파일을 정리한 뒤 ‘다시 시도’를 눌러 주세요.';
   if (/^drive_http_401/.test(m)) return '로그인이 만료되었습니다. 다시 로그인해 주세요.';
   if (/^drive_http_403/.test(m)) return '이 계정에는 드라이브 접근 권한이 없습니다.';
   if (/^drive_http_404/.test(m)) return '드라이브 파일을 찾지 못했습니다.';
