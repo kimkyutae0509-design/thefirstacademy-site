@@ -1,0 +1,1144 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0c1a33">
+<meta name="format-detection" content="telephone=no">
+<title>진학관리 — 더퍼스트영어수학학원 (원장 전용)</title>
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/logo-touch-180.png">
+<link rel="apple-touch-icon" href="/assets/logo-touch-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@500;700&display=swap">
+<style>
+:root{
+  --navy:#0c1a33;--navy-deep:#08122a;--navy-soft:#14243f;--navy-line:#22345a;
+  --gold:#c9a25a;--gold-deep:#8a6a24;--gold-soft:#e6d3a8;
+  --paper:#fbfaf7;--sand:#f3f1eb;--line:#e4e1d8;--line-strong:#cfcab9;
+  --ink:#0f1b33;--ink-soft:#48536b;--ink-mute:#6b7286;
+  --green:#1f6b4f;--green-soft:#e7f1ec;
+  --red:#a4402f;--red-soft:#f8ece8;
+  --serif:'Noto Serif KR','Nanum Myeongjo',serif;
+  --sans:'Noto Sans KR','Pretendard','Apple SD Gothic Neo','Malgun Gothic',-apple-system,BlinkMacSystemFont,sans-serif;
+  --wrap:1180px;--pad:24px;--header-h:64px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:400;font-size:15px;line-height:1.7;letter-spacing:-.2px;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0}
+ul{padding:0;list-style:none}
+[hidden]{display:none!important}
+button{font-family:inherit;font-size:inherit;cursor:pointer;color:inherit}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:2px}
+::selection{background:var(--gold);color:var(--navy)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* header */
+.top{position:sticky;top:0;z-index:60;background:var(--navy);color:#fff;border-bottom:1px solid var(--navy-line)}
+.top__in{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad);height:var(--header-h);display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand__mark{width:30px;height:30px;border:1px solid var(--gold);border-radius:2px;display:grid;place-items:center;font-family:var(--serif);font-size:15px;font-weight:700;color:var(--gold);flex:none}
+.brand__t{font-size:15px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand__t b{display:inline-block;font-size:10px;letter-spacing:.18em;color:var(--navy);background:var(--gold);border-radius:2px;padding:2px 6px;margin-left:7px;vertical-align:2px}
+.top__sp{flex:1}
+.top__who{font-size:12px;color:#b9c2d3;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tbtn{background:transparent;border:1px solid rgba(201,162,90,.45);color:#e6d3a8;border-radius:2px;padding:7px 11px;font-size:12.5px;font-weight:500;line-height:1;white-space:nowrap}
+.tbtn:hover{background:rgba(201,162,90,.14)}
+.tbtn:disabled{opacity:.45;cursor:not-allowed}
+
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+
+/* gate */
+.gate{min-height:calc(100vh - var(--header-h));display:grid;place-items:center;padding:40px var(--pad)}
+.gate__box{width:100%;max-width:430px;background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:3px;padding:38px 30px 30px;text-align:center;box-shadow:0 18px 50px -30px rgba(12,26,51,.35)}
+.gate__k{font-size:11px;letter-spacing:.24em;color:var(--gold-deep);font-weight:700}
+.gate h1{font-family:var(--serif);font-size:26px;font-weight:700;letter-spacing:-.03em;margin:12px 0 10px}
+.gate__lead{font-size:13.5px;color:var(--ink-soft);line-height:1.85;margin-bottom:24px}
+.gate__btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:50px;background:#fff;border:1px solid var(--line-strong);border-radius:2px;font-size:14.5px;font-weight:700;color:var(--ink);transition:border-color .2s var(--ease),box-shadow .2s var(--ease)}
+.gate__btn:hover{border-color:var(--navy);box-shadow:0 6px 18px -12px rgba(12,26,51,.5)}
+.gate__btn[disabled]{opacity:.55;cursor:progress}
+.gate__note{margin-top:18px;font-size:12px;color:var(--ink-mute);line-height:1.7;text-align:left;background:var(--sand);border-radius:2px;padding:12px 13px}
+.gate__err{margin-top:16px;font-size:12.5px;color:var(--red);background:var(--red-soft);border:1px solid #edcfc8;border-radius:2px;padding:10px 12px;text-align:left;line-height:1.6}
+
+/* app */
+.app{padding-top:26px;padding-bottom:60px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px}
+.search{position:relative;flex:1 1 240px;min-width:0}
+.search input{width:100%;height:42px;border:1px solid var(--line-strong);background:#fff;border-radius:2px;padding:0 12px 0 36px;font-size:14px;color:var(--ink);font-family:inherit}
+.search input::placeholder{color:#9aa3b2}
+.search svg{position:absolute;left:11px;top:12px;width:17px;height:17px;color:var(--ink-mute)}
+.select{height:42px;border:1px solid var(--line-strong);background:#fff;border-radius:2px;padding:0 30px 0 10px;font-size:13px;font-family:inherit;color:var(--ink);appearance:none;background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%236b7286' stroke-width='1.4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-size:11px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:42px;padding:0 15px;border-radius:2px;border:1px solid var(--line-strong);background:#fff;font-size:13.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;transition:background .18s var(--ease),border-color .18s var(--ease),color .18s var(--ease)}
+.btn:hover{border-color:var(--navy)}
+.btn--primary{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn--primary:hover{background:var(--navy-soft)}
+.btn--gold{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.btn--gold:hover{background:#d3ae69;border-color:#d3ae69}
+.btn--ghost{background:transparent}
+.btn--sm{height:32px;padding:0 10px;font-size:12.5px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 16px;font-size:12.5px;color:var(--ink-mute)}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:6px;vertical-align:1px}
+.dot--saving{background:var(--gold);animation:pulse 1.1s infinite}
+.dot--err{background:var(--red)}
+.dot--idle{background:#b3b9c4}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.stats{display:flex;flex-wrap:wrap;gap:6px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:2px;padding:2px 9px;font-size:12px;color:var(--ink-soft)}
+.stat b{color:var(--navy);font-weight:700;margin-left:4px}
+
+.banner{margin:0 0 14px;padding:11px 13px;border-radius:2px;font-size:13px;line-height:1.6;background:var(--red-soft);border:1px solid #edcfc8;color:#7c2f22;display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.banner button{flex:none}
+
+.panel{background:#fff;border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.tblwrap{display:block}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+thead th{background:var(--sand);color:var(--ink-soft);font-size:11.5px;letter-spacing:.04em;font-weight:700;text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+tbody td{padding:11px 10px;border-bottom:1px solid #efede6;vertical-align:middle}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#fcfbf7}
+.t-name{font-weight:700;color:var(--navy);font-size:14px}
+.t-sub{display:block;font-size:11.5px;color:var(--ink-mute);font-weight:400;margin-top:2px;max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.t-num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.t-num b{font-size:14px;color:var(--navy)}
+.t-num small{display:block;color:var(--ink-mute);font-size:11px}
+.t-mute{color:var(--ink-mute);font-size:12.5px}
+.t-actions{text-align:right;white-space:nowrap}
+.t-actions .btn{height:30px;padding:0 9px;font-size:12px}
+.t-actions .btn+.btn{margin-left:4px}
+.band{display:inline-block;font-size:11px;font-weight:700;border-radius:2px;padding:2px 6px;white-space:nowrap;letter-spacing:-.01em}
+.b0{background:#f6ecd6;color:#7a5a11}
+.b1{background:var(--green-soft);color:#175640}
+.b2{background:#e6eef6;color:#22496e}
+.b3{background:var(--sand);color:#5b6472}
+.b4{background:#fbeee0;color:#8a5220}
+.b5{background:var(--red-soft);color:#8d3527}
+
+.cards{display:none;padding:12px}
+.card{border:1px solid var(--line);border-radius:3px;padding:13px 13px 11px;margin-bottom:9px;background:#fff}
+.card:last-child{margin-bottom:0}
+.card__top{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px}
+.card__name{font-weight:700;font-size:15.5px;color:var(--navy);line-height:1.35}
+.card__meta{font-size:12px;color:var(--ink-mute);margin-top:2px}
+.card__gpa{margin-left:auto;text-align:right;flex:none}
+.card__gpa b{display:block;font-size:19px;color:var(--navy);font-variant-numeric:tabular-nums;line-height:1.1}
+.card__gpa small{font-size:10.5px;color:var(--ink-mute)}
+.card__rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px;font-size:12.5px;color:var(--ink-soft);margin:8px 0 10px}
+.card__rows b{color:var(--navy);font-weight:700}
+.card__acts{display:flex;gap:6px;border-top:1px solid #f0eee7;padding-top:9px}
+.card__acts .btn{flex:1;height:34px;font-size:12.5px}
+
+.empty{padding:64px 20px;text-align:center}
+.empty__t{font-family:var(--serif);font-size:19px;font-weight:700;color:var(--navy);margin-bottom:8px}
+.empty__d{font-size:13px;color:var(--ink-mute);line-height:1.8;margin-bottom:18px}
+
+.foot{margin-top:22px;font-size:11.5px;color:var(--ink-mute);line-height:1.8}
+.foot p+p{margin-top:4px}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:120;display:flex;align-items:flex-end;justify-content:center;padding:0}
+.modal__back{position:absolute;inset:0;background:rgba(8,18,42,.55)}
+.modal__box{position:relative;width:100%;max-width:620px;max-height:92vh;overflow:auto;background:var(--paper);border-radius:4px 4px 0 0;box-shadow:0 -18px 60px -20px rgba(0,0,0,.45);animation:up .22s var(--ease)}
+@keyframes up{from{transform:translateY(18px);opacity:.6}to{transform:none;opacity:1}}
+.modal__head{display:flex;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:2}
+.modal__head h2{font-family:var(--serif);font-size:18px;font-weight:700;letter-spacing:-.02em}
+.x{margin-left:auto;width:34px;height:34px;border:1px solid var(--line);background:#fff;border-radius:2px;font-size:18px;line-height:1;color:var(--ink-soft)}
+.form{padding:16px 18px 20px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field--wide{grid-column:1 / -1}
+.field label{font-size:12px;font-weight:700;color:var(--ink-soft);letter-spacing:.01em}
+.field label span{font-weight:400;color:var(--ink-mute)}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line-strong);background:#fff;border-radius:2px;font-family:inherit;font-size:14px;color:var(--ink);padding:9px 10px;min-height:42px}
+.field textarea{min-height:78px;resize:vertical;line-height:1.6}
+.field select{appearance:none;background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%236b7286' stroke-width='1.4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;background-size:11px;padding-right:30px}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(12,26,51,.07)}
+.preview{margin-top:14px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:2px;padding:12px 13px;font-size:13.5px;color:var(--ink-soft);line-height:1.7}
+.preview b{font-size:16px;color:var(--navy);font-variant-numeric:tabular-nums}
+.preview .band{margin-left:6px}
+.preview small{display:block;color:var(--ink-mute);font-size:11.5px;margin-top:5px}
+.modal__foot{display:flex;align-items:center;gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.modal__foot .sp{flex:1}
+.danger{color:var(--red);border-color:#e3c3bb}
+.danger:hover{background:var(--red-soft);border-color:var(--red)}
+
+@media (min-width:761px){
+  .modal{align-items:center;padding:24px}
+  .modal__box{border-radius:4px}
+}
+@media (max-width:1024px){
+  .t-hide{display:none}
+}
+@media (max-width:760px){
+  :root{--pad:16px}
+  .app{padding-top:16px;padding-bottom:44px}
+  .top__who{display:none}
+  .tblwrap{display:none}
+  .cards{display:block}
+  .stat{font-size:11.5px}
+  .grid{grid-template-columns:1fr}
+  .gate{padding:26px 16px}
+  .gate__box{padding:30px 20px 22px}
+  .gate h1{font-size:22px}
+  .bar{gap:8px}
+  .search{flex:1 1 100%}
+  .btn{flex:1 1 auto}
+  .bar .select{flex:1 1 40%}
+}
+@media (max-width:480px){
+  .top__in{gap:10px}
+  .brand__t{font-size:12.5px;letter-spacing:-.03em}
+  .brand__t b{display:none}
+  .tbtn{padding:7px 9px;font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top__in">
+    <a class="brand" href="/">
+      <span class="brand__mark" aria-hidden="true">F</span>
+      <span class="brand__t">더퍼스트 진학관리 <b>ADMIN</b></span>
+    </a>
+    <span class="top__sp"></span>
+    <span class="top__who" id="whoami" hidden></span>
+    <button class="tbtn" id="btnRefresh" hidden>새로고침</button>
+    <button class="tbtn" id="btnSignOut" hidden>로그아웃</button>
+  </div>
+</header>
+
+<!-- 로그인 게이트 -->
+<section class="gate" id="gate">
+  <div class="gate__box">
+    <p class="gate__k">PRIVATE · 원장 전용</p>
+    <h1>재원생 진학관리</h1>
+    <p class="gate__lead">원장님 구글 계정으로 로그인하면<br>학생 기록을 열고 고칠 수 있습니다.</p>
+    <button class="gate__btn" id="btnSignIn" type="button">
+      <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.4 5.4 2.5 13.2l7.8 6.1C12.2 13.4 17.6 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-2.8-.4-4.1H24v8.4h12.8c-.3 2.1-1.6 5.2-4.7 7.3l7.6 5.9c4.4-4.1 6.8-10.1 6.8-17.5z"/><path fill="#FBBC05" d="M10.3 28.7c-.5-1.4-.8-2.9-.8-4.7s.3-3.3.8-4.7l-7.8-6.1C.9 16.5 0 20.1 0 24s.9 7.5 2.5 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.9l-7.6-5.9c-2.1 1.4-4.8 2.4-8.3 2.4-6.4 0-11.8-3.9-13.7-9.4l-7.8 6.1C6.4 42.6 14.6 48 24 48z"/></svg>
+      구글 계정으로 로그인
+    </button>
+    <p class="gate__err" id="gateErr" hidden></p>
+    <p class="gate__note">이 페이지의 학생 정보는 원장님 구글 드라이브에만 저장되며 공개되지 않습니다. 검색에도 노출되지 않고, 링크를 알아도 허용된 계정이 아니면 열리지 않습니다.</p>
+  </div>
+</section>
+
+<!-- 본문 -->
+<main class="app wrap" id="app" hidden>
+  <h1 class="sr-only">재원생 진학관리 목록</h1>
+
+  <div class="bar">
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <label class="sr-only" for="q">이름 검색</label>
+      <input id="q" type="search" placeholder="이름·목표·메모로 검색" autocomplete="off">
+    </div>
+    <label class="sr-only" for="sort">정렬</label>
+    <select class="select" id="sort">
+      <option value="recent">최근 수정순</option>
+      <option value="name">이름순</option>
+      <option value="grade">학년순</option>
+      <option value="gpa">내신 높은 순</option>
+    </select>
+    <button class="btn btn--gold" id="btnAdd" type="button">+ 학생 추가</button>
+    <button class="btn" id="btnCsv" type="button">CSV 내려받기</button>
+  </div>
+
+  <div class="meta">
+    <span id="saveState"><span class="dot dot--idle"></span><span id="saveText">불러오는 중…</span></span>
+    <div class="stats" id="stats"></div>
+  </div>
+
+  <div class="banner" id="banner" hidden>
+    <span id="bannerText"></span>
+    <button class="btn btn--sm" id="bannerRetry" type="button">다시 시도</button>
+  </div>
+
+  <div class="panel">
+    <div class="tblwrap" id="tblwrap" hidden>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">이름</th>
+            <th scope="col" class="t-hide">학년</th>
+            <th scope="col" class="t-hide">계열</th>
+            <th scope="col" class="t-hide">영어</th>
+            <th scope="col" class="t-hide">수학</th>
+            <th scope="col" class="t-hide">국·사·과</th>
+            <th scope="col">추정 내신</th>
+            <th scope="col" class="t-hide">영·수 1등급+성취도 A</th>
+            <th scope="col" class="t-hide">전형</th>
+            <th scope="col" class="t-hide">최근 수정</th>
+            <th scope="col"><span class="sr-only">관리</span></th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div class="cards" id="cards"></div>
+    <div class="empty" id="empty" hidden>
+      <p class="empty__t" id="emptyT">아직 등록된 학생이 없습니다</p>
+      <p class="empty__d" id="emptyD">‘학생 추가’를 눌러 첫 기록을 만들면<br>구글 드라이브에 자동으로 저장됩니다.</p>
+      <button class="btn btn--primary" id="btnAdd2" type="button">+ 첫 학생 추가</button>
+    </div>
+  </div>
+
+  <div class="foot">
+    <p>이 페이지의 학생 정보는 원장님 구글 드라이브에만 저장되며 공개되지 않습니다. (앱 전용 폴더 · 다른 사람과 공유되지 않음)</p>
+    <p>추정 내신은 홈페이지 「진학 로드맵 자가진단」과 같은 계산식(단위수 국8·영8·수8·사6·과6, 계열 가중, 영·수 격차 1등급 이상 시 +6%, 성취도 가산)을 그대로 씁니다. 참고용이며 합격을 보장하지 않습니다.</p>
+  </div>
+</main>
+
+<!-- 학생 입력 -->
+<div class="modal" id="modal" hidden>
+  <div class="modal__back" id="modalBack"></div>
+  <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal__head">
+      <h2 id="modalTitle">학생 추가</h2>
+      <button class="x" id="modalX" type="button" aria-label="닫기">×</button>
+    </div>
+    <form class="form" id="form" autocomplete="off" novalidate>
+      <div class="grid">
+        <div class="field">
+          <label for="f_name">이름 <span>(필수)</span></label>
+          <input id="f_name" name="name" type="text" maxlength="24" placeholder="예) 김도영">
+        </div>
+        <div class="field">
+          <label for="f_grade">학년</label>
+          <select id="f_grade" name="grade"></select>
+        </div>
+        <div class="field">
+          <label for="f_track">계열</label>
+          <select id="f_track" name="track"></select>
+        </div>
+        <div class="field">
+          <label for="f_path">희망 전형</label>
+          <select id="f_path" name="path"></select>
+        </div>
+        <div class="field">
+          <label for="f_eng">영어 등급</label>
+          <select id="f_eng" name="eng"></select>
+        </div>
+        <div class="field">
+          <label for="f_math">수학 등급</label>
+          <select id="f_math" name="math"></select>
+        </div>
+        <div class="field">
+          <label for="f_other">국·사·과 평균 등급</label>
+          <select id="f_other" name="other"></select>
+        </div>
+        <div class="field">
+          <label for="f_ach">성취도 <span>(진로선택)</span></label>
+          <select id="f_ach" name="ach"></select>
+        </div>
+        <div class="field field--wide">
+          <label for="f_target">목표 대학·학과</label>
+          <input id="f_target" name="target" type="text" maxlength="120" placeholder="예) 인하대 기계공학과 / 인천대 경영학과">
+        </div>
+        <div class="field field--wide">
+          <label for="f_memo">메모</label>
+          <textarea id="f_memo" name="memo" maxlength="600" placeholder="상담 내용, 취약 과목, 학부모 요청 등"></textarea>
+        </div>
+      </div>
+
+      <div class="preview" id="preview">값을 고르면 추정 내신이 바로 계산됩니다.</div>
+
+      <div class="modal__foot">
+        <button class="btn btn--ghost danger" id="btnDelete" type="button" hidden>삭제</button>
+        <span class="sp"></span>
+        <button class="btn btn--ghost" id="btnCancel" type="button">취소</button>
+        <button class="btn btn--primary" id="btnSubmit" type="submit">저장</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="https://accounts.google.com/gsi/client" async defer onload="onGisLoad()" onerror="onGisError()"></script>
+<script>
+'use strict';
+/* =========================================================
+   0. 설정
+   ========================================================= */
+var GOOGLE_CLIENT_ID = '670187330408-d69p8eb0bfvj3dffr73mmmnrv9pnanhd.apps.googleusercontent.com';
+var ALLOWED_EMAILS = ['kimkyutae0509@gmail.com', 'thefirsta222@gmail.com'];
+var SCOPE = 'https://www.googleapis.com/auth/drive.appdata https://www.googleapis.com/auth/userinfo.email';
+var FILE_NAME = 'thefirst-roadmap-students.json';
+var FILE_VERSION = 1;
+var SESSION_KEY = 'tf_admin_session_v1';
+
+/* =========================================================
+   1. 내신 계산 모델 — roadmap/index.html 과 동일 (수정 금지)
+   ========================================================= */
+var EN = {e1:{label:'1~2등급', val:1.5, up:'1등급', upVal:1.0},
+          e2:{label:'3등급', val:3.0, up:'2등급', upVal:2.0},
+          e3:{label:'4등급', val:4.0, up:'3등급', upVal:3.0},
+          e4:{label:'5등급 이하', val:5.5, up:'4등급', upVal:4.0}};
+var MA = {m1:{label:'1~2등급', val:1.5, up:'1등급', upVal:1.0},
+          m2:{label:'3등급', val:3.0, up:'2등급', upVal:2.0},
+          m3:{label:'4등급', val:4.0, up:'3등급', upVal:3.0},
+          m4:{label:'5등급 이하', val:5.5, up:'4등급', upVal:4.0}};
+var OT = {o1:{label:'1~2등급', val:1.5, up:'1등급', upVal:1.0},
+          o2:{label:'3등급', val:3.0, up:'2등급', upVal:2.0},
+          o3:{label:'4등급', val:4.0, up:'3등급', upVal:3.0},
+          o4:{label:'5등급', val:5.0, up:'4등급', upVal:4.0},
+          o5:{label:'6등급 이하', val:6.0, up:'5등급', upVal:5.0},
+          o0:{label:'아직 없음', val:null, up:'—', upVal:null, none:true}};
+
+var UNITS = {kor:8, eng:8, math:8, soc:6, sci:6};
+var REF_W = {
+  eng:{kor:1.0,  eng:1.0,  math:1.4,  soc:0.6,  sci:1.2},
+  med:{kor:1.0,  eng:1.0,  math:1.2,  soc:0.6,  sci:1.35},
+  sci:{kor:1.0,  eng:1.0,  math:1.2,  soc:0.6,  sci:1.35},
+  biz:{kor:1.1,  eng:1.25, math:1.2,  soc:1.0,  sci:0.6},
+  hum:{kor:1.35, eng:1.2,  math:1.0,  soc:1.2,  sci:0.6},
+  art:{kor:1.1,  eng:1.1,  math:0.8,  soc:1.0,  sci:0.8},
+  /* 계열 미정 — 가중 없이 단위수만 반영 (공개 진단에는 없는 상태) */
+  none:{kor:1.0, eng:1.0,  math:1.0,  soc:1.0,  sci:1.0}
+};
+var SUBJ = ['kor','eng','math','soc','sci'];
+
+var ACH = {
+  a: {label:'전부/대부분 A', short:'A 위주', adj:0},
+  ab:{label:'A·B 혼재', short:'A·B 혼재', adj:0.28},
+  bc:{label:'B·C 이하 다수', short:'B·C 이하', adj:0.58},
+  pre:{label:'아직 고교 성적 전', short:'아직 없음', adj:0, none:true}
+};
+/* 공개 진단과 동일한 전형별 성취도 반영 비중 */
+var ACH_W = {gyogwa:1.0, hakjong:0.85, undecided:0.9, jeongsi:0.35};
+/* 논술은 내신을 최저선으로만 보므로 정시와 같은 비중을 씁니다(공개 진단의 네 전형 값은 그대로). */
+var PATH_W = {gyogwa:1.0, hakjong:0.85, undecided:0.9, jeongsi:0.35, nonsul:0.35};
+var PATHS = {
+  hakjong:{label:'수시 · 학종'},
+  gyogwa:{label:'수시 · 교과'},
+  nonsul:{label:'수시 · 논술'},
+  jeongsi:{label:'정시'},
+  undecided:{label:'미정'}
+};
+
+var BANDS = [
+  {name:'최상위권', cls:'b0', max:1.75},
+  {name:'상위권', cls:'b1', max:2.35},
+  {name:'중상위권', cls:'b2', max:2.95},
+  {name:'중위권', cls:'b3', max:3.65},
+  {name:'중하위권', cls:'b4', max:4.45},
+  {name:'기초 다지기 구간', cls:'b5', max:99}
+];
+
+function bandIndex(v){
+  for (var i=0;i<BANDS.length;i++){ if (v <= BANDS[i].max) return i; }
+  return BANDS.length-1;
+}
+function weightsOf(track, enVal, maVal){
+  var w = REF_W[track] || REF_W.none, r = {};
+  SUBJ.forEach(function(k){ r[k] = UNITS[k] * w[k]; });
+  if (maVal - enVal >= 1) r.math *= 1.06;
+  else if (enVal - maVal >= 1) r.eng *= 1.06;
+  return r;
+}
+function gpaMaker(track, enVal, maVal){
+  var w = weightsOf(track, enVal, maVal), den = 0;
+  SUBJ.forEach(function(k){ den += w[k]; });
+  return function(vals, add){
+    var num = 0;
+    SUBJ.forEach(function(k){ num += vals[k]*w[k]; });
+    return Math.round((num/den + (add||0))*100)/100;
+  };
+}
+function achAdd(s){
+  var a = ACH[s.ach] || ACH.pre;
+  return a.adj * (PATH_W[s.path] || 1);
+}
+
+var GRADE_OPTS = ['중1','중2','중3','예비고1','고1','고2','고3','N수'];
+var GRADE_ORDER = {'중1':0,'중2':1,'중3':2,'예비고1':3,'고1':4,'고2':5,'고3':6,'N수':7};
+var TRACK_OPTS = [
+  {v:'hum', l:'인문·사회'},
+  {v:'biz', l:'상경·경영'},
+  {v:'eng', l:'공학·IT'},
+  {v:'med', l:'의약·보건'},
+  {v:'sci', l:'자연·생명'},
+  {v:'art', l:'예체능·미디어'},
+  {v:'',    l:'미정'}
+];
+
+/* 학생 1명 → {now, best, band, bestBand, neutral} (계산 불가면 null) */
+function computeStudent(s){
+  var en = EN[s.eng], ma = MA[s.math];
+  if (!en || !ma) return null;
+  var ot = OT[s.other] || OT.o0;
+  var otNone = !!ot.none;
+  var base = Math.round((en.val + ma.val)/2*100)/100;
+  var enV = en.val, maV = ma.val, otV = otNone ? base : ot.val;
+  var track = REF_W[s.track] ? s.track : 'none';
+  var valsNow = {kor:otV, eng:enV, math:maV, soc:otV, sci:otV};
+  var valsUp  = {kor:otV, eng:en.upVal, math:ma.upVal, soc:otV, sci:otV};
+  var gpa = gpaMaker(track, enV, maV);
+  var now = gpa(valsNow, achAdd(s));
+  var best = gpa(valsUp, 0);
+  return {now:now, best:best, band:bandIndex(now), bestBand:bandIndex(best), neutral:(track==='none'), otNone:otNone};
+}
+
+/* =========================================================
+   2. 상태
+   ========================================================= */
+var accessToken = null, tokenExp = 0;
+var tokenClient = null, gisState = 'loading';
+var pendingResolve = null, pendingReject = null;
+var fileId = null;
+var data = {version:FILE_VERSION, updated:null, students:[]};
+var currentEmail = '';
+var editingId = null;
+var saveChain = Promise.resolve();
+var loadedOnce = false;
+
+var $ = function(id){ return document.getElementById(id); };
+
+/* =========================================================
+   3. 구글 로그인 (GIS)
+   ========================================================= */
+function onGisLoad(){
+  gisState = 'ready';
+  try {
+    tokenClient = google.accounts.oauth2.initTokenClient({
+      client_id: GOOGLE_CLIENT_ID,
+      scope: SCOPE,
+      callback: function(resp){
+        if (resp && resp.error){
+          tokenFail(new Error(resp.error));
+          return;
+        }
+        accessToken = resp.access_token;
+        var life = resp.expires_in ? resp.expires_in*1000 : 3500000;
+        tokenExp = Date.now() + life - 60000;
+        if (pendingResolve){ var r = pendingResolve; pendingResolve = pendingReject = null; r(resp); }
+      },
+      error_callback: function(err){
+        tokenFail(new Error((err && (err.type || err.message)) || 'login_cancelled'));
+      }
+    });
+  } catch(e){
+    gisState = 'error';
+    gateError('구글 로그인을 시작하지 못했습니다. 새로고침 후 다시 시도해 주세요.');
+    return;
+  }
+  var saved = sessionStorage.getItem(SESSION_KEY);
+  if (saved){ requestToken('').then(resumeSession).catch(function(){ /* 게이트 유지 */ }); }
+}
+function onGisError(){
+  gisState = 'error';
+}
+function tokenFail(err){
+  var rej = pendingReject; pendingResolve = pendingReject = null;
+  if (rej) rej(err || new Error('login_failed'));
+}
+function requestToken(prompt){
+  if (!tokenClient) return Promise.reject(new Error('gis_not_ready'));
+  return new Promise(function(resolve, reject){
+    pendingResolve = resolve; pendingReject = reject;
+    try { tokenClient.requestAccessToken({prompt: prompt || ''}); }
+    catch(e){ pendingResolve = pendingReject = null; reject(e); }
+  });
+}
+function gateError(msg){
+  var el = $('gateErr');
+  if (msg){ el.textContent = msg; el.hidden = false; } else { el.textContent = ''; el.hidden = true; }
+}
+function signInErrorText(e){
+  var m = (e && e.message) || '';
+  if (m === 'popup_closed' || m === 'popup_closed_by_user') return '로그인 창이 닫혔습니다. 다시 눌러 주세요.';
+  if (m === 'access_denied') return '로그인을 취소했습니다.';
+  if (m === 'gis_not_ready') return '구글 로그인 준비 중입니다. 잠시 뒤 다시 눌러 주세요.';
+  return '로그인하지 못했습니다(' + m + '). 다시 시도해 주세요.';
+}
+
+$('btnSignIn').addEventListener('click', function(){
+  gateError('');
+  if (gisState === 'loading'){ gateError('구글 로그인을 불러오는 중입니다. 잠시만 기다려 주세요.'); return; }
+  if (gisState === 'error' || !tokenClient){ gateError('구글 로그인 스크립트를 불러오지 못했습니다. 네트워크를 확인하고 새로고침해 주세요.'); return; }
+  var btn = $('btnSignIn');
+  btn.disabled = true; btn.lastChild.textContent = ' 로그인 중…';
+  requestToken('').then(resumeSession).catch(function(e){
+    btn.disabled = false; btn.lastChild.textContent = ' 구글 계정으로 로그인';
+    gateError(signInErrorText(e));
+  });
+});
+
+async function resumeSession(){
+  var btn = $('btnSignIn');
+  var info;
+  try {
+    info = await fetchUser();
+  } catch(e){
+    btn.disabled = false;
+    gateError('구글 계정을 확인하지 못했습니다. 다시 시도해 주세요.');
+    throw e;
+  }
+  var email = (info && info.email || '').toLowerCase();
+  if (!email || ALLOWED_EMAILS.indexOf(email) < 0){
+    denyAccess(email, btn);
+    return;
+  }
+  currentEmail = email;
+  try { sessionStorage.setItem(SESSION_KEY, email); } catch(e){}
+  $('whoami').textContent = email;
+  $('whoami').hidden = false;
+  $('btnRefresh').hidden = false;
+  $('btnSignOut').hidden = false;
+  $('gate').hidden = true;
+  $('app').hidden = false;
+  btn.disabled = false; btn.lastChild.textContent = ' 구글 계정으로 로그인';
+  if (!loadedOnce){ loadedOnce = true; await bootData(); }
+}
+function denyAccess(email, btn){
+  btn.disabled = false;
+  btn.lastChild.textContent = ' 구글 계정으로 로그인';
+  $('gateErr').innerHTML = '';
+  var el = $('gateErr');
+  el.hidden = false;
+  el.textContent = '이 계정(' + (email || '알 수 없음') + ')은 접근 권한이 없습니다. 원장님 계정으로 다시 로그인해 주세요.';
+  $('gate').hidden = false;
+  $('app').hidden = true;
+  $('whoami').hidden = true;
+  $('btnRefresh').hidden = true;
+  $('btnSignOut').hidden = true;
+  try { sessionStorage.removeItem(SESSION_KEY); } catch(e){}
+}
+async function fetchUser(){
+  var r = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+    headers: {Authorization: 'Bearer ' + accessToken}
+  });
+  if (!r.ok) throw new Error('userinfo ' + r.status);
+  return r.json();
+}
+
+$('btnSignOut').addEventListener('click', function(){
+  if (tokenClient && accessToken && google.accounts && google.accounts.oauth2 && google.accounts.oauth2.revoke){
+    try { google.accounts.oauth2.revoke(accessToken, function(){}); } catch(e){}
+  }
+  accessToken = null; tokenExp = 0; loadedOnce = false;
+  fileId = null; data = {version:FILE_VERSION, updated:null, students:[]};
+  try { sessionStorage.removeItem(SESSION_KEY); } catch(e){}
+  $('app').hidden = true;
+  $('gate').hidden = false;
+  $('whoami').hidden = true;
+  $('btnRefresh').hidden = true;
+  $('btnSignOut').hidden = true;
+  gateError('');
+  $('tbody').innerHTML = ''; $('cards').innerHTML = '';
+});
+
+/* =========================================================
+   4. 드라이브 (appDataFolder)
+   ========================================================= */
+async function ensureToken(){
+  if (accessToken && Date.now() < tokenExp) return accessToken;
+  await requestToken('');
+  if (!accessToken) throw new Error('no_token');
+  return accessToken;
+}
+
+async function driveFetch(url, opt){
+  opt = opt || {};
+  var tok = await ensureToken();
+  var headers = Object.assign({}, opt.headers || {}, {Authorization: 'Bearer ' + tok});
+  var r = await fetch(url, Object.assign({}, opt, {headers: headers}));
+  if (r.status === 401){
+    accessToken = null;
+    tok = await ensureToken();
+    headers.Authorization = 'Bearer ' + tok;
+    r = await fetch(url, Object.assign({}, opt, {headers: headers}));
+  }
+  if (!r.ok){
+    var t = '';
+    try { t = await r.text(); } catch(e){}
+    var err = new Error('drive_http_' + r.status);
+    err.status = r.status;
+    err.body = t.slice(0, 300);
+    throw err;
+  }
+  return r;
+}
+
+async function driveFind(){
+  var q = encodeURIComponent("name='" + FILE_NAME + "' and trashed=false");
+  var url = 'https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=' + q +
+            '&fields=files(id,name,modifiedTime)&pageSize=5';
+  var r = await driveFetch(url);
+  var j = await r.json();
+  var files = (j && j.files) || [];
+  return files.length ? files[0] : null;
+}
+
+async function driveLoad(){
+  var f = await driveFind();
+  if (!f){ fileId = null; data = {version:FILE_VERSION, updated:null, students:[]}; return; }
+  fileId = f.id;
+  var r = await driveFetch('https://www.googleapis.com/drive/v3/files/' + encodeURIComponent(fileId) + '?alt=media');
+  var text = await r.text();
+  var parsed = null;
+  try { parsed = JSON.parse(text); } catch(e){ throw new Error('json_parse'); }
+  data = normalize(parsed);
+}
+
+async function driveSave(){
+  data.version = FILE_VERSION;
+  data.updated = new Date().toISOString();
+  var body = JSON.stringify(data, null, 1);
+  if (!fileId){
+    await driveCreate(body);
+  } else {
+    try {
+      await driveUpdate(body);
+    } catch(e){
+      if (e.status === 404){ fileId = null; data.updated = new Date().toISOString(); await driveCreate(JSON.stringify(data, null, 1)); }
+      else throw e;
+    }
+  }
+}
+
+async function driveCreate(body){
+  var boundary = '----tf' + Date.now().toString(36);
+  var meta = JSON.stringify({name: FILE_NAME, parents: ['appDataFolder'], mimeType: 'application/json'});
+  var payload = '--' + boundary + '\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n' + meta +
+                '\r\n--' + boundary + '\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n' + body +
+                '\r\n--' + boundary + '--';
+  var r = await driveFetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,modifiedTime', {
+    method: 'POST',
+    headers: {'Content-Type': 'multipart/related; boundary=' + boundary},
+    body: payload
+  });
+  var j = await r.json();
+  if (!j || !j.id) throw new Error('create_no_id');
+  fileId = j.id;
+}
+
+async function driveUpdate(body){
+  await driveFetch('https://www.googleapis.com/upload/drive/v3/files/' + encodeURIComponent(fileId) + '?uploadType=media&fields=id,modifiedTime', {
+    method: 'PATCH',
+    headers: {'Content-Type': 'application/json; charset=UTF-8'},
+    body: body
+  });
+}
+
+function normalize(raw){
+  var out = {version:FILE_VERSION, updated:null, students:[]};
+  if (!raw || typeof raw !== 'object') return out;
+  if (typeof raw.updated === 'string') out.updated = raw.updated;
+  var list = Array.isArray(raw.students) ? raw.students : [];
+  out.students = list.filter(function(s){ return s && typeof s === 'object'; }).map(function(s){
+    return {
+      id: String(s.id || newId()),
+      name: String(s.name || '').slice(0, 40),
+      grade: GRADE_ORDER.hasOwnProperty(s.grade) ? s.grade : '고1',
+      track: REF_W.hasOwnProperty(s.track) && s.track !== 'none' ? s.track : (s.track === '' ? '' : ''),
+      eng: EN.hasOwnProperty(s.eng) ? s.eng : 'e2',
+      math: MA.hasOwnProperty(s.math) ? s.math : 'm2',
+      other: OT.hasOwnProperty(s.other) ? s.other : 'o0',
+      ach: ACH.hasOwnProperty(s.ach) ? s.ach : 'pre',
+      path: PATHS.hasOwnProperty(s.path) ? s.path : 'undecided',
+      target: String(s.target || '').slice(0, 160),
+      memo: String(s.memo || '').slice(0, 800),
+      created: s.created || new Date().toISOString(),
+      updated: s.updated || s.created || new Date().toISOString()
+    };
+  });
+  return out;
+}
+
+/* =========================================================
+   5. 저장 상태·동기화
+   ========================================================= */
+function setSaveState(kind, extra){
+  var dot = $('saveState').querySelector('.dot');
+  var txt = $('saveText');
+  dot.className = 'dot';
+  if (kind === 'saving'){ dot.classList.add('dot--saving'); txt.textContent = '저장 중…'; }
+  else if (kind === 'saved'){
+    var d = data.updated ? new Date(data.updated) : new Date();
+    txt.textContent = '구글 드라이브에 저장됨 · 마지막 저장 ' + hhmm(d);
+  }
+  else if (kind === 'loading'){ dot.classList.add('dot--saving'); txt.textContent = '드라이브에서 불러오는 중…'; }
+  else if (kind === 'empty'){ dot.classList.add('dot--idle'); txt.textContent = '아직 드라이브에 저장된 파일이 없습니다 · 첫 저장 시 만들어집니다'; }
+  else if (kind === 'error'){ dot.classList.add('dot--err'); txt.textContent = '저장하지 못했습니다' + (extra ? ' · ' + extra : ''); }
+  else { dot.classList.add('dot--idle'); txt.textContent = extra || '대기 중'; }
+}
+function hhmm(d){
+  var p = function(n){ return (n<10?'0':'') + n; };
+  return d.getHours() + ':' + p(d.getMinutes());
+}
+function stamp(iso){
+  if (!iso) return '—';
+  var d = new Date(iso);
+  if (isNaN(d.getTime())) return '—';
+  var p = function(n){ return (n<10?'0':'') + n; };
+  return (d.getFullYear() + '.' + p(d.getMonth()+1) + '.' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()));
+}
+function showBanner(msg){
+  $('bannerText').textContent = msg;
+  $('banner').hidden = false;
+}
+function hideBanner(){ $('banner').hidden = true; }
+
+async function bootData(){
+  hideBanner();
+  setSaveState('loading');
+  try {
+    await driveLoad();
+    render();
+    setSaveState(data.updated ? 'saved' : 'empty');
+  } catch(e){
+    setSaveState('error', errText(e));
+    showBanner('드라이브에서 학생 기록을 불러오지 못했습니다. ' + errText(e) + ' · 새로고침을 누르거나 잠시 뒤 다시 시도해 주세요.');
+    render();
+  }
+}
+function errText(e){
+  var m = (e && e.message) || '';
+  if (/^drive_http_401/.test(m)) return '로그인이 만료되었습니다. 다시 로그인해 주세요.';
+  if (/^drive_http_403/.test(m)) return '이 계정에는 드라이브 접근 권한이 없습니다.';
+  if (/^drive_http_404/.test(m)) return '드라이브 파일을 찾지 못했습니다.';
+  if (m === 'json_parse') return '저장 파일 형식이 올바르지 않습니다.';
+  if (m === 'no_token' || m === 'gis_not_ready') return '로그인이 필요합니다.';
+  return '오류 ' + m;
+}
+function persist(){
+  setSaveState('saving');
+  saveChain = saveChain.then(async function(){
+    try {
+      await driveSave();
+      setSaveState('saved');
+      hideBanner();
+    } catch(e){
+      setSaveState('error', errText(e));
+      showBanner('저장하지 못했습니다. ' + errText(e) + ' · ‘다시 시도’를 누르면 방금 내용을 다시 저장합니다.');
+    }
+  });
+  return saveChain;
+}
+
+$('btnRefresh').addEventListener('click', function(){
+  if (!accessToken){ return; }
+  bootData();
+});
+$('bannerRetry').addEventListener('click', function(){
+  if (!accessToken){ return; }
+  if (!data.students.length && !data.updated){ bootData(); return; }
+  persist();
+});
+
+/* =========================================================
+   6. 목록 렌더
+   ========================================================= */
+function newId(){
+  return 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+}
+function esc(s){
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function bandChip(i){
+  return '<span class="band ' + BANDS[i].cls + '">' + BANDS[i].name + '</span>';
+}
+function gpaCell(c){
+  if (!c) return '<span class="t-mute">계산 전</span>';
+  var up = c.bestBand < c.band ? '▲' + (c.band - c.bestBand) : '';
+  return '<span class="t-num"><b>' + c.now.toFixed(2) + '</b>' + bandChip(c.band) +
+         '<small>' + (c.neutral ? '계열 미정 · 단위수만' : '') + '</small></span>';
+}
+function simCell(c){
+  if (!c) return '<span class="t-mute">—</span>';
+  var up = c.bestBand < c.band ? '<em style="color:var(--green);font-style:normal;font-weight:700"> ▲' + (c.band - c.bestBand) + '</em>' : '';
+  return '<span class="t-num">' + c.best.toFixed(2) + up + '</span>';
+}
+function gradeLabel(g){ return g || '—'; }
+function trackLabel(t){
+  for (var i=0;i<TRACK_OPTS.length;i++){ if (TRACK_OPTS[i].v === (t || '')) return TRACK_OPTS[i].l; }
+  return '미정';
+}
+function pathLabel(p){ return (PATHS[p] && PATHS[p].label) || '미정'; }
+
+function render(){
+  var q = ($('q').value || '').trim().toLowerCase();
+  var sort = $('sort').value;
+  var list = data.students.slice();
+
+  if (q){
+    list = list.filter(function(s){
+      return ((s.name || '') + ' ' + (s.target || '') + ' ' + (s.memo || '')).toLowerCase().indexOf(q) >= 0;
+    });
+  }
+  list.sort(function(a, b){
+    if (sort === 'name') return (a.name || '').localeCompare(b.name || '', 'ko');
+    if (sort === 'grade') return (GRADE_ORDER[a.grade] - GRADE_ORDER[b.grade]) || (a.name || '').localeCompare(b.name || '', 'ko');
+    if (sort === 'gpa'){
+      var ca = computeStudent(a), cb = computeStudent(b);
+      var va = ca ? ca.now : 99, vb = cb ? cb.now : 99;
+      return va - vb;
+    }
+    return new Date(b.updated || 0) - new Date(a.updated || 0);
+  });
+
+  renderStats();
+
+  var hasAny = data.students.length > 0;
+  $('empty').hidden = list.length > 0;
+  $('tblwrap').hidden = list.length === 0;
+  $('cards').hidden = list.length === 0;
+
+  if (list.length === 0){
+    $('emptyT').textContent = hasAny ? '검색 결과가 없습니다' : '아직 등록된 학생이 없습니다';
+    $('emptyD').innerHTML = hasAny
+      ? '다른 이름이나 목표로 다시 찾아보세요.'
+      : '‘학생 추가’를 눌러 첫 기록을 만들면<br>구글 드라이브에 자동으로 저장됩니다.';
+    $('btnAdd2').hidden = hasAny;
+    $('tbody').innerHTML = ''; $('cards').innerHTML = '';
+    return;
+  }
+
+  var rows = '', cardsHtml = '';
+  list.forEach(function(s){
+    var c = computeStudent(s);
+    var target = s.target ? s.target : '';
+    rows += '<tr>' +
+      '<td><span class="t-name">' + esc(s.name || '(이름 없음)') + '</span>' +
+        (target ? '<span class="t-sub">' + esc(target) + '</span>' : '') + '</td>' +
+      '<td class="t-hide">' + esc(gradeLabel(s.grade)) + '</td>' +
+      '<td class="t-hide t-mute">' + esc(trackLabel(s.track)) + '</td>' +
+      '<td class="t-hide t-num">' + esc((EN[s.eng]||{}).label || '—') + '</td>' +
+      '<td class="t-hide t-num">' + esc((MA[s.math]||{}).label || '—') + '</td>' +
+      '<td class="t-hide t-num">' + esc((OT[s.other]||{}).label || '—') + '</td>' +
+      '<td>' + gpaCell(c) + '</td>' +
+      '<td class="t-hide">' + simCell(c) + '</td>' +
+      '<td class="t-hide t-mute">' + esc(pathLabel(s.path)) + '</td>' +
+      '<td class="t-hide t-mute">' + stamp(s.updated) + '</td>' +
+      '<td class="t-actions">' +
+        '<button class="btn btn--sm" data-edit="' + esc(s.id) + '" type="button">수정</button>' +
+        '<button class="btn btn--sm" data-del="' + esc(s.id) + '" type="button">삭제</button>' +
+      '</td></tr>';
+
+    cardsHtml += '<article class="card">' +
+      '<div class="card__top">' +
+        '<div><p class="card__name">' + esc(s.name || '(이름 없음)') + '</p>' +
+        '<p class="card__meta">' + esc(gradeLabel(s.grade)) + ' · ' + esc(trackLabel(s.track)) + ' · ' + esc(pathLabel(s.path)) + '</p></div>' +
+        '<div class="card__gpa">' + (c ? '<b>' + c.now.toFixed(2) + '</b><small>추정 내신</small>' : '<b>—</b><small>계산 전</small>') + '</div>' +
+      '</div>' +
+      '<div class="card__rows">' +
+        '<span>영어 <b>' + esc((EN[s.eng]||{}).label || '—') + '</b></span>' +
+        '<span>수학 <b>' + esc((MA[s.math]||{}).label || '—') + '</b></span>' +
+        '<span>국·사·과 <b>' + esc((OT[s.other]||{}).label || '—') + '</b></span>' +
+        '<span>성취도 <b>' + esc((ACH[s.ach]||{}).short || '—') + '</b></span>' +
+        '<span>영·수 1등급+A <b>' + (c ? c.best.toFixed(2) : '—') + '</b></span>' +
+        '<span>수정 <b>' + stamp(s.updated) + '</b></span>' +
+      '</div>' +
+      (s.target ? '<p class="card__rows" style="display:block">목표 <b>' + esc(s.target) + '</b></p>' : '') +
+      '<div class="card__acts">' +
+        '<button class="btn" data-edit="' + esc(s.id) + '" type="button">수정</button>' +
+        '<button class="btn" data-del="' + esc(s.id) + '" type="button">삭제</button>' +
+      '</div></article>';
+  });
+  $('tbody').innerHTML = rows;
+  $('cards').innerHTML = cardsHtml;
+}
+
+function renderStats(){
+  var total = data.students.length;
+  var by = {};
+  data.students.forEach(function(s){ by[s.grade] = (by[s.grade] || 0) + 1; });
+  var parts = ['<span class="stat">전체<b>' + total + '명</b></span>'];
+  GRADE_OPTS.forEach(function(g){
+    if (by[g]) parts.push('<span class="stat">' + g + '<b>' + by[g] + '</b></span>');
+  });
+  $('stats').innerHTML = parts.join('');
+}
+
+$('q').addEventListener('input', render);
+$('sort').addEventListener('change', render);
+$('tbody').addEventListener('click', onListClick);
+$('cards').addEventListener('click', onListClick);
+function onListClick(ev){
+  var t = ev.target.closest('button');
+  if (!t) return;
+  var id = t.getAttribute('data-edit') || t.getAttribute('data-del');
+  if (!id) return;
+  if (t.hasAttribute('data-edit')) openModal(id);
+  else removeStudent(id);
+}
+
+/* =========================================================
+   7. 입력 모달
+   ========================================================= */
+function fillSelect(el, items, value){
+  el.innerHTML = items.map(function(it){ return '<option value="' + esc(it.v) + '">' + esc(it.l) + '</option>'; }).join('');
+  el.value = value;
+}
+function buildSelects(){
+  fillSelect($('f_grade'), GRADE_OPTS.map(function(g){ return {v:g, l:g}; }), '고1');
+  fillSelect($('f_track'), TRACK_OPTS, '');
+  fillSelect($('f_path'), Object.keys(PATHS).map(function(k){ return {v:k, l:PATHS[k].label}; }), 'undecided');
+  fillSelect($('f_eng'), Object.keys(EN).map(function(k){ return {v:k, l:EN[k].label}; }), 'e2');
+  fillSelect($('f_math'), Object.keys(MA).map(function(k){ return {v:k, l:MA[k].label}; }), 'm2');
+  fillSelect($('f_other'), Object.keys(OT).map(function(k){ return {v:k, l:OT[k].label}; }), 'o0');
+  fillSelect($('f_ach'), Object.keys(ACH).map(function(k){ return {v:k, l:ACH[k].label}; }), 'pre');
+}
+buildSelects();
+
+function openModal(id){
+  editingId = id || null;
+  var s = id ? data.students.filter(function(x){ return x.id === id; })[0] : null;
+  $('modalTitle').textContent = s ? '학생 수정' : '학생 추가';
+  $('btnDelete').hidden = !s;
+  $('f_name').value = s ? s.name : '';
+  $('f_grade').value = s ? s.grade : '고1';
+  $('f_track').value = s ? (s.track || '') : '';
+  $('f_path').value = s ? s.path : 'undecided';
+  $('f_eng').value = s ? s.eng : 'e2';
+  $('f_math').value = s ? s.math : 'm2';
+  $('f_other').value = s ? s.other : 'o0';
+  $('f_ach').value = s ? s.ach : 'pre';
+  $('f_target').value = s ? s.target : '';
+  $('f_memo').value = s ? s.memo : '';
+  updatePreview();
+  $('modal').hidden = false;
+  document.body.style.overflow = 'hidden';
+  setTimeout(function(){ $('f_name').focus(); }, 30);
+}
+function closeModal(){
+  $('modal').hidden = true;
+  document.body.style.overflow = '';
+  editingId = null;
+}
+function readForm(){
+  return {
+    name: $('f_name').value.trim(),
+    grade: $('f_grade').value,
+    track: $('f_track').value,
+    path: $('f_path').value,
+    eng: $('f_eng').value,
+    math: $('f_math').value,
+    other: $('f_other').value,
+    ach: $('f_ach').value,
+    target: $('f_target').value.trim(),
+    memo: $('f_memo').value.trim()
+  };
+}
+function updatePreview(){
+  var c = computeStudent(readForm());
+  var el = $('preview');
+  if (!c){ el.textContent = '값을 고르면 추정 내신이 바로 계산됩니다.'; return; }
+  var up = c.bestBand < c.band ? ' · <em style="font-style:normal;color:var(--green);font-weight:700">▲' + (c.band - c.bestBand) + '구간</em>' : '';
+  el.innerHTML = '추정 내신 <b>' + c.now.toFixed(2) + '</b>' + bandChip(c.band) +
+    '<br>영·수 각 1등급 + 성취도 A → <b>' + c.best.toFixed(2) + '</b>' + bandChip(c.bestBand) + up +
+    '<small>' + (c.neutral ? '계열 미정이라 계열 가중 없이 단위수만 반영했습니다. ' : '') +
+    (c.otNone ? '국·사·과를 ‘아직 없음’으로 두어 영·수 평균을 대신 넣었습니다. ' : '') +
+    '공개 진단 페이지와 같은 계산식입니다.</small>';
+}
+['f_grade','f_track','f_path','f_eng','f_math','f_other','f_ach'].forEach(function(id){
+  $(id).addEventListener('change', updatePreview);
+});
+
+$('btnAdd').addEventListener('click', function(){ openModal(null); });
+$('btnAdd2').addEventListener('click', function(){ openModal(null); });
+$('modalX').addEventListener('click', closeModal);
+$('btnCancel').addEventListener('click', closeModal);
+$('modalBack').addEventListener('click', closeModal);
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape' && !$('modal').hidden) closeModal();
+});
+
+$('form').addEventListener('submit', function(e){
+  e.preventDefault();
+  var f = readForm();
+  if (!f.name){
+    $('f_name').focus();
+    $('f_name').style.borderColor = 'var(--red)';
+    return;
+  }
+  $('f_name').style.borderColor = '';
+  var now = new Date().toISOString();
+  if (editingId){
+    data.students = data.students.map(function(s){
+      if (s.id !== editingId) return s;
+      return Object.assign({}, s, f, {updated: now});
+    });
+  } else {
+    data.students.push(Object.assign({id: newId(), created: now, updated: now}, f));
+  }
+  closeModal();
+  render();
+  persist();
+});
+
+$('btnDelete').addEventListener('click', function(){
+  if (!editingId) return;
+  var s = data.students.filter(function(x){ return x.id === editingId; })[0];
+  if (!s) return;
+  if (!window.confirm('“' + (s.name || '이름 없음') + '” 학생 기록을 삭제할까요? 되돌릴 수 없습니다.')) return;
+  var id = editingId;
+  closeModal();
+  removeStudent(id, true);
+});
+
+function removeStudent(id, skipConfirm){
+  var s = data.students.filter(function(x){ return x.id === id; })[0];
+  if (!s) return;
+  if (!skipConfirm && !window.confirm('“' + (s.name || '이름 없음') + '” 학생 기록을 삭제할까요? 되돌릴 수 없습니다.')) return;
+  data.students = data.students.filter(function(x){ return x.id !== id; });
+  render();
+  persist();
+}
+
+/* =========================================================
+   8. CSV
+   ========================================================= */
+function csvCell(v){
+  return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+}
+$('btnCsv').addEventListener('click', function(){
+  var head = ['이름','학년','계열','희망 전형','영어 등급','수학 등급','국·사·과 평균','성취도','추정 내신','영·수 1등급+성취도 A','목표 대학·학과','메모','최근 수정'];
+  var lines = [head.map(csvCell).join(',')];
+  var list = data.students.slice().sort(function(a,b){
+    return (GRADE_ORDER[a.grade]-GRADE_ORDER[b.grade]) || (a.name||'').localeCompare(b.name||'','ko');
+  });
+  list.forEach(function(s){
+    var c = computeStudent(s);
+    lines.push([
+      s.name, s.grade, trackLabel(s.track), pathLabel(s.path),
+      (EN[s.eng]||{}).label, (MA[s.math]||{}).label, (OT[s.other]||{}).label, (ACH[s.ach]||{}).label,
+      c ? c.now.toFixed(2) : '', c ? c.best.toFixed(2) : '',
+      s.target, s.memo, stamp(s.updated)
+    ].map(csvCell).join(','));
+  });
+  var blob = new Blob(['\uFEFF' + lines.join('\r\n') + '\r\n'], {type: 'text/csv;charset=utf-8'});
+  var d = new Date();
+  var p = function(n){ return (n<10?'0':'') + n; };
+  var name = '더퍼스트-진학관리-' + d.getFullYear() + p(d.getMonth()+1) + p(d.getDate()) + '.csv';
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+});
+
+/* =========================================================
+   9. 시작
+   ========================================================= */
+setSaveState('idle', '로그인하면 원장님 드라이브의 기록을 불러옵니다');
+window.addEventListener('beforeunload', function(e){
+  if (saveChain && $('saveState').querySelector('.dot--saving')){
+    e.preventDefault();
+    e.returnValue = '';
+  }
+});
+</script>
+<noscript><p style="padding:20px;font-family:sans-serif">이 페이지는 자바스크립트가 필요합니다.</p></noscript>
+</body>
+</html>
