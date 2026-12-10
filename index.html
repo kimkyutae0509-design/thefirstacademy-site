@@ -758,8 +758,13 @@ body.no-scroll{overflow:hidden}
 .lightbox__cap a{color:var(--gold);border-bottom:1px solid rgba(201,162,90,.5)}
 
 @media (max-width:1180px){
-  .nav{gap:18px;font-size:13px}
-  .header__call{padding:10px 14px;font-size:12.5px}
+  .nav{gap:12px;font-size:12.5px}
+  .header__call{padding:9px 12px;font-size:12px}
+  .brand__ko{font-size:15px}
+  .brand__mark{width:46px;height:32px}
+}
+@media (max-width:1040px){
+  .nav a[href="#rules"]{display:none}
 }
 @media (max-width:1080px){
   .winter__grid{grid-template-columns:1fr 1fr}
@@ -877,6 +882,29 @@ body.no-scroll{overflow:hidden}
   body{background:#fff}
   .section{padding:28px 0;break-inside:avoid}
 }
+
+/* ==================== 진학 로드맵 진단 CTA ==================== */
+.roadmap-cta{
+  margin-top:clamp(44px,5.4vw,72px);
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(22px,3vw,44px);align-items:center;
+  background:radial-gradient(620px 300px at 92% 0,rgba(201,162,90,.16),transparent 62%),linear-gradient(135deg,#0d1c37,#0a1529 70%);
+  border:1px solid rgba(201,162,90,.42);border-radius:3px;padding:clamp(24px,3.2vw,38px);
+  color:#fff;
+}
+.roadmap-cta__k{font-family:var(--latin);font-size:12px;letter-spacing:.24em;color:var(--gold);font-weight:600}
+.roadmap-cta h3{font-family:var(--serif);font-size:clamp(22px,2.6vw,30px);font-weight:700;line-height:1.4;letter-spacing:-.03em;margin:12px 0 12px;color:#fff}
+.roadmap-cta__desc{font-size:14px;line-height:1.9;color:#a9b3c6;font-weight:300;max-width:560px}
+.roadmap-cta__desc strong{color:#fff;font-weight:500}
+.roadmap-cta__tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.roadmap-cta__tags li{font-size:11.5px;color:#c9d0dd;border:1px solid rgba(255,255,255,.16);border-radius:2px;padding:5px 10px}
+.roadmap-cta__act{display:flex;flex-direction:column;align-items:stretch;gap:9px;min-width:212px}
+.roadmap-cta__act .btn{white-space:nowrap}
+.roadmap-cta__act span{font-size:11px;color:#8f9bb1;text-align:center}
+@media(max-width:860px){
+  .roadmap-cta{grid-template-columns:1fr}
+  .roadmap-cta__act{flex-direction:row;align-items:center;flex-wrap:wrap;min-width:0}
+  .roadmap-cta__act span{text-align:left}
+}
 </style>
 <noscript><style>
   .reveal{opacity:1!important;transform:none!important}
@@ -903,6 +931,7 @@ body.no-scroll{overflow:hidden}
       <a class="nav-live" href="#winter">겨울특강</a>
       <a href="#about">학원 소개</a>
       <a href="#program">수업 프로그램</a>
+      <a href="roadmap/">진학 로드맵</a>
       <a href="#reels">릴스·블로그</a>
       <a href="#faculty">강사진</a>
       <a href="#rules">학습 원칙</a>
@@ -929,11 +958,12 @@ body.no-scroll{overflow:hidden}
     <a href="#winter">겨울특강<i>W</i></a>
     <a href="#about">학원 소개<i>I</i></a>
     <a href="#program">수업 프로그램<i>II</i></a>
-    <a href="#reels">릴스·블로그<i>III</i></a>
-    <a href="#faculty">강사진<i>IV</i></a>
-    <a href="#rules">학습 원칙<i>V</i></a>
-    <a href="#faq">자주 묻는 질문<i>VI</i></a>
-    <a href="#contact">상담 문의<i>VII</i></a>
+    <a href="roadmap/">진학 로드맵<i>III</i></a>
+    <a href="#reels">릴스·블로그<i>IV</i></a>
+    <a href="#faculty">강사진<i>V</i></a>
+    <a href="#rules">학습 원칙<i>VI</i></a>
+    <a href="#faq">자주 묻는 질문<i>VII</i></a>
+    <a href="#contact">상담 문의<i>VIII</i></a>
   </nav>
   <div class="drawer__actions">
     <a class="btn btn--gold" href="tel:032-710-0870">전화 상담 032-710-0870</a>
@@ -1408,6 +1438,27 @@ body.no-scroll{overflow:hidden}
             <li class="chip">옥련여고</li>
             <li class="chip">인근 중·고등학교</li>
           </ul>
+      </div>
+    </div>
+
+    <!-- 진학 로드맵 진단 CTA -->
+    <div class="roadmap-cta reveal">
+      <div class="roadmap-cta__body">
+        <p class="roadmap-cta__k">Admission Roadmap · 30 SEC</p>
+        <h3>영어·수학 등급으로 보는<br>진학 로드맵 진단</h3>
+        <p class="roadmap-cta__desc">
+          5문항, 30초. 지금 등급으로 가능한 라인과 <strong>영·수 각 1등급을 올렸을 때 열리는 라인</strong>을 나란히 보여드립니다.
+          계열별 <strong>세특·수행평가 주제 6가지</strong>와 12주 실행 계획까지 함께 나옵니다.
+        </p>
+        <ul class="roadmap-cta__tags">
+          <li>개인정보 입력 없음</li>
+          <li>영·수 +1등급 시뮬레이션</li>
+          <li>계열별 세특 주제</li>
+        </ul>
+      </div>
+      <div class="roadmap-cta__act">
+        <a class="btn btn--gold" href="roadmap/">진학 로드맵 진단하기</a>
+        <span>이름·연락처를 받지 않습니다</span>
       </div>
     </div>
   </div>
