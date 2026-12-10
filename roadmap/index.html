@@ -515,7 +515,7 @@ form.is-all .diag__foot{display:none}
         <h2 class="sr-only" id="diagTitle">진학 로드맵 자가진단</h2>
       </div>
 
-      <form id="diagForm" novalidate>
+      <form id="diagForm" novalidate autocomplete="off" onsubmit="return false">
         <!-- STEP 1 -->
         <fieldset class="q" data-step="1" hidden>
           <legend><span class="qn">QUESTION 01</span>지금 학년은 어떻게 되나요?</legend>
@@ -1272,6 +1272,8 @@ form.is-all .diag__foot{display:none}
     if (current < 5){ showStep(current+1, true); }
     else { render(); }
   }
+
+  form.addEventListener('submit', function(e){ e.preventDefault(); });
 
   form.addEventListener('change', function(e){
     if (!e.target.matches('input[type="radio"]')) return;
