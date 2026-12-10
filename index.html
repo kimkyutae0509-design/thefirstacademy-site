@@ -2066,6 +2066,7 @@ section[id][tabindex="-1"]:focus{outline:none}
   /* 드로어 내부 섹션 링크(#...)는 기본 해시 점프 대신 직접 스크롤한다.
      body.no-scroll(overflow:hidden) 상태에서 기본 점프가 일어나면 모바일 브라우저가
      스크롤 위치를 계산하지 못해 맨 위로 리셋되기 때문이다. */
+  var drawerNavToken = 0;
   $$('a', drawer).forEach(function(a){
     a.addEventListener('click', function(e){
       var href = a.getAttribute('href') || '';
@@ -2075,6 +2076,7 @@ section[id][tabindex="-1"]:focus{outline:none}
         if (!target){ closeDrawer(); return; }
         e.preventDefault();
         closeDrawer(); /* 스크롤 잠금 해제 */
+        var myToken = ++drawerNavToken;
         window.requestAnimationFrame(function(){
           window.requestAnimationFrame(function(){
             scrollToHashTarget(target);
@@ -2085,6 +2087,16 @@ section[id][tabindex="-1"]:focus{outline:none}
             } catch (err) { /* focus 미지원 무시 */ }
           });
         });
+        /* 일부 모바일 브라우저가 뒤늦게 스크롤을 맨 위로 되돌리는 경우 한 번만 복구 */
+        setTimeout(function(){
+          if (myToken !== drawerNavToken) return;
+          if (window.pageYOffset < 40 && target.getBoundingClientRect().top > 200){
+            window.scrollTo({
+              top: Math.round(target.getBoundingClientRect().top + window.pageYOffset - sectionOffsetY()),
+              behavior: 'auto'
+            });
+          }
+        }, 700);
         return;
       }
       closeDrawer(); /* roadmap/·tel:·외부 링크는 기존처럼 정상 이동 */
