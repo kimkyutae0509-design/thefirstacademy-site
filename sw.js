@@ -6,7 +6,7 @@
 'use strict';
 
 var VERSION = 'thefirst-v1.0.0';
-var CACHE = 'thefirst-static-v1';
+var CACHE = 'thefirst-static-v1.1';
 
 var PRECACHE = [
   '/',
@@ -56,7 +56,8 @@ function isCacheableAsset(url) {
 }
 
 function networkFirst(request) {
-  return fetch(request, { credentials: 'same-origin' }).then(function (response) {
+  /* 문서는 HTTP 캐시를 건너뛰고 항상 서버에 확인해, 배포 직후에도 이전 화면이 보이지 않게 한다. */
+  return fetch(request, { cache: 'no-store', credentials: 'same-origin' }).then(function (response) {
     if (response && response.ok && response.type === 'basic') {
       var copy = response.clone();
       caches.open(CACHE).then(function (cache) { cache.put(request, copy); }).catch(function () {});
