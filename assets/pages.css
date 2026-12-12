@@ -164,6 +164,8 @@ body.no-scroll{overflow:hidden}
   letter-spacing:-.03em;color:var(--gold-soft);
 }
 .phero__actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.phero__note{margin-top:14px;font-size:12.5px;line-height:1.8;color:#9aa5b8;font-weight:300;max-width:640px}
+.phero__note strong{color:var(--gold-soft);font-weight:600}
 .phero__side{border-left:1px solid var(--navy-line);padding-left:32px}
 .phero__side dl{display:grid;grid-template-columns:auto 1fr;gap:0}
 .phero__side dt{font-size:12px;letter-spacing:.06em;color:var(--gold);font-weight:600;padding:11px 16px 11px 0;border-top:1px solid var(--navy-line);white-space:nowrap}
@@ -264,6 +266,8 @@ body.no-scroll{overflow:hidden}
 .step__n{font-family:var(--latin);font-size:18px;font-weight:600;color:var(--gold-deep);letter-spacing:.06em}
 .step__t{font-size:15.5px;font-weight:700;letter-spacing:-.02em}
 .step__d{font-size:13px;color:var(--ink-soft);font-weight:300;line-height:1.75}
+.steps__note{margin-top:18px;font-size:13px;line-height:1.8;color:var(--gold-deep);font-weight:400}
+.steps__note strong{font-weight:700}
 
 /* ---------- CTA ---------- */
 .ctaband{background:var(--navy);color:#fff;padding:clamp(48px,6vw,76px) 0}

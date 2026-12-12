@@ -2,7 +2,7 @@
   "id": "/",
   "name": "더퍼스트영어수학학원",
   "short_name": "더퍼스트",
-  "description": "인천 송도 3공구 초5~고3 영어·수학 학원. 반 정원 6명, 대표원장 직강. 겨울특강·학교별 내신 안내와 무료 진단 신청.",
+  "description": "인천 송도 3공구 초5~고3 영어·수학 학원. 반 정원 6명, 대표원장 직강. 겨울특강·학교별 내신 안내와 연말 레벨테스트 신청.",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "/?source=pwa",
@@ -47,8 +47,8 @@
       "icons": [{ "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
-      "name": "무료 진단 신청",
-      "short_name": "진단 신청",
+      "name": "연말 레벨테스트 신청",
+      "short_name": "레벨테스트",
       "url": "/#contact",
       "icons": [{ "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }
