@@ -13,7 +13,7 @@ var PRECACHE = [
   '/winter/',
   '/schools/',
   '/manifest.webmanifest',
-  '/assets/pages.css',
+  '/assets/pages-20261213.css',
   '/assets/logo-thefirst.png',
   '/assets/logo-touch-180.png',
   '/assets/icon-192.png',
