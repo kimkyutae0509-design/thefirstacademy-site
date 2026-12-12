@@ -1,0 +1,56 @@
+{
+  "id": "/",
+  "name": "더퍼스트영어수학학원",
+  "short_name": "더퍼스트",
+  "description": "인천 송도 3공구 초5~고3 영어·수학 학원. 반 정원 6명, 대표원장 직강. 겨울특강·학교별 내신 안내와 무료 진단 신청.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "portrait",
+  "theme_color": "#0c1a33",
+  "background_color": "#0c1a33",
+  "categories": ["education"],
+  "icons": [
+    {
+      "src": "/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "2026-2027 겨울방학 특강",
+      "short_name": "겨울특강",
+      "url": "/winter/",
+      "icons": [{ "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "학교별 안내",
+      "short_name": "학교별",
+      "url": "/schools/",
+      "icons": [{ "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "무료 진단 신청",
+      "short_name": "진단 신청",
+      "url": "/#contact",
+      "icons": [{ "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}
