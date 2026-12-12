@@ -141,15 +141,8 @@ body.no-scroll{overflow:hidden}
 
 /* ---------- 페이지 히어로 ---------- */
 .phero{
-  position:relative;background:var(--navy);color:#fff;isolation:isolate;overflow:hidden;
+  position:relative;background:#0c1a33;color:#fff;isolation:isolate;overflow:hidden;
   padding:calc(var(--header-h) + clamp(52px,7vw,92px)) 0 clamp(44px,5.5vw,68px);
-}
-.phero::before{
-  content:"";position:absolute;inset:0;z-index:-1;
-  background:
-    radial-gradient(120% 90% at 88% 8%,rgba(201,162,90,.16),transparent 58%),
-    radial-gradient(90% 70% at 6% 96%,rgba(40,74,120,.36),transparent 62%),
-    linear-gradient(165deg,#0c1a33 0%,#0a1830 58%,#0c1a33 100%);
 }
 .phero__inner{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr);gap:56px;align-items:end}
 .phero__eyebrow{font-family:var(--latin);font-size:14px;letter-spacing:.3em;color:var(--gold);font-weight:600;margin-bottom:22px}
