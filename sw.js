@@ -6,7 +6,7 @@
 'use strict';
 
 var VERSION = 'thefirst-v1.0.0';
-var CACHE = 'thefirst-static-v1.5';
+var CACHE = 'thefirst-static-v1.6';
 
 var PRECACHE = [
   '/',
@@ -14,6 +14,7 @@ var PRECACHE = [
   '/schools/',
   '/matching/',
   '/fit/',
+  '/major/',
   '/manifest.webmanifest',
   '/assets/pages-20261213.css',
   '/assets/matching-20261213.css',
