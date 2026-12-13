@@ -59,6 +59,7 @@ ul,ol{padding:0;list-style:none}
 .section--paper{background:var(--paper)}
 .section--navy{background:var(--navy);color:#fff}
 .section--navy .lead{color:#a9b3c6}
+.section--navy .lead strong,.section--navy .lead b{color:#fff;font-weight:500}
 .section--navy .h2{color:#fff}
 .rule{width:56px;height:1px;background:var(--gold);border:0;margin:0}
 .section-head{display:grid;grid-template-columns:200px minmax(0,1fr);gap:48px;align-items:start}
