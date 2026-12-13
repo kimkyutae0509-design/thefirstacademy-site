@@ -6,14 +6,16 @@
 'use strict';
 
 var VERSION = 'thefirst-v1.0.0';
-var CACHE = 'thefirst-static-v1.3';
+var CACHE = 'thefirst-static-v1.4';
 
 var PRECACHE = [
   '/',
   '/winter/',
   '/schools/',
+  '/matching/',
   '/manifest.webmanifest',
   '/assets/pages-20261213.css',
+  '/assets/matching-20261213.css',
   '/assets/logo-thefirst.png',
   '/assets/logo-touch-180.png',
   '/assets/icon-192.png',
