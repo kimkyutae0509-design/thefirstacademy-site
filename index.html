@@ -346,7 +346,7 @@ section[id][tabindex="-1"]:focus{outline:none}
 /* ---------- 히어로 ---------- */
 .hero{
   position:relative;background:var(--navy);color:#fff;isolation:isolate;overflow:hidden;
-  padding:calc(var(--header-h) + clamp(56px,8vw,104px)) 0 clamp(48px,6vw,72px);
+  padding:clamp(34px,4.2vw,56px) 0 clamp(48px,6vw,72px);
 }
 
 
@@ -876,7 +876,7 @@ section[id][tabindex="-1"]:focus{outline:none}
 }
 
 @media (max-width:640px){
-  .hero{padding-top:calc(var(--header-h) + 44px)}
+  .hero{padding-top:clamp(26px,7vw,36px)}
   .hero h1{font-size:clamp(34px,10.5vw,44px)}
   .hero__eyebrow{font-size:12px;letter-spacing:.2em;margin-bottom:22px}
   .hero__actions .btn{flex:1 1 100%}
@@ -944,6 +944,69 @@ section[id][tabindex="-1"]:focus{outline:none}
   .roadmap-cta__act{flex-direction:row;align-items:center;flex-wrap:wrap;min-width:0}
   .roadmap-cta__act span{text-align:left}
 }
+
+/* ==================== 12월 생일 띠 · 이달의 명예 보드 · 성향 매칭 배너 (2026-12) ==================== */
+:root{--tanzanite:#8b7ad6}
+
+/* ── 12월 생일 띠 (상단 고정 헤더 아래) ── */
+.bday{background:var(--navy-deep);padding-top:var(--header-h);border-bottom:1px solid rgba(201,162,90,.26)}
+.bday__inner{max-width:var(--wrap);margin:0 auto;padding:12px var(--pad);display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap}
+.bday__k{display:inline-flex;align-items:center;gap:8px;flex:none;font-family:var(--latin);font-size:11px;letter-spacing:.26em;color:var(--gold);font-weight:600}
+.bday__k i{width:9px;height:9px;background:var(--tanzanite);transform:rotate(45deg);display:block;border-radius:1px}
+.bday__msg{font-size:13.5px;line-height:1.6;color:#c6cedd;font-weight:300}
+.bday__msg strong{color:#fff;font-weight:500}
+.bday__names{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.bday__names li{font-family:var(--latin);font-size:11.5px;letter-spacing:.14em;color:var(--gold-soft);border:1px solid rgba(201,162,90,.32);border-radius:2px;padding:4px 9px;line-height:1.15}
+
+/* ── 성향(MBTI 스타일) 매칭 바로가기 배너 ── */
+.mbti{background:var(--sand);border-bottom:1px solid var(--line);padding:clamp(44px,5.4vw,72px) 0}
+.mbti__head{max-width:780px}
+.mbti__k{font-family:var(--latin);font-size:12px;letter-spacing:.24em;color:var(--gold-deep);font-weight:600}
+.mbti__t{font-family:var(--serif);font-size:clamp(23px,3.1vw,37px);font-weight:700;line-height:1.42;letter-spacing:-.03em;color:var(--ink);margin:14px 0 12px}
+.mbti__d{font-size:14.5px;line-height:1.85;color:var(--ink-soft);font-weight:300;max-width:640px}
+.mbti__cards{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,18px);margin-top:clamp(22px,2.8vw,32px)}
+.mbti__card{display:flex;flex-direction:column;gap:7px;background:var(--navy);border:1px solid rgba(201,162,90,.5);border-radius:3px;padding:clamp(20px,2.6vw,30px);color:#fff;transition:transform .3s var(--ease),border-color .3s var(--ease),background .3s var(--ease)}
+.mbti__card:hover{transform:translateY(-4px);border-color:var(--gold);background:#101f3b}
+.mbti__n{font-family:var(--latin);font-size:11px;letter-spacing:.22em;color:var(--gold);font-weight:600}
+.mbti__card strong{font-family:var(--serif);font-size:clamp(20px,2.3vw,27px);font-weight:700;letter-spacing:-.03em;line-height:1.4;margin-top:8px;color:#fff}
+.mbti__txt{font-size:13px;line-height:1.7;color:#a9b3c6;font-weight:300}
+.mbti__go{margin-top:auto;padding-top:20px;font-size:13px;color:var(--gold-soft);font-weight:500;display:flex;align-items:center;gap:8px}
+.mbti__go i{font-style:normal;transition:transform .3s var(--ease)}
+.mbti__card:hover .mbti__go i{transform:translateX(4px)}
+.mbti__note{margin-top:15px;font-size:11.5px;color:var(--ink-mute)}
+
+/* ── 이달의 명예 보드 ── */
+.honor{background:var(--navy);padding:clamp(46px,5.6vw,76px) 0}
+.honor__head{display:flex;flex-direction:column;gap:9px;margin-bottom:clamp(20px,2.6vw,30px)}
+.honor__k{font-family:var(--latin);font-size:12px;letter-spacing:.24em;color:var(--gold);font-weight:600}
+.honor__t{font-family:var(--serif);font-size:clamp(23px,2.9vw,35px);font-weight:700;letter-spacing:-.03em;line-height:1.4;color:#fff}
+.honor__d{font-size:13.5px;line-height:1.8;color:#a9b3c6;font-weight:300}
+.honor__grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,18px)}
+.hcard{background:var(--navy-soft);border:1px solid rgba(201,162,90,.26);border-radius:3px;padding:clamp(20px,2.4vw,28px);display:flex;flex-direction:column;gap:14px}
+.hcard__k{font-family:var(--latin);font-size:11px;letter-spacing:.22em;color:var(--gold);font-weight:600}
+.hcard__t{font-family:var(--serif);font-size:clamp(19px,2.1vw,23px);font-weight:700;letter-spacing:-.03em;color:#fff;line-height:1.4;margin-top:-6px}
+.hcard__sub{font-size:12.5px;color:#8f9ab0;margin-top:-8px}
+.hcard__row{border-top:1px solid rgba(201,162,90,.18);padding-top:13px;display:flex;flex-direction:column;gap:7px}
+.hcard__row:first-of-type{border-top:0;padding-top:0}
+.hcard__lab{font-size:11.5px;font-weight:600;color:var(--gold-soft);letter-spacing:.02em}
+.hcard__txt{font-size:13px;line-height:1.75;color:#b7c0d0;font-weight:300}
+.hcard__txt b{color:#fff;font-weight:600}
+.hcard__chips,.hcard__ini{display:flex;flex-wrap:wrap;gap:6px}
+.hcard__chips li{font-size:11.5px;color:#e6d3a8;background:rgba(255,255,255,.06);border-radius:2px;padding:4px 9px}
+.hcard__ini li{font-family:var(--latin);font-size:12px;letter-spacing:.14em;color:var(--gold-soft);border:1px solid rgba(201,162,90,.4);border-radius:2px;padding:4px 9px}
+.hcard__link{font-size:12.5px;font-weight:600;color:var(--gold-soft);display:inline-flex;align-items:center;gap:6px}
+.hcard__link:hover{color:#fff}
+
+@media(max-width:860px){
+  .mbti__cards,.honor__grid{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .bday__inner{padding:11px var(--pad);gap:8px 12px}
+  .bday__msg{font-size:12.5px}
+  .bday__names{margin-left:0;width:100%}
+  .bday__names li{font-size:11px;padding:4px 7px}
+  .mbti__note{font-size:11px}
+}
 </style>
 <noscript><style>
   .reveal{opacity:1!important;transform:none!important}
@@ -989,6 +1052,17 @@ section[id][tabindex="-1"]:focus{outline:none}
   </div>
   <div class="progress" id="scrollProgress" aria-hidden="true"></div>
 </header>
+
+<!-- ==================== 12월 생일 띠 ==================== -->
+<div class="bday" role="note" aria-label="12월 재원생 생일 축하">
+  <div class="bday__inner">
+    <span class="bday__k"><i aria-hidden="true"></i>December Birthday</span>
+    <p class="bday__msg">12월 생일을 맞은 더퍼스트 재원생 5명, <strong>생일을 축하합니다</strong></p>
+    <ul class="bday__names" aria-label="12월 생일 재원생 영문 이니셜">
+      <li>M.S.Y</li><li>K.S.H</li><li>K.D.H</li><li>S.Y.J</li><li>S.J</li>
+    </ul>
+  </div>
+</div>
 
 <!-- ==================== 모바일 드로어 ==================== -->
 <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="메뉴">
@@ -1088,6 +1162,77 @@ section[id][tabindex="-1"]:focus{outline:none}
       <div class="hero__fact"><b>정원 6명</b><span>반별 소수정예</span></div>
       <div class="hero__fact"><b>GW-6 · 5단계 완전학습</b><span>NELT(전국단위 영어실력평가)</span></div>
       <div class="hero__fact"><b>1:1 맞춤 클리닉</b><span>TOMA(전국단위 수학경시)</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 성향 매칭 바로가기 배너 ==================== -->
+<section class="mbti" aria-labelledby="mbtiTitle">
+  <div class="wrap">
+    <div class="mbti__head">
+      <p class="mbti__k">Matching Test · 3 Min</p>
+      <h2 class="mbti__t" id="mbtiTitle">내 성향(MBTI 스타일)으로 찾는<br>송도 고교 매칭 &amp; 더퍼스트 학원 매칭</h2>
+      <p class="mbti__d">12문항·약 3분. 성향에 맞는 고교 유형과, 그 성향에서 성적이 나는 수업 구조를 나란히 확인합니다.</p>
+    </div>
+    <div class="mbti__cards">
+      <a class="mbti__card" href="matching/">
+        <span class="mbti__n">01 · High School Matching</span>
+        <strong>송도 고교 매칭</strong>
+        <span class="mbti__txt">성향으로 보는 고교 유형 · 진학 방향 · 준비 순서</span>
+        <span class="mbti__go">3분 진단 시작하기 <i aria-hidden="true">→</i></span>
+      </a>
+      <a class="mbti__card" href="fit/">
+        <span class="mbti__n">02 · Academy &amp; Class Matching</span>
+        <strong>더퍼스트 학원·수업 매칭</strong>
+        <span class="mbti__txt">성향별로 성적이 나는 수업 구조 · 영어 GW-6 / 수학 1:1 TOMA 트랙</span>
+        <span class="mbti__go">3분 진단 시작하기 <i aria-hidden="true">→</i></span>
+      </a>
+    </div>
+    <p class="mbti__note">MBTI 스타일 3분 진단 · 공식 검사가 아니며 성향 참고용입니다.</p>
+  </div>
+</section>
+
+<!-- ==================== 이달의 명예 보드 ==================== -->
+<section class="honor" aria-labelledby="honorTitle">
+  <div class="wrap">
+    <div class="honor__head">
+      <p class="honor__k">Honor Board · December</p>
+      <h2 class="honor__t" id="honorTitle">이달의 명예 보드</h2>
+      <p class="honor__d">전국단위 테스트와 내신, 두 갈래로 확인합니다. 학생 이름은 영문 이니셜로만 표기하며 학교·학년·개별 점수는 공개하지 않습니다.</p>
+    </div>
+    <div class="honor__grid">
+      <article class="hcard">
+        <p class="hcard__k">National Test · 전국단위</p>
+        <h3 class="hcard__t">전국단위 테스트 우수자</h3>
+        <p class="hcard__sub">수학 1:1 TOMA · 영어 NELT</p>
+        <div class="hcard__row">
+          <span class="hcard__lab">수학 · TOMA 전국수학경시</span>
+          <p class="hcard__txt">2026년 제8회(10월) 전국 동시 시행 · 응시 37명 가운데 <b>18명 수상</b></p>
+          <ul class="hcard__chips">
+            <li>최우수 4</li><li>우수 6</li><li>장려 8</li><li>중2 응시생 전원 수상</li>
+          </ul>
+        </div>
+        <div class="hcard__row">
+          <span class="hcard__lab">영어 · NELT 전국단위 영어실력평가</span>
+          <p class="hcard__txt">2026년 응시 기준 전국 석차 상위 10% 이내 <b>2명</b></p>
+          <ul class="hcard__ini" aria-label="NELT 우수자 영문 이니셜"><li>K.D.Y</li><li>S.J.W</li></ul>
+        </div>
+      </article>
+
+      <article class="hcard">
+        <p class="hcard__k">School Record · 내신</p>
+        <h3 class="hcard__t">내신 성적 우수자</h3>
+        <p class="hcard__sub">2026학년도 2학기 중간고사</p>
+        <div class="hcard__row">
+          <span class="hcard__lab">성적우수자 공지</span>
+          <p class="hcard__txt">2학기 중간고사 성적우수자 명단과 학교별 시험 분석을 학원 블로그로 공개했습니다.</p>
+          <a class="hcard__link" href="https://blog.naver.com/thefirstema222/224476704447" target="_blank" rel="noopener">성적우수자 공지 보기 <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="hcard__row">
+          <span class="hcard__lab">내신 관리</span>
+          <p class="hcard__txt">영어·수학 모두 <b>학교별 기출 진단평가</b>와 서술형·오답 관리를 시험 기간에 맞춰 진행합니다.</p>
+        </div>
+      </article>
     </div>
   </div>
 </section>
