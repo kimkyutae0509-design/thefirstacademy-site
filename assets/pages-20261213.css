@@ -307,6 +307,13 @@ body.no-scroll{overflow:hidden}
   .nav{gap:20px;font-size:13.5px}
   .phero__inner{gap:40px}
 }
+/* 상위 메뉴가 8개인 페이지(/fit/, /matching/)에서 줄바꿈되지 않도록
+   1120px 부터는 모바일 메뉴로 전환합니다. */
+@media (max-width:1120px){
+  .nav{display:none}
+  .burger{display:inline-flex}
+  .header__call{display:none}
+}
 @media (max-width:1040px){
   .nav{display:none}
   .burger{display:inline-flex}

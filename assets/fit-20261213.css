@@ -1,0 +1,85 @@
+/* =========================================================
+   더퍼스트영어수학학원 — 「내 성향으로 찾는 더퍼스트 학원·수업」
+   /fit/ 전용 스타일
+   - 테스트 UI 컴포넌트(.mtest·.mopt·.mtype 등)는 /matching/과 같은
+     matching-20261213.css 를 그대로 쓰고, 이 파일은 /fit/에서만
+     필요한 부분(적합도·추천 트랙·3가지 포인트)을 덧붙입니다.
+   네이비 #0c1a33 / 골드 #c9a25a / 페이퍼 #fbfaf7
+   장식용 그라데이션·세로 장식선 없이 선과 여백으로만 구성
+   ========================================================= */
+
+.fhero{padding-bottom:clamp(36px,4.5vw,56px)}
+.fhero .phero__inner{grid-template-columns:minmax(0,1.45fr) minmax(0,.75fr);align-items:end}
+.fhero .phero__side{border-left:0;padding-left:0;border-top:1px solid var(--navy-line);padding-top:18px}
+
+/* ---------- 결과: 축 3개 ---------- */
+.mtype__axes--3{grid-template-columns:repeat(3,1fr)}
+
+/* ---------- 적합도 ---------- */
+.ffit{margin-top:clamp(34px,4vw,48px);background:#fff;border:1px solid var(--line);padding:clamp(22px,2.8vw,32px)}
+.ffit__top{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px}
+.ffit__kicker{font-family:var(--latin);font-size:12.5px;letter-spacing:.2em;color:var(--gold-deep);font-weight:600}
+.ffit__title{font-family:var(--serif);font-size:clamp(20px,2.1vw,25px);font-weight:700;letter-spacing:-.03em;color:var(--navy)}
+.ffit__style{margin-left:auto;font-size:13px;font-weight:600;color:var(--navy);border:1px solid var(--line-strong);border-radius:2px;padding:5px 11px;background:#fbfaf7}
+.ffit__meter{margin-top:20px}
+.ffit__meterline{height:8px;background:var(--sand);border:1px solid var(--line);position:relative}
+.ffit__meterbar{position:absolute;inset:0 auto 0 0;width:0;background:var(--navy);transition:width .6s var(--ease)}
+.ffit__scale{display:flex;justify-content:space-between;font-size:11px;color:var(--ink-mute);margin-top:7px;letter-spacing:.02em}
+.ffit__num{margin-top:16px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.ffit__num b{font-family:var(--latin);font-size:34px;font-weight:600;color:var(--navy);line-height:1}
+.ffit__num b i{font-style:normal;font-size:15px;color:var(--ink-mute);margin-left:3px;font-family:var(--sans);font-weight:400}
+.ffit__num span{font-size:13px;color:var(--ink-soft);font-weight:400}
+.ffit__why{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+.ffit__why p{font-size:13.5px;line-height:1.9;color:var(--ink-soft);font-weight:300}
+.ffit__why p + p{margin-top:8px}
+.ffit__why b{color:var(--navy);font-weight:700}
+.ffit__honest{margin-top:16px;background:#f6f4ee;border:1px solid var(--line);padding:14px 16px;font-size:13px;line-height:1.85;color:var(--ink-soft);font-weight:300}
+.ffit__honest b{color:var(--navy);font-weight:700}
+
+/* ---------- 추천 트랙 ---------- */
+.ftrack{border:1px solid var(--line);border-top:0;padding:clamp(20px,2.6vw,30px)}
+.ftrack + .ftrack{border-top:1px solid var(--line)}
+.ftrack__head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px}
+.ftrack__kicker{font-family:var(--latin);font-size:12.5px;letter-spacing:.18em;color:var(--gold-deep);font-weight:600}
+.ftrack__name{font-family:var(--serif);font-size:clamp(20px,2vw,25px);font-weight:700;letter-spacing:-.03em;color:var(--navy)}
+.ftrack__tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.ftrack__lead{margin-top:14px;font-size:14px;line-height:1.9;color:var(--ink-soft);font-weight:300}
+.ftrack__rows{margin-top:16px;border-top:1px solid var(--line)}
+.ftrack__row{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px;line-height:1.75}
+.ftrack__row dt{color:var(--gold-deep);font-weight:700}
+.ftrack__row dd{color:var(--ink-soft);font-weight:300}
+.ftrack__row dd b{color:var(--navy);font-weight:700}
+.ftrack__note{margin-top:14px;font-size:12.5px;line-height:1.85;color:var(--ink-mute);font-weight:300}
+.ftrack__act{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.ftrack__act .btn{min-height:44px;padding:12px 18px;font-size:13px}
+
+/* ---------- 3가지 포인트 ---------- */
+.fpoints{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:20px}
+.fpoint{background:#fbfaf7;padding:22px 22px 24px}
+.fpoint span{display:block;font-family:var(--latin);font-size:12px;letter-spacing:.18em;color:var(--gold-deep);font-weight:600;margin-bottom:9px}
+.fpoint b{display:block;font-size:14.5px;font-weight:700;color:var(--navy);letter-spacing:-.02em;margin-bottom:7px}
+.fpoint p{font-size:13px;line-height:1.85;color:var(--ink-soft);font-weight:300}
+
+/* ---------- 수업 구조 안내 ---------- */
+.fstruct{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:clamp(26px,3.4vw,38px)}
+.fstruct__item{background:var(--paper);padding:24px 22px 26px}
+.fstruct__item em{display:block;font-style:normal;font-family:var(--latin);font-size:12px;letter-spacing:.2em;color:var(--gold-deep);font-weight:600;margin-bottom:9px}
+.fstruct__item b{display:block;font-size:15.5px;font-weight:700;letter-spacing:-.02em;color:var(--navy);margin-bottom:6px}
+.fstruct__item p{font-size:13px;line-height:1.8;color:var(--ink-soft);font-weight:300}
+
+/* ---------- 반응형 ---------- */
+@media (max-width:1040px){
+  .fhero .phero__inner{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:820px){
+  .mtype__axes--3{grid-template-columns:1fr}
+  .fpoints{grid-template-columns:1fr}
+  .fstruct{grid-template-columns:1fr 1fr}
+  .ffit__style{margin-left:0}
+}
+@media (max-width:640px){
+  .ftrack__row{grid-template-columns:78px minmax(0,1fr);gap:10px}
+  .ftrack__act .btn{flex:1 1 100%}
+  .fstruct{grid-template-columns:1fr}
+  .ffit__num b{font-size:30px}
+}
