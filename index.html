@@ -299,7 +299,7 @@ ul{padding:0;list-style:none}
 .brand__en{font-family:var(--latin);font-size:12px;letter-spacing:.34em;color:var(--gold);font-weight:600}
 .brand__ko{font-size:16px;font-weight:700;letter-spacing:-.02em;margin-top:2px}
 .nav{display:flex;align-items:center;gap:30px;font-size:14px}
-.nav a{position:relative;color:#c9d0dd;padding:6px 0;transition:color .25s}
+.nav a{position:relative;color:#c9d0dd;padding:6px 0;transition:color .25s;white-space:nowrap}
 .nav a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--gold);transition:width .3s var(--ease)}
 .nav a:hover,.nav a.is-active{color:#fff}
 .nav a:hover::after,.nav a.is-active::after{width:100%}
@@ -965,7 +965,6 @@ section[id][tabindex="-1"]:focus{outline:none}
       <a class="nav-live" href="winter/">겨울특강</a>
       <a href="schools/">학교별 안내</a>
       <a href="matching/">고교 매칭</a>
-      <a href="#about">학원 소개</a>
       <a href="#program">수업 프로그램</a>
       <a href="roadmap/">진학 로드맵</a>
       <a href="#reels">릴스·블로그</a>
@@ -1528,7 +1527,7 @@ section[id][tabindex="-1"]:focus{outline:none}
       </div>
       <div class="roadmap-cta__act">
         <a class="btn btn--gold" href="roadmap/">진학 로드맵 진단하기</a>
-        <a class="btn btn--line" href="matching/">내 성향으로 고교 매칭</a>
+        <a class="btn btn--ghost" href="matching/">내 성향으로 고교 매칭</a>
         <span>이름·연락처를 받지 않습니다</span>
       </div>
     </div>
