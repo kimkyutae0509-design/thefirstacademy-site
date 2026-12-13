@@ -188,3 +188,8 @@
   .mshare__btns .btn{flex:1 1 100%}
   .mfield__label{gap:6px}
 }
+
+/* button 요소는 기본 배경(회색)이 붙으므로 선형 버튼은 흰 배경으로 통일 */
+.mshare__btns button.btn--line,
+.mnav button.btn--line{background:#fff;color:var(--navy)}
+.mshare__btns button.btn--line:hover{color:var(--gold-deep);border-color:var(--gold)}

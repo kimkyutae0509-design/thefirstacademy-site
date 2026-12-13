@@ -772,7 +772,10 @@
     var g = sc.grads;
     var min = Math.min.apply(null, g), max = Math.max.apply(null, g);
     var dir = (g[2] - g[0]) >= 5 ? '최근 3년 상승' : (g[2] - g[0] <= -5 ? '최근 3년 하락' : '최근 3년 보합');
-    return {min:min.toFixed(1), max:max.toFixed(1), dir:dir};
+    var last = g[2];
+    var band = last >= 75 ? '75% 이상 구간' : last >= 65 ? '65~75% 구간' : last >= 50 ? '50~65% 구간' : '50% 미만 구간';
+    return {min:min.toFixed(1), max:max.toFixed(1), dir:dir, band:band,
+            series:'2024 ' + g[0].toFixed(1) + '% → 2025 ' + g[1].toFixed(1) + '% → 2026 ' + g[2].toFixed(1) + '%'};
   }
 
   function pickWord(v, low, mid, high){
@@ -825,7 +828,7 @@
       var why = [
         '<b>규모·밀도</b> — 학급당 ' + sc.perClass + '명 · 재학 ' + sc.students + '명. ' + pickWord(sc.profile.c, '학급 규모가 작아 경쟁 자극이 낮은 편입니다', '경쟁 자극은 중간 정도입니다', '학급 밀도가 높아 경쟁 자극이 큰 편입니다') + '.',
         '<b>학습 구조</b> — ' + sc.note + '. ' + (sc.type === '일반고' ? '내신 비중이 큰 평준화 일반고 구조입니다' : sc.type === '자사고' ? '별도 전형으로 선발하고 수능·탐구 비중이 상대적으로 큰 구조입니다' : '탐구·연구 중심 교육과정입니다') + '. 학생의 자기주도 지수는 ' + s.d.toFixed(1) + ', 내신 지수는 ' + s.n.toFixed(1) + '. ' + fitPhrase(s.d, sc.profile.d) + '.',
-        '<b>진학률 참고</b> — 4년제·국외 진학률 ' + sc.grads[0].toFixed(1) + '% → ' + sc.grads[1].toFixed(1) + '% → ' + sc.grads[2].toFixed(1) + '%(' + band.dir + '). 매칭 점수에는 넣지 않은 참고값입니다. 통학은 ' + sc.dong + ' 기준입니다.'
+        '<b>진학률 참고</b> — 4년제·국외 대학 진학률 ' + band.series + ' (' + band.dir + '). 매칭 점수에는 넣지 않은 참고값입니다. 통학은 ' + sc.dong + ' 기준입니다.'
       ].map(function(t){ return '<li>' + t + '</li>'; }).join('');
 
       var keep = keepPoints(sc, s);
@@ -841,7 +844,7 @@
         + '<span class="badge badge--navy">' + tag + '</span>'
         + '<span class="badge">체감 난이도 ' + diff + '</span>'
         + '<span class="badge">' + sc.admission + '</span>'
-        + '<span class="badge badge--gold">4년제·국외 ' + band.min + '~' + band.max + '% · ' + band.dir + '</span>'
+        + '<span class="badge badge--gold">4년제·국외 ' + band.band + ' · ' + band.dir + '</span>'
         + '</div>'
         + '<ul class="match__why">' + why + '</ul>'
         + '<div class="match__facts">'
@@ -1065,7 +1068,7 @@
         + '<div class="mschool__row"><dt>규모</dt><dd>재학 ' + sc.students + '명 · 학급당 ' + sc.perClass + '명 · 교원 1인당 ' + sc.perTeacher + '명</dd></div>'
         + '<div class="mschool__row"><dt>전형</dt><dd>' + sc.admission + '</dd></div>'
         + '<div class="mschool__row"><dt>위치</dt><dd>' + sc.addr + '</dd></div>'
-        + '<div class="mschool__row"><dt>진학률</dt><dd>4년제·국외 ' + sc.grads[0].toFixed(1) + '% → ' + sc.grads[1].toFixed(1) + '% → ' + sc.grads[2].toFixed(1) + '% (' + band.dir + ')</dd></div>'
+        + '<div class="mschool__row"><dt>진학률</dt><dd>4년제·국외 ' + band.series + ' · ' + band.band + ' (' + band.dir + ')</dd></div>'
         + '</dl>'
         + '<p class="mschool__src">출처: <a href="https://www.schoolinfo.go.kr/ei/ss/Pneiss_b01_s0.do?SHL_IDF_CD=' + sc.sid + '" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:2px">학교알리미</a> 학교현황·졸업생의 진로 현황(2026년 11월 공시) · 확인일 2026-12-13</p>'
         + '</article>';
