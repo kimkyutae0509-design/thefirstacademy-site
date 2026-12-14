@@ -6,7 +6,7 @@
 'use strict';
 
 var VERSION = 'thefirst-v1.0.0';
-var CACHE = 'thefirst-static-v1.6';
+var CACHE = 'thefirst-static-v1.7';
 
 var PRECACHE = [
   '/',

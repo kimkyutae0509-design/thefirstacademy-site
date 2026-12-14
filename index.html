@@ -324,21 +324,21 @@ ul{padding:0;list-style:none}
 /* ---------- 모바일 드로어 ---------- */
 .drawer{
   position:fixed;inset:0;z-index:99;background:var(--navy);color:#fff;
-  display:flex;flex-direction:column;padding:calc(var(--header-h) + 24px) var(--pad) calc(32px + env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;padding:calc(var(--header-h) + 14px) var(--pad) calc(20px + env(safe-area-inset-bottom));
   opacity:0;visibility:hidden;transform:translateY(-8px);
   transition:opacity .3s var(--ease),transform .3s var(--ease),visibility .3s;
   overflow-y:auto;pointer-events:none;
 }
 .drawer.is-open{opacity:1;visibility:visible;transform:none;pointer-events:auto}
-.drawer__eyebrow{font-family:var(--latin);font-size:12px;letter-spacing:.3em;color:var(--gold);margin-bottom:18px}
+.drawer__eyebrow{font-family:var(--latin);font-size:11px;letter-spacing:.28em;color:var(--gold);margin-bottom:8px}
 .drawer nav{display:flex;flex-direction:column}
 .drawer nav a{
-  font-family:var(--serif);font-size:24px;font-weight:600;letter-spacing:-.02em;color:#fff;
-  padding:16px 0;border-bottom:1px solid var(--navy-line);display:flex;align-items:center;justify-content:space-between;gap:12px
+  font-family:var(--serif);font-size:17px;font-weight:600;letter-spacing:-.02em;color:#fff;
+  padding:8px 0;border-bottom:1px solid var(--navy-line);display:flex;align-items:center;justify-content:space-between;gap:12px
 }
-.drawer nav a i{font-family:var(--latin);font-size:13px;color:var(--gold);font-style:normal;letter-spacing:.1em}
-.drawer__actions{display:flex;flex-direction:column;gap:10px;margin-top:28px}
-.drawer__info{margin-top:auto;padding-top:28px;font-size:13px;line-height:1.9;color:#8f9ab0}
+.drawer nav a i{font-family:var(--latin);font-size:12px;color:var(--gold);font-style:normal;letter-spacing:.1em}
+.drawer__actions{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.drawer__info{margin-top:14px;padding-top:12px;font-size:12px;line-height:1.6;color:#8f9ab0}
 .drawer__info strong{color:#fff;display:block;font-size:14px;margin-bottom:4px}
 body.no-scroll{overflow:hidden}
 section[id][tabindex="-1"]:focus{outline:none}
@@ -2285,6 +2285,7 @@ section[id][tabindex="-1"]:focus{outline:none}
   var drawer = $('#drawer');
 
   function openDrawer(){
+    drawer.scrollTop = 0;
     drawer.classList.add('is-open');
     burger.setAttribute('aria-expanded', 'true');
     burger.setAttribute('aria-label', '메뉴 닫기');
