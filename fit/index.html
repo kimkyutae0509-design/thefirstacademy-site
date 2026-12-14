@@ -473,17 +473,17 @@
      A(+1) 쪽일수록 소수 밀착·점검·반복 구조가 맞습니다.
      --------------------------------------------------------- */
   var QUIZ = [
-    {axis:'s', q:'수업 중 이해가 안 되는 부분이 생기면', sub:'질문이 편한 인원 규모를 봅니다.', a:'바로 손을 들어 묻는다', b:'표시해 두고 혼자 정리한다'},
-    {axis:'m', q:'학원 숙제와 오답은', sub:'관리가 필요한 정도를 봅니다.', a:'확인받아야 끝까지 한다', b:'스스로 계획해 끝낸다'},
-    {axis:'s', q:'집중이 가장 잘 되는 수업은', sub:'소수 정예와 대형 강의 중 어디서 힘이 나는지 봅니다.', a:'여섯 명 안팎, 내 답을 바로 봐 주는 반', b:'판서와 진도가 또렷한 큰 강의'},
-    {axis:'r', q:'새 단원을 배울 때', sub:'반복과 원리 중 어느 쪽으로 익히는지 봅니다.', a:'예제를 여러 번 반복해 익힌다', b:'원리를 이해하고 응용으로 넘어간다'},
-    {axis:'m', q:'시험 2주 전, 내 계획은', sub:'계획을 세우고 점검받는 방식을 봅니다.', a:'무엇을 먼저 할지 정해 주면 좋다', b:'내가 우선순위를 정한다'},
-    {axis:'s', q:'선생님이 내 풀이를 한 줄씩 짚어 주면', sub:'피드백을 받는 방식을 봅니다.', a:'그 자리에서 고치는 게 좋다', b:'내 속도대로 하고 싶다'},
-    {axis:'r', q:'60점 미만이면 다시 보는 재시험', sub:'평가 방식을 어떻게 받아들이는지 봅니다.', a:'통과할 때까지 다시 보는 게 좋다', b:'한 번 보고 다음 단원으로 가는 게 좋다'},
-    {axis:'m', q:'성적이 오르는 순간은', sub:'무엇이 계기였는지 봅니다.', a:'점검받고 약점을 메웠을 때', b:'내 방식대로 밀어붙였을 때'},
-    {axis:'s', q:'수업에서 가장 답답한 순간은', sub:'어떤 수업이 편한지 봅니다.', a:'진도가 빨라 내가 이해했는지 확인 없이 넘어갈 때', b:'설명이 길어 혼자 풀 시간이 부족할 때'},
-    {axis:'m', q:'내신 2주 전, 가장 필요한 것은', sub:'시험 대비에 필요한 도움을 봅니다.', a:'학교·학년별로 범위를 다시 정리해 주는 반', b:'혼자 기출을 돌릴 수 있는 시간'},
-    {axis:'r', q:'성적이 올랐던 경험에 가까운 쪽은', sub:'어떤 방식으로 성적이 오르는지 봅니다.', a:'같은 유형을 여러 번 풀어서', b:'원리를 이해하고 나서'},
+    {axis:'s', q:'수업 중 이해가 안 되는 부분이 생기면', sub:'질문이 편한 인원 규모를 봅니다.', a:'바로 손을 들어 묻는다', b:'수업 후나 쉬는 시간에 따로 묻는다', c:'표시해 두고 혼자 정리한다'},
+    {axis:'m', q:'학원 숙제와 오답은', sub:'관리가 필요한 정도를 봅니다.', a:'확인받아야 끝까지 한다', b:'큰 틀은 혼자 하고 점검만 받는다', c:'스스로 계획해 끝낸다'},
+    {axis:'s', q:'집중이 가장 잘 되는 수업은', sub:'소수 정예와 대형 강의 중 어디서 힘이 나는지 봅니다.', a:'여섯 명 안팎, 내 답을 바로 봐 주는 반', b:'적당한 인원에서 설명과 질문을 같이 듣는 반', c:'판서와 진도가 또렷한 큰 강의'},
+    {axis:'r', q:'새 단원을 배울 때', sub:'반복과 원리 중 어느 쪽으로 익히는지 봅니다.', a:'예제를 여러 번 반복해 익힌다', b:'핵심 원리를 듣고 기본 문제로 다진다', c:'원리를 이해하고 응용으로 넘어간다'},
+    {axis:'m', q:'시험 2주 전, 내 계획은', sub:'계획을 세우고 점검받는 방식을 봅니다.', a:'무엇을 먼저 할지 정해 주면 좋다', b:'큰 계획만 잡고 확인받으며 조율한다', c:'내가 우선순위를 정한다'},
+    {axis:'s', q:'선생님이 내 풀이를 한 줄씩 짚어 주면', sub:'피드백을 받는 방식을 봅니다.', a:'그 자리에서 고치는 게 좋다', b:'막힌 부분만 짚어 주면 좋다', c:'내 속도대로 하고 싶다'},
+    {axis:'r', q:'60점 미만이면 다시 보는 재시험', sub:'평가 방식을 어떻게 받아들이는지 봅니다.', a:'통과할 때까지 다시 보는 게 좋다', b:'약한 문제만 다시 확인하면 좋다', c:'한 번 보고 다음 단원으로 가는 게 좋다'},
+    {axis:'m', q:'성적이 오르는 순간은', sub:'무엇이 계기였는지 봅니다.', a:'점검받고 약점을 메웠을 때', b:'설명과 혼자 정리가 균형 맞을 때', c:'내 방식대로 밀어붙였을 때'},
+    {axis:'s', q:'수업에서 가장 답답한 순간은', sub:'어떤 수업이 편한지 봅니다.', a:'진도가 빨라 내가 이해했는지 확인 없이 넘어갈 때', b:'질문과 진도 속도가 내 템포와 어긋날 때', c:'설명이 길어 혼자 풀 시간이 부족할 때'},
+    {axis:'m', q:'내신 2주 전, 가장 필요한 것은', sub:'시험 대비에 필요한 도움을 봅니다.', a:'학교·학년별로 범위를 다시 정리해 주는 반', b:'핵심 정리와 기출 풀이를 함께 점검받는 시간', c:'혼자 기출을 돌릴 수 있는 시간'},
+    {axis:'r', q:'성적이 올랐던 경험에 가까운 쪽은', sub:'어떤 방식으로 성적이 오르는지 봅니다.', a:'같은 유형을 여러 번 풀어서', b:'원리 이해 뒤 오답을 다시 풀어서', c:'원리를 이해하고 나서'},
     {axis:'concern', q:'지금 가장 큰 고민은', sub:'추천 트랙의 강조점을 정하는 데만 씁니다.', a:'약점 보완·기초 다지기', b:'심화·선행으로 올리기', c:'시험 대비 습관·공부 계획'}
   ];
 
@@ -673,20 +673,31 @@
       return;
     }
 
-    [{v:1,l:item.a},{v:-1,l:item.b}].forEach(function(o, idx){
+    [{v:1,l:item.a},{v:0,l:item.b},{v:-1,l:item.c}].forEach(function(o, idx){
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'mopt';
       b.setAttribute('role','radio');
       b.setAttribute('aria-checked','false');
-      b.innerHTML = '<span class="mopt__k">' + (idx === 0 ? 'A' : 'B') + '</span><span>' + o.l + '</span>';
-      b.addEventListener('click', function(){ chooseSide(b, o.v); });
+      b.innerHTML = '<span class="mopt__k">' + String.fromCharCode(65 + idx) + '</span><span>' + o.l + '</span>';
+      b.addEventListener('click', function(){
+        Array.prototype.forEach.call(qOpts.querySelectorAll('.mopt'), function(x){ x.classList.remove('is-on'); x.setAttribute('aria-checked','false'); });
+        b.classList.add('is-on');
+        b.setAttribute('aria-checked','true');
+        state.answers[i] = {side: o.v};
+        nextBtn.disabled = false;
+      });
       qOpts.appendChild(b);
     });
     var prev = state.answers[i];
     if (prev) {
+      var sideIdx = prev.side > 0 ? 0 : (prev.side === 0 ? 1 : 2);
       var btns = qOpts.querySelectorAll('.mopt');
-      if (btns[prev.side > 0 ? 0 : 1]) chooseSide(btns[prev.side > 0 ? 0 : 1], prev.side, prev.strength);
+      if (btns[sideIdx]) {
+        btns[sideIdx].classList.add('is-on');
+        btns[sideIdx].setAttribute('aria-checked','true');
+        nextBtn.disabled = false;
+      }
     }
   }
 
@@ -763,12 +774,12 @@
     QUIZ.forEach(function(q, i){
       if (AXIS_N[q.axis] === undefined) return;
       var a = state.answers[i];
-      if (a) sums[q.axis] += a.side * a.strength;
+      if (a) sums[q.axis] += a.side;
     });
     var out = {};
     ['s','m','r'].forEach(function(k){
       var n = AXIS_N[k];
-      out[k] = (sums[k] + 2 * n) / (4 * n) * 10;
+      out[k] = (sums[k] + n) / (2 * n) * 10;
       out[k] = Math.max(0, Math.min(10, out[k]));
     });
     return out;
@@ -832,7 +843,7 @@
     $('fitLabel').textContent = fitBand(fit);
 
     var why = [];
-    why.push('<p><b>왜 이 결과인가</b> — 질문·밀착도 <b>' + s.s.toFixed(1) + '</b>(' + axisWord(s.s) + '), 관리 필요도 <b>' + s.m.toFixed(1) + '</b>(' + axisWord(s.m) + '), 반복 학습 <b>' + s.r.toFixed(1) + '</b>(' + axisWord(s.r) + ')로 계산했습니다. 세 축의 답변에 강도를 반영해 0~10으로 환산한 값입니다.</p>');
+    why.push('<p><b>왜 이 결과인가</b> — 질문·밀착도 <b>' + s.s.toFixed(1) + '</b>(' + axisWord(s.s) + '), 관리 필요도 <b>' + s.m.toFixed(1) + '</b>(' + axisWord(s.m) + '), 반복 학습 <b>' + s.r.toFixed(1) + '</b>(' + axisWord(s.r) + ')로 계산했습니다. 세 축의 답변을 0~10으로 환산한 값입니다.</p>');
     if (state.concern && CONCERN_NOTE[state.concern]) {
       why.push('<p><b>지금 고민</b> — ' + CONCERN_NOTE[state.concern] + '</p>');
     }

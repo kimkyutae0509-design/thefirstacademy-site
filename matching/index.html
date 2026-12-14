@@ -462,14 +462,14 @@
   };
 
   var QUIZ = [
-    {axis:'c', q:'시험에서 친구가 나보다 잘 본 걸 알았을 때', sub:'경쟁 자극을 어떻게 받아들이는지 봅니다.', a:'자극받아 더 한다', b:'내 페이스가 흔들린다'},
-    {axis:'c', q:'반 평균이 높은 학교와, 내가 상위권인 학교 중 하나라면', sub:'어느 쪽을 고르는지 봅니다.', a:'반 평균이 높은 학교', b:'내가 상위권인 학교'},
-    {axis:'d', q:'공부 계획은 누가 세우나요?', sub:'자기주도와 관리 필요도를 봅니다.', a:'내가 세운다', b:'누가 잡아줘야 한다'},
-    {axis:'d', q:'숙제·시험 일정 관리', sub:'일정을 챙기는 방식입니다.', a:'스스로 챙긴다', b:'알림·점검이 필요하다'},
-    {axis:'n', q:'내가 잘 보는 시험은', sub:'내신형과 탐구형을 가릅니다.', a:'범위가 정해진 학교 시험', b:'처음 보는 문제를 푸는 시험'},
-    {axis:'n', q:'좋아하는 공부는', sub:'공부의 폭을 봅니다.', a:'교과서·기출 반복', b:'넓게 파고드는 탐구'},
-    {axis:'l', q:'통학에 30분 이상 걸리면', sub:'거리와 환경 중 무엇을 먼저 보는지 봅니다.', a:'힘들다', b:'학교가 맞으면 괜찮다'},
-    {axis:'l', q:'학교 선택에서 더 중요한 건', sub:'선택 기준을 봅니다.', a:'집에서 가까운 것', b:'프로그램·분위기'},
+    {axis:'c', q:'시험에서 친구가 나보다 잘 본 걸 알았을 때', sub:'경쟁 자극을 어떻게 받아들이는지 봅니다.', a:'자극받아 더 한다', b:'참고만 하고 내 공부를 이어 간다', c:'내 페이스가 흔들린다'},
+    {axis:'c', q:'반 평균이 높은 학교와, 내가 상위권인 학교 중 하나라면', sub:'어느 쪽을 고르는지 봅니다.', a:'반 평균이 높은 학교', b:'적당히 경쟁이 있는 중간 수준 학교', c:'내가 상위권인 학교'},
+    {axis:'d', q:'공부 계획은 누가 세우나요?', sub:'자기주도와 관리 필요도를 봅니다.', a:'내가 세운다', b:'큰 틀은 내가 잡고 조언을 받는다', c:'누가 잡아줘야 한다'},
+    {axis:'d', q:'숙제·시험 일정 관리', sub:'일정을 챙기는 방식입니다.', a:'스스로 챙긴다', b:'중요한 마감만 한 번 더 챙겨 주면 좋다', c:'알림·점검이 필요하다'},
+    {axis:'n', q:'내가 잘 보는 시험은', sub:'내신형과 탐구형을 가릅니다.', a:'범위가 정해진 학교 시험', b:'두 유형 모두 무난한 편이다', c:'처음 보는 문제를 푸는 시험'},
+    {axis:'n', q:'좋아하는 공부는', sub:'공부의 폭을 봅니다.', a:'교과서·기출 반복', b:'기본을 다진 뒤 탐구도 조금씩 한다', c:'넓게 파고드는 탐구'},
+    {axis:'l', q:'통학에 30분 이상 걸리면', sub:'거리와 환경 중 무엇을 먼저 보는지 봅니다.', a:'힘들다', b:'상황에 따라 감수할 수 있다', c:'학교가 맞으면 괜찮다'},
+    {axis:'l', q:'학교 선택에서 더 중요한 건', sub:'선택 기준을 봅니다.', a:'집에서 가까운 것', b:'거리와 분위기 둘 다 비슷하게 본다', c:'프로그램·분위기'},
     {type:'level'},
     {type:'level'},
     {type:'level'},
@@ -480,7 +480,7 @@
 
   var LEVEL_Q = [
     {key:'grade', q:'현재 내신은 어느 구간인가요?', sub:'성적을 저장하지 않습니다. 도전·적정·안정 표시에만 씁니다.', opts:[
-      {v:4,l:'상위권 (전교 10% 이내)'},{v:3,l:'중상위권 (30% 이내)'},{v:2,l:'중위권 (50% 내외)'},{v:1,l:'중하위권'}
+      {v:4,l:'상위권 (전교 10% 이내)'},{v:3,l:'중상위권 (10~30%)'},{v:2,l:'중위권 이하 (30% 이후)'}
     ]},
     {key:'eng', q:'영어는 어느 쪽에 가깝나요?', sub:'보완점 문구를 고르는 데 씁니다.', opts:[
       {v:'high',l:'강한 편'},{v:'mid',l:'보통'},{v:'low',l:'약한 편'}
@@ -569,21 +569,31 @@
     if (item.q) {
       qText.textContent = item.q;
       qSub.textContent = item.sub || '';
-      [{v:1,l:item.a},{v:-1,l:item.b}].forEach(function(o, idx){
+      [{v:1,l:item.a},{v:0,l:item.b},{v:-1,l:item.c}].forEach(function(o, idx){
         var b = document.createElement('button');
         b.type = 'button';
         b.className = 'mopt';
         b.setAttribute('role','radio');
         b.setAttribute('aria-checked','false');
-        b.innerHTML = '<span class="mopt__k">' + (idx === 0 ? 'A' : 'B') + '</span><span>' + o.l + '</span>';
-        b.addEventListener('click', function(){ chooseSide(b, o.v); });
+        b.innerHTML = '<span class="mopt__k">' + String.fromCharCode(65 + idx) + '</span><span>' + o.l + '</span>';
+        b.addEventListener('click', function(){
+          Array.prototype.forEach.call(qOpts.querySelectorAll('.mopt'), function(x){ x.classList.remove('is-on'); x.setAttribute('aria-checked','false'); });
+          b.classList.add('is-on');
+          b.setAttribute('aria-checked','true');
+          state.answers[i] = {side: o.v};
+          nextBtn.disabled = false;
+        });
         qOpts.appendChild(b);
       });
       var prev = state.answers[i];
       if (prev) {
-        var sideIdx = prev.side > 0 ? 0 : 1;
+        var sideIdx = prev.side > 0 ? 0 : (prev.side === 0 ? 1 : 2);
         var btns = qOpts.querySelectorAll('.mopt');
-        if (btns[sideIdx]) chooseSide(btns[sideIdx], prev.side, prev.strength, true);
+        if (btns[sideIdx]) {
+          btns[sideIdx].classList.add('is-on');
+          btns[sideIdx].setAttribute('aria-checked','true');
+          nextBtn.disabled = false;
+        }
       }
     } else if (item.type === 'level') {
       var q = LEVEL_Q[state.levelCount()];
@@ -712,10 +722,10 @@
     for (var i = 0; i < 8; i++) {
       var q = QUIZ[i], a = state.answers[i];
       if (!q.axis || !a) continue;
-      sums[q.axis] += a.side * a.strength;
+      sums[q.axis] += a.side;
     }
     var s = {};
-    Object.keys(sums).forEach(function(k){ s[k] = (sums[k] + 4) / 8 * 10; });
+    Object.keys(sums).forEach(function(k){ s[k] = (sums[k] + 2) / 4 * 10; });
     var envC = state.env.commute || 7;
     s.l = s.l * 0.6 + envC * 0.4;
     return s;
