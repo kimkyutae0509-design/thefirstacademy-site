@@ -652,13 +652,13 @@
     qSub.textContent = item.sub || '';
 
     if (item.axis === 'concern') {
-      [{v:'a',l:item.a},{v:'b',l:item.b},{v:'c',l:item.c}].forEach(function(o){
+      [{v:'a',l:item.a},{v:'b',l:item.b},{v:'c',l:item.c}].forEach(function(o, idx){
         var b = document.createElement('button');
         b.type = 'button';
         b.className = 'mopt';
         b.setAttribute('role','radio');
         b.setAttribute('aria-checked','false');
-        b.innerHTML = '<span class="mopt__k"></span><span>' + o.l + '</span>';
+        b.innerHTML = '<span class="mopt__k">' + String.fromCharCode(65 + idx) + '</span><span>' + o.l + '</span>';
         b.addEventListener('click', function(){
           Array.prototype.forEach.call(qOpts.querySelectorAll('.mopt'), function(x){ x.classList.remove('is-on'); x.setAttribute('aria-checked','false'); });
           b.classList.add('is-on');
@@ -709,7 +709,7 @@
       b.className = 'mopt';
       b.setAttribute('role','radio');
       b.setAttribute('aria-checked','false');
-      b.innerHTML = '<span class="mopt__k"></span><span>' + label + '</span>';
+      b.innerHTML = '<span class="mopt__k">' + (i === 0 ? 'A' : 'B') + '</span><span>' + label + '</span>';
       b.addEventListener('click', function(){
         Array.prototype.forEach.call(strengthOpts.querySelectorAll('.mopt'), function(x){ x.classList.remove('is-on'); x.setAttribute('aria-checked','false'); });
         b.classList.add('is-on');

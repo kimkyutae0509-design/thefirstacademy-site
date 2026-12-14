@@ -589,14 +589,14 @@
       var q = LEVEL_Q[state.levelCount()];
       qText.textContent = q.q;
       qSub.textContent = q.sub;
-      q.opts.forEach(function(o){
+      q.opts.forEach(function(o, idx){
         var b = document.createElement('button');
         b.type = 'button';
         b.className = 'mopt';
         b.setAttribute('role','radio');
         var on = state.level[q.key] === o.v;
         if (on) b.classList.add('is-on');
-        b.innerHTML = '<span class="mopt__k"></span><span>' + o.l + '</span>';
+        b.innerHTML = '<span class="mopt__k">' + String.fromCharCode(65 + idx) + '</span><span>' + o.l + '</span>';
         b.addEventListener('click', function(){
           Array.prototype.forEach.call(qOpts.querySelectorAll('.mopt'), function(x){ x.classList.remove('is-on'); });
           b.classList.add('is-on');
@@ -610,13 +610,13 @@
       var e = ENV_Q[state.envCount()];
       qText.textContent = e.q;
       qSub.textContent = e.sub;
-      e.opts.forEach(function(o){
+      e.opts.forEach(function(o, idx){
         var b = document.createElement('button');
         b.type = 'button';
         b.className = 'mopt';
         b.setAttribute('role','radio');
         if (state.env[e.key] === o.v) b.classList.add('is-on');
-        b.innerHTML = '<span class="mopt__k"></span><span>' + o.l + '</span>';
+        b.innerHTML = '<span class="mopt__k">' + String.fromCharCode(65 + idx) + '</span><span>' + o.l + '</span>';
         b.addEventListener('click', function(){
           Array.prototype.forEach.call(qOpts.querySelectorAll('.mopt'), function(x){ x.classList.remove('is-on'); });
           b.classList.add('is-on');
@@ -651,7 +651,7 @@
       b.type = 'button';
       b.className = 'mopt';
       b.setAttribute('role','radio');
-      b.innerHTML = '<span class="mopt__k"></span><span>' + labels[i] + '</span>';
+      b.innerHTML = '<span class="mopt__k">' + (i === 0 ? 'A' : 'B') + '</span><span>' + labels[i] + '</span>';
       b.addEventListener('click', function(){
         Array.prototype.forEach.call(strengthOpts.querySelectorAll('.mopt'), function(x){ x.classList.remove('is-on'); });
         b.classList.add('is-on');
