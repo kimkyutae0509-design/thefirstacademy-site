@@ -419,7 +419,7 @@
     {id:'haesong', name:'인천해송고등학교', short:'해송고', gender:'여', type:'일반고', founded:'2010', students:937, perClass:30.2, perTeacher:16.4, dong:'송도동', addr:'인천 연수구 해송로 20', tel:'032-831-0321', home:'https://ihs.icehs.kr', sid:'eb558cd3-53f1-479e-a8c2-9558e6189014', grads:[50.1,55.6,57.0],
       note:'공립 일반고 · 2010년 개교 · 송도동', admission:'평준화 일반고(교육청 배정)', profile:{c:8.8,d:5,n:9,l:9}},
     {id:'bakmun', name:'박문여자고등학교', short:'박문여고', gender:'여', type:'일반고', founded:'1951', students:903, perClass:29.1, perTeacher:14.8, dong:'송도동', addr:'인천 연수구 송도과학로51번길 16', tel:'032-550-1940', home:'https://bakmun.icehs.kr', sid:'adae7ed6-7dee-4fbb-bcda-19d0b99935c7', grads:[57.2,49.7,53.5],
-      note:'사립 일반고 · 1951년 개교 · 송도동', admission:'평준화 일반고(교육청 배정)', profile:{c:7.2,d:4,n:9,l:9}},
+      note:'사립 일반고 · 1951년 개교 · 송도동 · 시험 난이도 보통(실수 시 등급 하락 위험)', admission:'평준화 일반고(교육청 배정)', profile:{c:6.5,d:4,n:8.5,l:9}},
     {id:'posco', name:'인천포스코고등학교', short:'포스코고', gender:'공', type:'자사고', founded:'2015', students:723, perClass:30.1, perTeacher:13.1, dong:'송도동', addr:'인천 연수구 컨벤시아대로42번길 50', tel:'032-850-8600', home:'http://icpa.icehs.kr', sid:'cd460ab8-5f2f-465a-bf69-d0093a7c8d41', grads:[70.0,61.5,78.4],
       note:'사립 자율형사립고 · 2015년 개교 · 남녀공학', admission:'자사고 별도 전형(요강 확인)', profile:{c:10,d:8,n:6,l:9}},
     {id:'iasa', name:'인천과학예술영재학교', short:'영재학교', gender:'공', type:'영재학교', founded:'2016', students:238, perClass:15.9, perTeacher:5.1, dong:'송도동', addr:'인천 연수구 아카데미로 192', tel:'032-890-6700', home:'https://iasa.icehs.kr', sid:'8a3c221a-16d9-4e7b-90a8-058e9a6cdba2', grads:[96.2,97.5,98.8],
@@ -735,6 +735,7 @@
   }
 
   function difficulty(school){
+    if (school.id === 'bakmun') return 2;
     if (school.type === '자사고') return 5;
     if (school.type === '영재학교') return 4.5;
     var d = 2;
@@ -743,7 +744,8 @@
     else if (school.perClass >= 26) d += 0.5;
     return d;
   }
-  function difficultyLabel(sc){
+  function difficultyLabel(sc, school){
+    if (school && school.id === 'bakmun') return '보통 (변별력 낮음 · 실수 주의)';
     if (sc >= 4) return '높음';
     if (sc >= 3) return '중간';
     return '낮음';
@@ -834,7 +836,7 @@
       var sc = item.school;
       var band = gradBand(sc);
       var tag = tagFor(sc);
-      var diff = difficultyLabel(difficulty(sc));
+      var diff = difficultyLabel(difficulty(sc), sc);
       var why = [
         '<b>규모·밀도</b> — 학급당 ' + sc.perClass + '명 · 재학 ' + sc.students + '명. ' + pickWord(sc.profile.c, '학급 규모가 작아 경쟁 자극이 낮은 편입니다', '경쟁 자극은 중간 정도입니다', '학급 밀도가 높아 경쟁 자극이 큰 편입니다') + '.',
         '<b>학습 구조</b> — ' + sc.note + '. ' + (sc.type === '일반고' ? '내신 비중이 큰 평준화 일반고 구조입니다' : sc.type === '자사고' ? '별도 전형으로 선발하고 수능·탐구 비중이 상대적으로 큰 구조입니다' : '탐구·연구 중심 교육과정입니다') + '. 학생의 자기주도 지수는 ' + s.d.toFixed(1) + ', 내신 지수는 ' + s.n.toFixed(1) + '. ' + fitPhrase(s.d, sc.profile.d) + '.',
@@ -894,6 +896,9 @@
 
   function keepPoints(sc, s){
     var out = [];
+    if (sc.id === 'bakmun') {
+      out.push('<p><b>박문여고 출제 경향</b> — 시험 문제 자체 난이도는 평이한 편입니다. 다만 상위권 변별력이 낮아 1~2문제 실수만으로도 등급이 크게 떨어질 수 있어, 어려운 심화 문제보다 아는 문제를 실수 없이 완벽하게 맞히는 정밀함이 핵심입니다.</p>');
+    }
     if (state.level.eng === 'low') {
       out.push('<p><b>영어</b> — 고1 첫 시험은 제목 추론·어법·순서 배열이 처음부터 깔립니다. GW-6 5단계로 어법·쓰기를 반복하고, 60점 미만은 재시험으로 넘깁니다.</p>');
     } else if (state.level.eng === 'mid') {
@@ -1067,7 +1072,7 @@
   function renderSchoolGrid(){
     var html = SCHOOLS.map(function(sc){
       var band = gradBand(sc);
-      var diff = difficultyLabel(difficulty(sc));
+      var diff = difficultyLabel(difficulty(sc), sc);
       return '<article class="mschool">'
         + '<div class="mschool__top"><h3 class="mschool__name">' + sc.name + '</h3>'
         + '<span class="mschool__kind">' + sc.type + '</span>'
