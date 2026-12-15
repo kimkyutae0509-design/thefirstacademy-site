@@ -335,7 +335,7 @@
           <p><b>자기주도 요구</b> — 학급당 학생 수(클수록 교사 1인당 관심이 분산), 학교 유형, 1,000명 이상 규모를 합산했습니다. 값이 높을수록 스스로 일정을 챙겨야 하는 환경입니다.</p>
           <p><b>내신 비중</b> — 일반고 8, 자사고 5, 영재학교 2를 기본으로 하고 학급당 29명 이상이면 1을 더했습니다. 값이 높을수록 내신 등급 관리의 비중이 큰 구조입니다.</p>
           <p><b>통학 거리</b> — 학원(송도 3공구)에서 같은 동 9, 옥련동 6, 동춘동·연수동 4로 두었습니다. 개인의 실제 통학 시간과 다를 수 있습니다.</p>
-          <p><b>체감 난이도</b> — 학급당 학생 수, 학교 유형, 내신 출제 경향을 반영해 낮음·중간·높음 구간을 나눴습니다. 진학률은 이 값에 넣지 않았습니다. 2027년 개교 예정교는 자료가 없어 표시하지 않습니다.</p>
+          <p><b>체감 난이도</b> — 학급당 학생 수, 학교 유형, 입학생 학업 수준과 교과별 학업성취도 공시(2026년 9월)·내신 출제 경향을 반영해 낮음·중간·높음 구간을 나눴습니다. 2027년 개교 예정교는 자료가 없어 표시하지 않습니다.</p>
         </div>
       </div>
     </div>
@@ -419,15 +419,15 @@
      --------------------------------------------------------- */
   var SCHOOLS = [
     {id:'shinsong', name:'신송고등학교', short:'신송고', gender:'남', type:'일반고', founded:'2005', students:1008, perClass:29.6, perTeacher:15.3, dong:'송도동', addr:'인천 연수구 신송로6번길 56', tel:'032-851-1612', home:'http://shinsong-h.icehs.kr', sid:'327b187d-a1d4-4a28-94a8-40eab5970da5', grads:[69.5,80.1,77.3],
-      note:'공립 일반고 · 2005년 개교 · 송도동', examTrend:'영어 40지문+·서답형(18점) + 수학 교과서·부교재 연계 중상 난이도', admission:'평준화 일반고(교육청 배정)', profile:{c:7.2,d:5,n:9,l:9}},
+      note:'공립 일반고 · 2005년 개교 · 송도동', examTrend:'영어 40지문+·서답형(18점, 공시 평균 64점대 최난) + 수학 교과서·부교재 연계 중상 난이도', admission:'평준화 일반고(교육청 배정)', profile:{c:7.2,d:5,n:9,l:9}},
     {id:'yeonsong', name:'인천연송고등학교', short:'연송고', gender:'남', type:'일반고', founded:'2013', students:910, perClass:29.4, perTeacher:15.4, dong:'송도동', addr:'인천 연수구 컨벤시아대로42번길 72', tel:'032-712-2000', home:'http://iys.icehs.kr', sid:'e01bbc73-b516-4f3b-baa8-ae9289e2a795', grads:[46.7,54.3,83.8],
-      note:'공립 일반고 · 2013년 개교 · 송도동', examTrend:'영어 서술형 0문항(어법·순서·삽입) + 수학 기본·유형 중심 시간 관리', admission:'평준화 일반고(교육청 배정)', profile:{c:7.2,d:4,n:9,l:9}},
+      note:'공립 일반고 · 2013년 개교 · 송도동', examTrend:'영어 서술형 0문항(어법·순서·삽입 변별) + 수학 공시 평균 61.5점대 고난도·시간 관리 중요', admission:'평준화 일반고(교육청 배정)', profile:{c:7.2,d:4,n:9,l:9}},
     {id:'haesong', name:'인천해송고등학교', short:'해송고', gender:'여', type:'일반고', founded:'2010', students:937, perClass:30.2, perTeacher:16.4, dong:'송도동', addr:'인천 연수구 해송로 20', tel:'032-831-0321', home:'https://ihs.icehs.kr', sid:'eb558cd3-53f1-479e-a8c2-9558e6189014', grads:[50.1,55.6,57.0],
-      note:'공립 일반고 · 2010년 개교 · 송도동', examTrend:'높은 학급 밀도 · 영어 어법·서답형 + 수학 모의고사형 준킬러·계산량 변별', admission:'평준화 일반고(교육청 배정)', profile:{c:8.8,d:5,n:9,l:9}},
+      note:'공립 일반고 · 2010년 개교 · 송도동', examTrend:'높은 학급 밀도 · 영어 어법·서답형 + 수학 모의고사형 준킬러(공시 최저권) 변별', admission:'평준화 일반고(교육청 배정)', profile:{c:8.8,d:5,n:9,l:9}},
     {id:'bakmun', name:'박문여자고등학교', short:'박문여고', gender:'여', type:'일반고', founded:'1951', students:903, perClass:29.1, perTeacher:14.8, dong:'송도동', addr:'인천 연수구 송도과학로51번길 16', tel:'032-550-1940', home:'https://bakmun.icehs.kr', sid:'adae7ed6-7dee-4fbb-bcda-19d0b99935c7', grads:[57.2,49.7,53.5],
-      note:'사립 일반고 · 1951년 개교 · 송도동 · 시험 난이도 보통(실수 시 등급 하락 위험)', examTrend:'영어·수학 모두 평이한 편이나 상위권 변별력이 낮아 1~2문항 실수 시 등급 하락', admission:'평준화 일반고(교육청 배정)', profile:{c:6.5,d:4,n:8.5,l:9}},
+      note:'사립 일반고 · 1951년 개교 · 송도동 · 문제 난이도 보통(상위권 실수 주의)', examTrend:'문제 자체는 평이하나 입학 시 기본기 편차로 D·E 비율이 넓고, 상위권은 1~2문항 실수 시 등급 하락', admission:'평준화 일반고(교육청 배정)', profile:{c:6.5,d:4,n:8.5,l:9}},
     {id:'posco', name:'인천포스코고등학교', short:'포스코고', gender:'공', type:'자사고', founded:'2015', students:723, perClass:30.1, perTeacher:13.1, dong:'송도동', addr:'인천 연수구 컨벤시아대로42번길 50', tel:'032-850-8600', home:'http://icpa.icehs.kr', sid:'cd460ab8-5f2f-465a-bf69-d0093a7c8d41', grads:[70.0,61.5,78.4],
-      note:'사립 자율형사립고 · 2015년 개교 · 남녀공학', examTrend:'자사고 특화 · 영어 외부지문·서답형 + 수학 수능형 고난도·서답형 비중 높음', admission:'자사고 별도 전형(요강 확인)', profile:{c:10,d:8,n:6,l:9}},
+      note:'사립 자율형사립고 · 2015년 개교 · 남녀공학', examTrend:'중학교 전 학년 올 A 최상위권이 모여 평균은 높으나 최상위권 등급 경쟁이 극심(영어 외부지문 + 수학 수능형 고난도)', admission:'자사고 별도 전형(요강 확인)', profile:{c:10,d:8,n:6,l:9}},
     {id:'iasa', name:'인천과학예술영재학교', short:'영재학교', gender:'공', type:'영재학교', founded:'2016', students:238, perClass:15.9, perTeacher:5.1, dong:'송도동', addr:'인천 연수구 아카데미로 192', tel:'032-890-6700', home:'https://iasa.icehs.kr', sid:'8a3c221a-16d9-4e7b-90a8-058e9a6cdba2', grads:[96.2,97.5,98.8],
       note:'공립 영재학교 · 2016년 개교 · 탐구·연구 중심', examTrend:'영재학교 전문 · 수·과학 심화 탐구·연구·논술형 평가 중심', admission:'영재학교 별도 전형(요강 확인)', profile:{c:9,d:7.5,n:2,l:9}},
     {id:'songdo', name:'송도고등학교', short:'송도고', gender:'남', type:'일반고', founded:'1906', students:1002, perClass:27.8, perTeacher:15.0, dong:'옥련동', addr:'인천 연수구 독배로 91', tel:'032-627-4080', home:'https://songdo.icehs.kr', sid:'f2957c99-73ef-4ce9-a60e-5d7850d3796c', grads:[53.9,50.7,51.5],
@@ -439,7 +439,7 @@
     {id:'incheon', name:'인천여자고등학교', short:'인천여고', gender:'여', type:'일반고', founded:'1908', students:798, perClass:23.5, perTeacher:11.4, dong:'연수동', addr:'인천 연수구 비류대로506번길 14', tel:'032-810-6300', home:'http://incheon-gh.icehs.kr', sid:'994de83f-5911-492c-9f27-f719cd0bf131', grads:[67.4,44.5,76.5],
       note:'공립 일반고 · 1908년 개교 · 연수동', examTrend:'전통 여고 경쟁 치열 · 영어 지문 변형 + 수학 조건 해석·고난도 문항 변별', admission:'평준화 일반고(교육청 배정)', profile:{c:3,d:3,n:8,l:4}},
     {id:'yeonsu', name:'연수고등학교', short:'연수고', gender:'남', type:'일반고', founded:'1995', students:1041, perClass:29.7, perTeacher:15.3, dong:'연수동', addr:'인천 연수구 원인재로 145', tel:'032-817-0052', home:'http://yeonsu-h.icehs.kr', sid:'c74664db-464e-47ca-91f4-38b75030e1dd', grads:[71.4,55.5,53.1],
-      note:'공립 일반고 · 1995년 개교 · 연수동', examTrend:'영어·수학 모두 교과서·모의고사 균형 출제 · 표준 난이도와 기본기 중심', admission:'평준화 일반고(교육청 배정)', profile:{c:7.2,d:5,n:9,l:4}},
+      note:'공립 일반고 · 1995년 개교 · 연수동', examTrend:'영어·수학 모두 평균은 중간이나 성취도 A 비율(영어 20%·수학 17%)이 낮아 상위권 변별이 큰 편', admission:'평준화 일반고(교육청 배정)', profile:{c:7.2,d:5,n:9,l:4}},
     {id:'yeonsuy', name:'연수여자고등학교', short:'연수여고', gender:'여', type:'일반고', founded:'1995', students:946, perClass:27.8, perTeacher:12.8, dong:'동춘동', addr:'인천 연수구 먼우금로141번길 9', tel:'032-457-1234', home:'http://yeonsug.icehs.kr', sid:'e46f98d0-8ea0-4680-9ee1-1950b48adcd3', grads:[54.3,58.2,49.7],
       note:'공립 일반고 · 1995년 개교 · 동춘동', examTrend:'영어·수학 모두 교과서·기본 개념 위주 출제 · 꼼꼼한 암기와 정확도 싸움', admission:'평준화 일반고(교육청 배정)', profile:{c:5.6,d:3.5,n:8,l:4}}
   ];
@@ -754,12 +754,12 @@
     if (school.id === 'bakmun') return 2;
     if (school.id === 'posco') return 5;
     if (school.id === 'iasa') return 4.5;
-    if (school.id === 'songdo' || school.id === 'incheon' || school.id === 'daegeon' || school.id === 'haesong') return 4;
-    if (school.id === 'shinsong' || school.id === 'yeonsong' || school.id === 'yeonsu') return 3;
+    if (school.id === 'songdo' || school.id === 'incheon' || school.id === 'daegeon' || school.id === 'haesong' || school.id === 'shinsong' || school.id === 'yeonsong') return 4;
+    if (school.id === 'yeonsu' || school.id === 'okryun') return 3;
     return 2;
   }
   function difficultyLabel(sc, school){
-    if (school && school.id === 'bakmun') return '보통 (변별력 낮음 · 실수 주의)';
+    if (school && school.id === 'bakmun') return '보통 (상위권 실수 주의)';
     if (sc >= 4) return '높음';
     if (sc >= 3) return '중간';
     return '낮음';
@@ -911,7 +911,10 @@
   function keepPoints(sc, s){
     var out = [];
     if (sc.id === 'bakmun') {
-      out.push('<p><b>박문여고 출제 경향</b> — 시험 문제 자체 난이도는 평이한 편입니다. 다만 상위권 변별력이 낮아 1~2문제 실수만으로도 등급이 크게 떨어질 수 있어, 어려운 심화 문제보다 아는 문제를 실수 없이 완벽하게 맞히는 정밀함이 핵심입니다.</p>');
+      out.push('<p><b>박문여고 출제 경향</b> — 문제 자체 난이도는 평이한 편이나 입학 시 기본기 편차로 성취도 D·E 비율이 넓고, 상위권은 1~2문제 실수만으로도 등급이 크게 떨어질 수 있어 아는 문제를 실수 없이 맞히는 정밀함이 핵심입니다.</p>');
+    }
+    if (sc.id === 'posco') {
+      out.push('<p><b>포스코고 출제 경향</b> — 중학교 전 학년 올 A를 받은 최상위권 학생들이 모여 있어 전체 평균은 높게 형성되지만, 최상위권 등급 경쟁이 극심합니다. 영어 외부지문·서답형과 수학 수능형 고난도 문항까지 빈틈없이 대비해야 합니다.</p>');
     }
     if (state.level.eng === 'low') {
       out.push('<p><b>영어</b> — 고1 첫 시험은 제목 추론·어법·순서 배열이 처음부터 깔립니다. GW-6 5단계로 어법·쓰기를 반복하고, 60점 미만은 재시험으로 넘깁니다.</p>');
