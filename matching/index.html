@@ -421,7 +421,7 @@
     {id:'shinsong', name:'신송고등학교', short:'신송고', gender:'남', type:'일반고', founded:'2005', students:1008, perClass:29.6, perTeacher:15.3, dong:'송도동', addr:'인천 연수구 신송로6번길 56', tel:'032-851-1612', home:'http://shinsong-h.icehs.kr', sid:'327b187d-a1d4-4a28-94a8-40eab5970da5', grads:[69.5,80.1,77.3],
       note:'공립 일반고 · 2005년 개교 · 송도동', examTrend:'영어 40지문+·서답형(18점, 공시 평균 64점대 최난) + 수학 교과서·부교재 연계 중상 난이도', admission:'평준화 일반고(교육청 배정)', profile:{c:7.2,d:5,n:9,l:9}},
     {id:'yeonsong', name:'인천연송고등학교', short:'연송고', gender:'남', type:'일반고', founded:'2013', students:910, perClass:29.4, perTeacher:15.4, dong:'송도동', addr:'인천 연수구 컨벤시아대로42번길 72', tel:'032-712-2000', home:'http://iys.icehs.kr', sid:'e01bbc73-b516-4f3b-baa8-ae9289e2a795', grads:[46.7,54.3,83.8],
-      note:'공립 일반고 · 2013년 개교 · 송도동', examTrend:'영어 서술형 0문항(어법·순서·삽입 변별) + 수학 공시 평균 61.5점대 고난도·시간 관리 중요', admission:'평준화 일반고(교육청 배정)', profile:{c:7.2,d:4,n:9,l:9}},
+      note:'공립 일반고 · 2013년 개교 · 송도동', examTrend:'영어 서술형 0문항(객관식 어법·순서·삽입) + 수학 기본 개념·유형 중심 · 상위권 내신 확보에 유리한 편', admission:'평준화 일반고(교육청 배정)', profile:{c:7.2,d:4,n:9,l:9}},
     {id:'haesong', name:'인천해송고등학교', short:'해송고', gender:'여', type:'일반고', founded:'2010', students:937, perClass:30.2, perTeacher:16.4, dong:'송도동', addr:'인천 연수구 해송로 20', tel:'032-831-0321', home:'https://ihs.icehs.kr', sid:'eb558cd3-53f1-479e-a8c2-9558e6189014', grads:[50.1,55.6,57.0],
       note:'공립 일반고 · 2010년 개교 · 송도동', examTrend:'높은 학급 밀도 · 영어 어법·서답형 + 수학 모의고사형 준킬러(공시 최저권) 변별', admission:'평준화 일반고(교육청 배정)', profile:{c:8.8,d:5,n:9,l:9}},
     {id:'bakmun', name:'박문여자고등학교', short:'박문여고', gender:'여', type:'일반고', founded:'1951', students:903, perClass:29.1, perTeacher:14.8, dong:'송도동', addr:'인천 연수구 송도과학로51번길 16', tel:'032-550-1940', home:'https://bakmun.icehs.kr', sid:'adae7ed6-7dee-4fbb-bcda-19d0b99935c7', grads:[57.2,49.7,53.5],
@@ -755,7 +755,7 @@
     if (school.id === 'posco') return 5;
     if (school.id === 'iasa') return 4.5;
     if (school.id === 'songdo' || school.id === 'incheon' || school.id === 'haesong' || school.id === 'shinsong') return 4;
-    if (school.id === 'daegeon' || school.id === 'yeonsong' || school.id === 'yeonsu') return 3;
+    if (school.id === 'daegeon' || school.id === 'yeonsu') return 3;
     return 2;
   }
   function difficultyLabel(sc, school){
