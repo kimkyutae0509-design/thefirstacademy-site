@@ -425,7 +425,7 @@
     {id:'haesong', name:'인천해송고등학교', short:'해송고', gender:'여', type:'일반고', founded:'2010', students:937, perClass:30.2, perTeacher:16.4, dong:'송도동', addr:'인천 연수구 해송로 20', tel:'032-831-0321', home:'https://ihs.icehs.kr', sid:'eb558cd3-53f1-479e-a8c2-9558e6189014', grads:[50.1,55.6,57.0],
       note:'공립 일반고 · 2010년 개교 · 송도동', examTrend:'높은 학급 밀도 · 영어 어법·서답형 + 수학 모의고사형 준킬러(공시 최저권) 변별', admission:'평준화 일반고(교육청 배정)', profile:{c:8.8,d:5,n:9,l:9}},
     {id:'bakmun', name:'박문여자고등학교', short:'박문여고', gender:'여', type:'일반고', founded:'1951', students:903, perClass:29.1, perTeacher:14.8, dong:'송도동', addr:'인천 연수구 송도과학로51번길 16', tel:'032-550-1940', home:'https://bakmun.icehs.kr', sid:'adae7ed6-7dee-4fbb-bcda-19d0b99935c7', grads:[57.2,49.7,53.5],
-      note:'사립 일반고 · 1951년 개교 · 송도동 · 문제 난이도 보통(상위권 실수 주의)', examTrend:'문제 자체는 평이하나 입학 시 기본기 편차로 D·E 비율이 넓고, 상위권은 1~2문항 실수 시 등급 하락', admission:'평준화 일반고(교육청 배정)', profile:{c:6.5,d:4,n:8.5,l:9}},
+      note:'사립 일반고 · 1951년 개교 · 송도동 · 체감 난이도 중간(상위권 실수 주의)', examTrend:'문제 자체는 평이하나 입학 시 기본기 편차로 D·E 비율이 넓고, 상위권은 1~2문항 실수 시 등급 하락', admission:'평준화 일반고(교육청 배정)', profile:{c:6.5,d:4,n:8.5,l:9}},
     {id:'posco', name:'인천포스코고등학교', short:'포스코고', gender:'공', type:'자사고', founded:'2015', students:723, perClass:30.1, perTeacher:13.1, dong:'송도동', addr:'인천 연수구 컨벤시아대로42번길 50', tel:'032-850-8600', home:'http://icpa.icehs.kr', sid:'cd460ab8-5f2f-465a-bf69-d0093a7c8d41', grads:[70.0,61.5,78.4],
       note:'사립 자율형사립고 · 2015년 개교 · 남녀공학', examTrend:'중학교 전 학년 올 A 최상위권이 모여 평균은 높으나 최상위권 등급 경쟁이 극심(영어 외부지문 + 수학 수능형 고난도)', admission:'자사고 별도 전형(요강 확인)', profile:{c:10,d:8,n:6,l:9}},
     {id:'iasa', name:'인천과학예술영재학교', short:'영재학교', gender:'공', type:'영재학교', founded:'2016', students:238, perClass:15.9, perTeacher:5.1, dong:'송도동', addr:'인천 연수구 아카데미로 192', tel:'032-890-6700', home:'https://iasa.icehs.kr', sid:'8a3c221a-16d9-4e7b-90a8-058e9a6cdba2', grads:[96.2,97.5,98.8],
@@ -751,15 +751,14 @@
   }
 
   function difficulty(school){
-    if (school.id === 'bakmun') return 2;
     if (school.id === 'posco') return 5;
     if (school.id === 'iasa') return 4.5;
     if (school.id === 'songdo' || school.id === 'incheon' || school.id === 'haesong' || school.id === 'shinsong') return 4;
-    if (school.id === 'yeonsu') return 3;
+    if (school.id === 'bakmun' || school.id === 'yeonsu') return 3;
     return 2;
   }
   function difficultyLabel(sc, school){
-    if (school && school.id === 'bakmun') return '보통 (상위권 실수 주의)';
+    if (school && school.id === 'bakmun') return '중간 (상위권 실수 주의)';
     if (sc >= 4) return '높음';
     if (sc >= 3) return '중간';
     return '낮음';
