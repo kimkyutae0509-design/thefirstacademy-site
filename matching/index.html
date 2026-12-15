@@ -433,7 +433,7 @@
     {id:'songdo', name:'송도고등학교', short:'송도고', gender:'남', type:'일반고', founded:'1906', students:1002, perClass:27.8, perTeacher:15.0, dong:'옥련동', addr:'인천 연수구 독배로 91', tel:'032-627-4080', home:'https://songdo.icehs.kr', sid:'f2957c99-73ef-4ce9-a60e-5d7850d3796c', grads:[53.9,50.7,51.5],
       note:'사립 일반고 · 1906년 개교 · 옥련동', examTrend:'전통 사립 남고 · 영어 고난도 변형 + 수학 킬러 문항·시간 압박 큼', admission:'평준화 일반고(교육청 배정)', profile:{c:5.6,d:4.5,n:8,l:6}},
     {id:'daegeon', name:'인천대건고등학교', short:'대건고', gender:'남', type:'일반고', founded:'1946', students:1033, perClass:31.3, perTeacher:15.9, dong:'동춘동', addr:'인천 연수구 능허대로 437', tel:'032-822-0451', home:'https://idg.icehs.kr', sid:'5d43fa0c-553b-4f03-80e4-c22dc27e0a6a', grads:[46.0,55.5,50.2],
-      note:'사립 일반고 · 1946년 개교 · 동춘동', examTrend:'영어 43지문+·외부지문 연계 + 수학 부교재·모의고사 연계 고난도 변별', admission:'평준화 일반고(교육청 배정)', profile:{c:8.8,d:6,n:9,l:4}},
+      note:'사립 일반고 · 1946년 개교 · 동춘동', examTrend:'영어 부교재·학평 연계(43지문+) 출제가 있으나 전반적인 내신 경쟁 강도는 완만한 편', admission:'평준화 일반고(교육청 배정)', profile:{c:8.8,d:6,n:9,l:4}},
     {id:'okryun', name:'옥련여자고등학교', short:'옥련여고', gender:'여', type:'일반고', founded:'2004', students:865, perClass:27.0, perTeacher:13.3, dong:'옥련동', addr:'인천 연수구 옥골로 77', tel:'032-650-3000', home:'https://ongnyeon-gh.icehs.kr', sid:'ecfe7f9d-24c0-4c6e-8708-473bc64515e4', grads:[47.0,44.6,67.6],
       note:'공립 일반고 · 2004년 개교 · 옥련동', examTrend:'영어 교과서·모의고사 원문 + 수학 교과서·기본 유형 중심(실수 관리)', admission:'평준화 일반고(교육청 배정)', profile:{c:4.6,d:3.5,n:8,l:6}},
     {id:'incheon', name:'인천여자고등학교', short:'인천여고', gender:'여', type:'일반고', founded:'1908', students:798, perClass:23.5, perTeacher:11.4, dong:'연수동', addr:'인천 연수구 비류대로506번길 14', tel:'032-810-6300', home:'http://incheon-gh.icehs.kr', sid:'994de83f-5911-492c-9f27-f719cd0bf131', grads:[67.4,44.5,76.5],
@@ -755,7 +755,7 @@
     if (school.id === 'posco') return 5;
     if (school.id === 'iasa') return 4.5;
     if (school.id === 'songdo' || school.id === 'incheon' || school.id === 'haesong' || school.id === 'shinsong') return 4;
-    if (school.id === 'daegeon' || school.id === 'yeonsu') return 3;
+    if (school.id === 'yeonsu') return 3;
     return 2;
   }
   function difficultyLabel(sc, school){
