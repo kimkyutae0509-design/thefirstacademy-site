@@ -46,6 +46,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@500;600;700;900&display=swap">
 <link rel="stylesheet" href="../assets/pages-20261213.css">
 <link rel="stylesheet" href="../assets/matching-20261213.css">
+<link rel="stylesheet" href="../assets/report-20261217.css">
 
 <script type="application/ld+json">
 {
@@ -270,23 +271,31 @@
           <p class="mtype__kicker">Your Type</p>
           <h3 class="mtype__name" id="typeName"></h3>
           <p class="mtype__tagline" id="typeTagline"></p>
-          <p class="mtype__desc" id="typeDesc"></p>
-          <div class="mtype__axes" id="typeAxes"></div>
+          <p class="mtype__core" id="coreLine"></p>
         </div>
 
         <div class="mres__block">
           <div class="mres__head">
-            <span class="mres__kicker">Match 1–3</span>
+            <span class="mres__kicker">Match 1–2</span>
             <h3 class="mres__title">성향과 가까운 학교</h3>
             <span class="mres__sub" id="matchSub"></span>
           </div>
           <div id="matchList"></div>
-          <div class="mnext-cards" id="newSchoolsNote" hidden></div>
+          <p class="mmore" id="matchMoreNote"></p>
         </div>
 
         <div class="mnext-cards" style="margin-top:24px">
           <b>고교가 정해졌다면, 학원 구조도 확인하세요</b>
           <p>같은 학교에 가도 어떤 반에서 공부하는지에 따라 결과가 달라집니다. 3분 12문항으로 대형 판서 강의와 6명 소수 정예 중 내 성향에 맞는 구조와 추천 트랙을 확인할 수 있습니다. <a href="/fit/" style="color:var(--gold-deep);font-weight:600;text-decoration:underline;text-underline-offset:2px">내 성향으로 찾는 더퍼스트 학원·수업 매칭 →</a></p>
+        </div>
+
+        <div class="mlead" id="reportLead">
+          <b>더 자세한 분석은 방문 상담에서</b>
+          <p>학교별 내신 유불리·세부 지표 분석과 학생 맞춤 학습 처방이 담긴 심화 A4 리포트는 방문 상담 시 원장님이 직접 출력·해설해 드립니다.</p>
+          <div class="mlead__btns">
+            <a class="btn btn--gold" href="tel:032-710-0870">상담 문의 032-710-0870</a>
+            <a class="btn btn--line" href="https://booking.naver.com/booking/13/bizes/1482868" target="_blank" rel="noopener">네이버 예약</a>
+          </div>
         </div>
 
         <div class="mshare">
@@ -310,10 +319,42 @@
           <p>이 테스트는 공식 검사가 아닌 성향 참고 도구입니다. MBTI는 유형 설명을 돕는 참고로만 연결했고, 공식 MBTI 검사 결과와 다를 수 있습니다.</p>
           <p>학교 매칭은 학습 성향과 공개된 학교 환경 지표의 거리로 계산합니다. 진학률은 매칭 점수에 넣지 않고 참고 정보로만 표시하며, 합격 가능성을 숫자로 제시하지 않습니다. 실제 지원은 학교 요강과 상담으로 결정하세요.</p>
         </div>
+
+        <div class="mtrigger">
+          <button type="button" class="mlinkbtn" id="adminOpenBtn">원장님 리포트</button>
+        </div>
       </div>
     </div>
   </div>
 </section>
+
+
+<!-- ==================== 원장님 전용 패널 (인증 후 노출) ==================== -->
+<div class="wrap"><div class="apanel-holder">
+  <section class="apanel" id="adminPanel" hidden aria-label="원장님 전용 리포트 설정">
+    <div class="apanel__head">
+      <p class="apanel__kicker">Principal Report</p>
+      <h3>원장님 전용 심화 리포트</h3>
+      <p>학생 이름·학교/학년과 1:1 상담 코멘트를 입력하면 A4 심화 리포트에 바로 반영됩니다. 인쇄 대화상자에서 ‘대상: PDF로 저장’을 선택하면 PDF 파일로 저장할 수 있습니다.</p>
+    </div>
+    <div class="apanel__grid">
+      <label>학생 이름
+        <input type="text" id="rpName" maxlength="30" placeholder="예: 김더퍼" autocomplete="off">
+      </label>
+      <label>학교/학년
+        <input type="text" id="rpSchool" maxlength="40" placeholder="예: 신송중 3학년" autocomplete="off">
+      </label>
+    </div>
+    <label class="apanel__full">원장님 1:1 상담 코멘트
+      <textarea id="rpComment" rows="4" maxlength="1200" placeholder="학생의 강점, 보완점, 상담 시 전달할 내용을 적어 주세요."></textarea>
+    </label>
+    <div class="apanel__actions">
+      <button type="button" class="btn btn--gold" id="printReportBtn">심화 A4 리포트 출력 / PDF 저장</button>
+      <button type="button" class="btn btn--line" id="adminCloseBtn">패널 닫기</button>
+    </div>
+    <p class="apanel__note" id="adminPanelNote">인쇄 미리보기에서 1~2장 A4로 출력됩니다. 인쇄 대화상자에서 ‘배경 그래픽’을 켜면 막대 그래프와 표 색상이 그대로 인쇄됩니다.</p>
+  </section>
+</div></div>
 
 <!-- ==================== 학교 데이터 ==================== -->
 <section class="section" id="schools" aria-labelledby="schoolsTitle">
@@ -408,6 +449,27 @@
   </a>
   <a class="book" href="#test">매칭 테스트 하기</a>
 </div>
+
+<!-- ==================== 원장님 전용 로그인 모달 ==================== -->
+<div class="alogin" id="adminLogin" hidden>
+  <div class="alogin__box" role="dialog" aria-modal="true" aria-labelledby="adminLoginTitle">
+    <p class="alogin__kicker">ADMIN ONLY</p>
+    <h3 id="adminLoginTitle">원장님 리포트</h3>
+    <p class="alogin__desc">원장님 전용 비밀번호를 입력하세요.</p>
+    <form id="adminLoginForm" autocomplete="off">
+      <label class="sr-only" for="adminPass">비밀번호</label>
+      <input type="password" id="adminPass" inputmode="numeric" placeholder="비밀번호" required>
+      <p class="alogin__err" id="adminErr" role="alert"></p>
+      <div class="alogin__btns">
+        <button type="submit" class="btn btn--navy">확인</button>
+        <button type="button" class="btn btn--line" id="adminCancelBtn">취소</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ==================== A4 인쇄 전용 심화 리포트 (인증 후 생성) ==================== -->
+<div id="adminPrintReport" class="aprint" aria-hidden="true"></div>
 
 <script>
 (function(){
@@ -785,8 +847,8 @@
     return Math.round((1 - dist) * 100);
   }
 
-  function tagFor(school){
-    var level = state.level.grade || 2;
+  function tagFor(school, lvl){
+    var level = lvl || state.level.grade || 2;
     var diff = level - difficulty(school);
     if (diff >= 1) return '안정';
     if (diff >= -0.5) return '적정';
@@ -816,6 +878,8 @@
   }
 
   /* ---------- 결과 ---------- */
+  var lastMatchReport = null;
+
   function showResult(){
     var s = axisScores();
     var typeName = decideType(s);
@@ -825,64 +889,39 @@
 
     $('typeName').innerHTML = typeName.replace('형', '<em>형</em>');
     $('typeTagline').textContent = type.tagline;
-    var mbtiNote = state.mbti
-      ? '선택한 MBTI ' + state.mbti + '는 참고로만 두었고, 유형은 4축 답변으로 정했습니다.'
-      : type.mbti + ' (참고용)';
-    $('typeDesc').textContent = type.desc + ' ' + grade + ' ' + g + ' 기준으로 계산했습니다. ' + mbtiNote;
 
-    $('typeAxes').innerHTML = [
-      ['경쟁 ↔ 안정', s.c >= 5 ? '경쟁 자극' : '안정 성장', '지수 ' + s.c.toFixed(1) + '/10'],
-      ['주도 ↔ 관리', s.d >= 5 ? '자기주도' : '관리·점검', '지수 ' + s.d.toFixed(1) + '/10'],
-      ['내신 ↔ 탐구', s.n >= 5 ? '내신 중심' : '탐구·수능', '지수 ' + s.n.toFixed(1) + '/10'],
-      ['거리 ↔ 환경', s.l >= 6 ? '근거리' : '환경 우선', '지수 ' + s.l.toFixed(1) + '/10']
-    ].map(function(row){
-      return '<div class="mtype__axis"><b>' + row[0] + '</b><span>' + row[1] + '</span><i>' + row[2] + '</i></div>';
-    }).join('');
-
-    var list = SCHOOLS.filter(eligible).map(function(sc){
+    var eligibleList = SCHOOLS.filter(eligible);
+    var list = eligibleList.map(function(sc){
       return {school:sc, score:matchScore(s, sc.profile)};
     }).sort(function(a,b){ return b.score - a.score; }).slice(0,3);
 
-    $('matchSub').textContent = g + ' · ' + grade + ' · 지원 가능 ' + SCHOOLS.filter(eligible).length + '개교 중';
+    $('coreLine').textContent = list[0]
+      ? '1순위 ' + list[0].school.short + ' · 적합도 ' + list[0].score + '% · ' + tagFor(list[0].school) + ' — ' + pickWord(list[0].school.profile.c, '학급 규모가 작아 경쟁 자극이 낮은 편입니다', '경쟁 자극은 중간 정도입니다', '학급 밀도가 높아 경쟁 자극이 큰 편입니다') + '.'
+      : '';
 
-    $('matchList').innerHTML = list.map(function(item, idx){
+    $('matchSub').textContent = g + ' · ' + grade + ' · 지원 가능 ' + eligibleList.length + '개교 중';
+    $('matchMoreNote').textContent = '2순위까지 간단히 요약했습니다. 3순위와 학교별 정밀 비교·세부 지표는 방문 상담 시 심화 A4 리포트에서 확인하실 수 있습니다.';
+
+    $('matchList').innerHTML = list.slice(0,2).map(function(item, idx){
       var sc = item.school;
-      var band = gradBand(sc);
       var tag = tagFor(sc);
       var diff = difficultyLabel(difficulty(sc), sc);
-      var why = [
-        '<b>규모·밀도</b> — 학급당 ' + sc.perClass + '명 · 재학 ' + sc.students + '명. ' + pickWord(sc.profile.c, '학급 규모가 작아 경쟁 자극이 낮은 편입니다', '경쟁 자극은 중간 정도입니다', '학급 밀도가 높아 경쟁 자극이 큰 편입니다') + '.',
-        '<b>학습 구조</b> — ' + sc.note + '. ' + (sc.type === '일반고' ? '내신 비중이 큰 평준화 일반고 구조입니다' : sc.type === '자사고' ? '별도 전형으로 선발하고 수능·탐구 비중이 상대적으로 큰 구조입니다' : '탐구·연구 중심 교육과정입니다') + '. 학생의 자기주도 지수는 ' + s.d.toFixed(1) + ', 내신 지수는 ' + s.n.toFixed(1) + '. ' + fitPhrase(s.d, sc.profile.d) + '.',
-        '<b>진학률 참고</b> — 4년제·국외 대학 진학률 ' + band.series + ' (' + band.dir + '). 매칭 점수에는 넣지 않은 참고값입니다. 통학은 ' + sc.dong + ' 기준입니다.'
-      ].map(function(t){ return '<li>' + t + '</li>'; }).join('');
-
-      var keep = keepPoints(sc, s);
-
-      return '<article class="match">'
+      var meta = sc.type + ' · ' + (sc.gender === '공' ? '남녀공학' : sc.gender + '학교') + ' · ' + sc.dong;
+      var one = '학급당 ' + sc.perClass + '명 · 재학 ' + sc.students + '명. '
+        + pickWord(sc.profile.c, '학급 규모가 작아 경쟁 자극이 낮은 편입니다.', '경쟁 자극은 중간 정도입니다.', '학급 밀도가 높아 경쟁 자극이 큰 편입니다.')
+        + ' ' + fitPhrase(s.d, sc.profile.d) + '.';
+      return '<article class="match match--mini">'
         + '<div class="match__head">'
         + '<span class="match__rank">NO.' + (idx + 1) + '</span>'
         + '<h4 class="match__name">' + sc.name + '</h4>'
-        + '<span class="match__meta">' + sc.note + '</span>'
+        + '<span class="match__meta">' + meta + '</span>'
         + '<span class="match__score">' + item.score + '<span>% 적합도</span></span>'
         + '</div>'
         + '<div class="match__tags">'
         + '<span class="badge badge--navy">' + tag + '</span>'
         + '<span class="badge">체감 난이도 ' + diff + '</span>'
-        + '<span class="badge">' + sc.admission + '</span>'
-        + '<span class="badge badge--gold">4년제·국외 ' + band.band + ' · ' + band.dir + '</span>'
         + '</div>'
-        + '<ul class="match__why">' + why + '</ul>'
-        + '<div class="match__facts">'
-        + '<div class="match__fact"><b>규모</b><span>' + sc.students + '명 · 학급당 ' + sc.perClass + '명</span></div>'
-        + '<div class="match__fact"><b>위치</b><span>' + sc.dong + ' · ' + sc.addr.replace('인천 연수구 ','') + '</span></div>'
-        + '<div class="match__fact"><b>체감 난이도</b><span>' + diff + ' 구간</span></div>'
-        + '</div>'
-        + '<div class="match__keep"><b>이 학교에서 버티려면</b>' + keep + '</div>'
-        + '<p class="mschool__src" style="margin-top:10px">출처: 학교알리미 학교현황·졸업생의 진로 현황(2026년 11월 공시) · 확인일 <span style="white-space:nowrap">2026-12-13</span></p>'
-        + '<div class="match__act">'
-        + '<a class="btn btn--navy" href="tel:032-710-0870">이 학교 대비 상담</a>'
-        + '<a class="btn btn--line" href="https://www.schoolinfo.go.kr/ei/ss/Pneiss_b01_s0.do?SHL_IDF_CD=' + sc.sid + '" target="_blank" rel="noopener">학교알리미 원자료</a>'
-        + '</div>'
+        + '<p class="match__oneline">' + one + '</p>'
         + '</article>';
     }).join('');
 
@@ -890,58 +929,350 @@
       var pref = state.env.schoolType || 'any';
       return pref !== 'same';
     });
-    if (newEligible.length) {
-      $('newSchoolsNote').hidden = false;
-      $('newSchoolsNote').innerHTML = '<b>2027년 3월 개교 예정 — 자료 없음 · 첫 학년</b><p>'
-        + newEligible.map(function(n){ return n.name + '(' + n.addr + ', ' + n.open + ')'; }).join(' · ')
-        + '는 개교 전이라 학생 수·진학률·체감 난이도 자료가 없습니다. 난이도를 추정하지 않고 매칭 순위에서도 제외했습니다. 배정은 교육청 절차에 따르며, 거주지가 가깝다고 자동 배정되지 않습니다.</p>';
-    } else {
-      $('newSchoolsNote').hidden = true;
-    }
+
+    lastMatchReport = {
+      typeName: typeName, type: type, scores: s, g: g, grade: grade,
+      list: list, eligibleCount: eligibleList.length, newEligible: newEligible,
+      gradeKey: state.grade, level: state.level, env: state.env, mbti: state.mbti
+    };
 
     stepQuiz.classList.remove('is-on');
     stepResult.classList.add('is-on');
     progressBar.style.width = '100%';
     progressText.textContent = '결과';
     window.__matchResult = {type:typeName, first:list[0] ? list[0].school.short : '', scores:s};
+    if (adminUnlocked) buildMatchingReport();
     stepResult.scrollIntoView({behavior:'smooth', block:'start'});
   }
 
-  function keepPoints(sc, s){
-    var out = [];
-    if (sc.id === 'bakmun') {
-      out.push('<p><b>박문여고 출제 경향</b> — 문제 자체 난이도는 평이한 편이나 입학 시 기본기 편차로 성취도 D·E 비율이 넓고, 상위권은 1~2문제 실수만으로도 등급이 크게 떨어질 수 있어 아는 문제를 실수 없이 맞히는 정밀함이 핵심입니다.</p>');
-    }
-    if (sc.id === 'posco') {
-      out.push('<p><b>포스코고 출제 경향</b> — 중학교 전 학년 올 A를 받은 최상위권 학생들이 모여 있어 전체 평균은 높게 형성되지만, 최상위권 등급 경쟁이 극심합니다. 영어 외부지문·서답형과 수학 수능형 고난도 문항까지 빈틈없이 대비해야 합니다.</p>');
-    }
-    if (state.level.eng === 'low') {
-      out.push('<p><b>영어</b> — 고1 첫 시험은 제목 추론·어법·순서 배열이 처음부터 깔립니다. GW-6 5단계로 어법·쓰기를 반복하고, 60점 미만은 재시험으로 넘깁니다.</p>');
-    } else if (state.level.eng === 'mid') {
-      out.push('<p><b>영어</b> — 문항 유형 적응이 관건입니다. 겨울에 고1 기출 유형(제목·어법·순서)을 먼저 만나 두면 첫 시험이 수월해집니다.</p>');
-    } else {
-      out.push('<p><b>영어</b> — 강점을 유지하면서 서술형·어법 정확도를 끌어올립니다. GW-6 5단계 확인과 60점 미만 재시험으로 빈틈을 막습니다.</p>');
-    }
-    if (state.level.math === 'low') {
-      out.push('<p><b>수학</b> — 1:1 TOMA로 단원별 약점을 기록하고, 오답 유사문제를 다시 냅니다. 공통수학1 뼈대부터 잡습니다.</p>');
-    } else if (state.level.math === 'mid') {
-      out.push('<p><b>수학</b> — 기출진단평가지로 단원 구멍을 확인하고, 오답 유사문제로 같은 유형을 반복합니다.</p>');
-    } else {
-      out.push('<p><b>수학</b> — 심화 문항 비중을 올립니다. 1:1 TOMA 기록으로 실수 유형까지 관리합니다.</p>');
-    }
-    if (sc.type === '자사고' || sc.type === '영재학교') {
-      out.push('<p><b>전형</b> — 별도 전형 일정(서류·면접)은 학교 요강을 기준으로 학기 초에 준비합니다. 내신과 병행하려면 겨울에 진도를 정리해 두는 편이 안전합니다.</p>');
-    } else {
-      out.push('<p><b>내신</b> — 내신 기간에는 학교·학년별 분반(정원 6명)으로 시험 범위를 다시 정리합니다. ' + (state.level.track === 'science' ? '자연·공학 진로라면 공통수학1·대수 진도를 함께 봅니다.' : '진로가 정해지지 않았다면 1학년 선택과목을 열어 두고 결정합니다.') + '</p>');
-    }
-    return out.join('');
+  /* ---------- 원장님 전용 심화 리포트 (어드민) ---------- */
+  var ADMIN_PASS_HASH = '3a576aea7d44d91fea1cca7045612ef1119b0caf88d42314574dd8d47acadd8e';
+  var adminUnlocked = false;
+  var PANEL_NOTE = '인쇄 미리보기에서 1~2장 A4로 출력됩니다. 인쇄 대화상자에서 ‘배경 그래픽’을 켜면 막대 그래프와 표 색상이 그대로 인쇄됩니다.';
+
+  function esc(v){
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
   }
+  function multiline(v){
+    var t = esc(v).replace(/\r\n/g, '\n').trim();
+    return t ? t.replace(/\n/g, '<br>') : '';
+  }
+  function todayStr(){
+    var d = new Date();
+    var p = function(n){ return (n < 10 ? '0' : '') + n; };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  }
+
+  /* crypto.subtle 이 없는 환경(비보안 http 등)을 위한 같은 알고리즘의 대체 계산 */
+  function sha256Fallback(ascii){
+    function rr(v, a){ return (v >>> a) | (v << (32 - a)); }
+    var mp = Math.pow, maxWord = mp(2, 32), result = '';
+    var words = [], asciiBitLength = ascii.length * 8;
+    var hash = sha256Fallback.h = sha256Fallback.h || [];
+    var k = sha256Fallback.k = sha256Fallback.k || [];
+    var primeCounter = k.length, isComposite = {};
+    for (var candidate = 2; primeCounter < 64; candidate++) {
+      if (!isComposite[candidate]) {
+        for (var i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+        hash[primeCounter] = (mp(candidate, 0.5) * maxWord) | 0;
+        k[primeCounter++] = (mp(candidate, 1 / 3) * maxWord) | 0;
+      }
+    }
+    ascii += '\x80';
+    while (ascii.length % 64 - 56) ascii += '\x00';
+    for (i = 0; i < ascii.length; i++) {
+      var j = ascii.charCodeAt(i);
+      if (j >> 8) return '';
+      words[i >> 2] |= j << ((3 - i) % 4) * 8;
+    }
+    words[words.length] = (asciiBitLength / maxWord) | 0;
+    words[words.length] = asciiBitLength;
+    for (j = 0; j < words.length;) {
+      var w = words.slice(j, j += 16), oldHash = hash;
+      hash = hash.slice(0, 8);
+      for (i = 0; i < 64; i++) {
+        var w15 = w[i - 15], w2 = w[i - 2];
+        var a = hash[0], e = hash[4];
+        var temp1 = hash[7]
+          + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25))
+          + ((e & hash[5]) ^ ((~e) & hash[6]))
+          + k[i]
+          + (w[i] = (i < 16) ? w[i] : (w[i - 16] + (rr(w15, 7) ^ rr(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rr(w2, 17) ^ rr(w2, 19) ^ (w2 >>> 10))) | 0);
+        var temp2 = (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22)) + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+        hash = [(temp1 + temp2) | 0].concat(hash);
+        hash[4] = (hash[4] + temp1) | 0;
+      }
+      for (i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+    }
+    for (i = 0; i < 8; i++) {
+      for (j = 3; j + 1; j--) {
+        var b = (hash[i] >> (j * 8)) & 255;
+        result += ((b < 16) ? 0 : '') + b.toString(16);
+      }
+    }
+    return result;
+  }
+
+  function sha256Hex(text){
+    if (window.crypto && window.crypto.subtle && window.crypto.subtle.digest && window.TextEncoder) {
+      try {
+        return window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)).then(function(buf){
+          var bytes = new Uint8Array(buf), out = '';
+          for (var i = 0; i < bytes.length; i++) out += ('0' + bytes[i].toString(16)).slice(-2);
+          return out;
+        });
+      } catch (e) { /* 아래 대체 계산으로 진행 */ }
+    }
+    return Promise.resolve(sha256Fallback(text));
+  }
+
+  function reportHeader(sub){
+    var name = ($('rpName').value || '').trim() || '—';
+    var school = ($('rpSchool').value || '').trim() || '—';
+    return '<div class="ap-head">'
+      + '<div class="ap-head__main">'
+      + '<p class="ap-en">THE FIRST · SONGDO</p>'
+      + '<h1 class="ap-title">더퍼스트영어수학학원 · 1:1 심화 분석 리포트</h1>'
+      + '<p class="ap-sub">' + sub + '</p>'
+      + '</div>'
+      + '<dl class="ap-meta">'
+      + '<div><dt>학생</dt><dd>' + esc(name) + '</dd></div>'
+      + '<div><dt>학교/학년</dt><dd>' + esc(school) + '</dd></div>'
+      + '<div><dt>진단일</dt><dd>' + todayStr() + '</dd></div>'
+      + '</dl>'
+      + '</div>'
+      + '<p class="ap-org">송도 닥터플러스몰 A동 A222호 · 032-710-0870</p>';
+  }
+
+  function axisRow(label, value, interp){
+    var pct = Math.max(0, Math.min(100, value * 10));
+    return '<div class="ap-axisblock">'
+      + '<div class="ap-axis">'
+      + '<div class="ap-axis__name">' + label + '</div>'
+      + '<div class="ap-axis__track"><span class="ap-axis__fill" style="width:' + pct.toFixed(1) + '%"></span></div>'
+      + '<div class="ap-axis__val">' + value.toFixed(1) + ' / 10</div>'
+      + '</div>'
+      + '<p class="ap-axis__note">' + interp + '</p>'
+      + '</div>';
+  }
+
+  function matchAxisText(s){
+    return {
+      c: s.c >= 7 ? '경쟁이 있는 자리에서 긴장감이 집중력으로 바뀌는 성향입니다. 학급 밀도가 있고 목표가 보이는 학교가 잘 맞습니다.'
+        : (s.c >= 4.5 ? '경쟁 자극은 중간 수준입니다. 환경에 따라 유연하게 받아들이는 편입니다.'
+        : '순위 경쟁보다 자기 페이스를 지킬 때 안정적으로 성장하는 성향입니다.'),
+      d: s.d >= 7 ? '계획을 스스로 세우고 일정을 챙기는 자기주도형입니다. 스스로 관리하는 환경에서 강합니다.'
+        : (s.d >= 4.5 ? '큰 틀은 스스로 잡고, 마감 점검을 받을 때 더 안정적인 중간형입니다.'
+        : '정기적인 일정 점검과 피드백이 있을 때 성적이 오르는 관리 필요형입니다.'),
+      n: s.n >= 7 ? '범위가 정해진 학교 시험(내신)에서 강점을 보입니다. 내신 비중이 큰 일반고 구조가 유리합니다.'
+        : (s.n >= 4.5 ? '내신과 탐구·수능형 평가 모두 무난하게 대응하는 편입니다.'
+        : '처음 보는 문제와 탐구·수능형 평가에서 강점을 보입니다. 탐구·연구 중심 환경이 잘 맞습니다.'),
+      l: s.l >= 6 ? '가까운 통학을 우선합니다. 송도 내 학교가 통학에 유리합니다.'
+        : (s.l >= 3 ? '거리와 환경을 함께 봅니다. 상황에 따라 30~40분 통학도 감수할 수 있습니다.'
+        : '거리보다 학교 프로그램과 분위기를 우선합니다. 통학 시간을 감수하고 환경을 택하는 성향입니다.')
+    };
+  }
+
+  function buildMatchingReport(){
+    var r = lastMatchReport;
+    var box = $('adminPrintReport');
+    if (!r) { box.innerHTML = ''; document.body.classList.remove('report-mode'); return; }
+
+    var s = r.scores;
+    var interp = matchAxisText(s);
+    var comment = multiline($('rpComment').value);
+    var html = '';
+
+    html += reportHeader('내 성향으로 찾는 송도 고교 매칭 — 심화 분석 리포트');
+
+    /* 01 유형 및 4축 정밀 분석 */
+    var mbtiNote = r.mbti
+      ? ' 선택한 MBTI ' + esc(r.mbti) + '는 참고로만 두었습니다.'
+      : '';
+    html += '<section class="ap-sec">'
+      + '<div class="ap-h"><span>01</span>유형 및 4축 정밀 분석</div>'
+      + '<div class="ap-type">'
+      + '<div class="ap-type__main"><b class="ap-type__name">' + esc(r.typeName) + '</b>'
+      + '<span class="ap-type__tag">' + esc(r.type.tagline) + '</span></div>'
+      + '<p class="ap-type__desc">' + esc(r.type.desc) + ' ' + esc(r.grade + ' ' + r.g + ' 기준으로 계산했습니다.') + mbtiNote + '</p>'
+      + '<p class="ap-type__meta">4축 정밀 수치 — 경쟁 자극 ' + s.c.toFixed(1) + ' · 자기주도 ' + s.d.toFixed(1) + ' · 내신·탐구 ' + s.n.toFixed(1) + ' · 통학 거리 ' + s.l.toFixed(1) + ' (각 0~10)</p>'
+      + '</div>'
+      + '<div class="ap-axes">'
+      + axisRow('경쟁 자극', s.c, interp.c)
+      + axisRow('자기주도', s.d, interp.d)
+      + axisRow('내신·탐구', s.n, interp.n)
+      + axisRow('통학 거리', s.l, interp.l)
+      + '</div>'
+      + '</section>';
+
+    /* 02 추천 고교 1~3순위 정밀 비교표 */
+    var rows = r.list.map(function(item, idx){
+      var sc = item.school;
+      var tag = tagFor(sc, r.level.grade);
+      var band = gradBand(sc);
+      var diff = difficultyLabel(difficulty(sc), sc);
+      var struct = sc.type === '일반고' ? '평준화 일반고 — 내신 비중이 큰 구조'
+        : sc.type === '자사고' ? '자율형사립고 — 별도 전형, 수능·탐구 비중이 상대적으로 큰 구조'
+        : '영재학교 — 탐구·연구 중심 교육과정';
+      var special = sc.id === 'bakmun' ? '<br><b>출제 포인트</b> — 문제 자체는 평이하나 상위권은 1~2문항 실수로 등급이 크게 떨어질 수 있어 정밀함이 핵심입니다.'
+        : sc.id === 'posco' ? '<br><b>출제 포인트</b> — 최상위권 등급 경쟁이 극심합니다. 영어 외부지문·서답형, 수학 수능형 고난도 대비가 필요합니다.'
+        : sc.id === 'iasa' ? '<br><b>출제 포인트</b> — 수·과학 심화 탐구·연구·논술형 평가 중심입니다.'
+        : '';
+      return '<tr>'
+        + '<td class="ap-col-school"><span class="ap-rank">NO.' + (idx + 1) + '</span><strong>' + sc.name + '</strong>'
+        + '<span class="ap-small">' + sc.type + ' · ' + (sc.gender === '공' ? '남녀공학' : sc.gender + '학교') + ' · ' + sc.dong + '</span>'
+        + '<span class="ap-small">체감 난이도 ' + diff + ' · ' + sc.admission + '</span></td>'
+        + '<td class="ap-col-fit"><b>' + item.score + '%</b><span class="ap-badge ap-badge--navy">' + tag + '</span></td>'
+        + '<td><span class="ap-small">재학 ' + sc.students + '명 · 학급당 ' + sc.perClass + '명 · 교원 1인당 ' + sc.perTeacher + '명</span>'
+        + '<span class="ap-small">' + sc.note + '</span>'
+        + '<span class="ap-small">출제 경향: ' + sc.examTrend + '</span></td>'
+        + '<td>' + esc(fitPhrase(s.d, sc.profile.d)) + '. ' + struct + '.<br>'
+        + '내신 지수 ' + s.n.toFixed(1) + ' · 자기주도 지수 ' + s.d.toFixed(1) + ' 기준.<br>'
+        + '4년제·국외 진학률 ' + band.series + ' (' + band.dir + ', ' + band.band + ' — 매칭 점수 미반영 참고값).'
+        + special + '</td>'
+        + '</tr>';
+    }).join('');
+
+    html += '<section class="ap-sec">'
+      + '<div class="ap-h"><span>02</span>추천 고교 1~3순위 정밀 비교표</div>'
+      + '<table class="ap-table"><thead><tr>'
+      + '<th style="width:20%">순위 · 학교</th><th style="width:10%">적합도 · 구간</th><th style="width:35%">학교 특징</th><th style="width:35%">내신 · 대입 유불리 포인트</th>'
+      + '</tr></thead><tbody>' + rows + '</tbody></table>'
+      + '<p class="ap-note">출처: 학교알리미 학교현황·졸업생의 진로 현황(2026년 11월 공시) · 확인일 2026-12-13. 진학률은 매칭 점수에 넣지 않은 참고값입니다.</p>'
+      + '</section>';
+
+    /* 03 고교 배정·내신 준비 체크포인트 */
+    var cp = [];
+    var prefText = r.env.schoolType === 'same' ? '같은 성별 학교(남고·여고)만 희망해 남녀공학·자사고·영재학교는 제외했습니다.'
+      : r.env.schoolType === 'coed' ? '남녀공학을 희망해 단성학교는 제외했습니다.'
+      : '학교 유형 선호 제한은 두지 않았습니다.';
+    cp.push('<b>배정 구조</b> — ' + r.g + ' 기준 지원 가능 학교는 ' + r.eligibleCount + '개교입니다. 평준화 일반고는 교육청 배정으로 결정되며, 거주지가 가깝다고 자동 배정되지 않습니다. ' + prefText);
+
+    if (r.newEligible.length) {
+      cp.push('<b>2027년 개교 예정교</b> — ' + r.newEligible.map(function(n){ return n.name; }).join('·') + '는 개교 전이라 학생 수·진학률·체감 난이도 자료가 없어 매칭 순위에서 제외했습니다. 배정은 교육청 절차를 따릅니다.');
+    }
+
+    r.list.forEach(function(item, idx){
+      var sc = item.school;
+      var tag = tagFor(sc, r.level.grade);
+      var tagLine = tag === '도전' ? '상위권 경쟁을 전제로 첫 학기 루틴을 미리 잡아야 합니다.'
+        : tag === '적정' ? '요구 수준과 비슷해 따라갈 수 있으나 첫 학기 루틴이 중요합니다.'
+        : '여유가 있는 구간이나 상위권 내신을 목표로 방심은 금물입니다.';
+      cp.push('<b>' + (idx + 1) + '순위 ' + sc.short + '</b> — ' + tag + ' 구간(체감 난이도 ' + difficultyLabel(difficulty(sc), sc) + '). ' + tagLine + ' 출제 경향: ' + sc.examTrend + '.');
+    });
+
+    var engTxt = r.level.eng === 'low' ? '고1 첫 시험은 제목 추론·어법·순서 배열부터 시작됩니다. GW-6 5단계로 어법·쓰기를 반복하고 60점 미만은 통과할 때까지 재시험합니다.'
+      : r.level.eng === 'mid' ? '문항 유형 적응이 관건입니다. 겨울에 고1 기출 유형(제목·어법·순서)을 미리 만나 두면 첫 시험이 수월해집니다.'
+      : '강점을 유지하면서 서술형·어법 정확도를 끌어올립니다. GW-6 5단계 확인과 60점 미만 재시험으로 빈틈을 막습니다.';
+    cp.push('<b>영어 준비</b> — ' + engTxt);
+
+    var mathTxt = r.level.math === 'low' ? '1:1 TOMA로 단원별 약점을 기록하고 오답 유사문제를 다시 냅니다. 공통수학1 뼈대부터 잡습니다.'
+      : r.level.math === 'mid' ? '기출진단평가지로 단원 구멍을 확인하고 오답 유사문제로 같은 유형을 반복합니다.'
+      : '심화 문항 비중을 올리고 1:1 TOMA 기록으로 실수 유형까지 관리합니다.';
+    cp.push('<b>수학 준비</b> — ' + mathTxt);
+
+    var trackTxt = r.level.track === 'science' ? '자연·공학 진로 기준으로 공통수학1·대수 진도를 함께 봅니다.'
+      : r.level.track === 'human' ? '인문·사회 진로 기준으로 독해·내신 범위 정리에 집중합니다.'
+      : '진로가 정해지지 않았다면 1학년 선택과목을 열어 두고 결정합니다.';
+    cp.push('<b>진로·계열</b> — ' + trackTxt);
+
+    var examNeed = r.list.some(function(item){ return item.school.type === '자사고' || item.school.type === '영재학교'; });
+    cp.push('<b>내신·전형</b> — ' + (examNeed ? '자사고·영재학교는 별도 전형(서류·면접) 일정을 학교 요강 기준으로 학기 초에 준비합니다. ' : '') + '내신 기간에는 학교·학년별 분반(정원 6명)으로 시험 범위를 다시 정리하고, 시험 2주 전 계획을 학원이 함께 잡습니다.');
+
+    html += '<section class="ap-sec">'
+      + '<div class="ap-h"><span>03</span>고교 배정 · 내신 준비 체크포인트</div>'
+      + '<ul class="ap-list">' + cp.map(function(t){ return '<li>' + t + '</li>'; }).join('') + '</ul>'
+      + '</section>';
+
+    /* 04 원장님 1:1 상담 코멘트 */
+    html += '<section class="ap-sec">'
+      + '<div class="ap-comment"><div class="ap-comment__head">원장님 1:1 상담 코멘트</div>'
+      + '<div class="ap-comment__body">' + (comment || '<span class="ap-empty">—</span>') + '</div></div>'
+      + '</section>';
+
+    html += '<div class="ap-foot"><span>더퍼스트영어수학학원 · 송도 닥터플러스몰 A동 A222호 · 032-710-0870</span><span>본 리포트는 성향 참고용이며 실제 지원은 학교 요강과 상담으로 결정합니다.</span></div>';
+
+    box.innerHTML = html;
+    document.body.classList.add('report-mode');
+    box.setAttribute('aria-hidden', 'false');
+  }
+
+  /* ---------- 원장님 인증 · 패널 연결 ---------- */
+  var adminLogin = $('adminLogin'), adminPass = $('adminPass'), adminErr = $('adminErr');
+
+  function openAdminLogin(){
+    adminErr.textContent = '';
+    adminPass.value = '';
+    adminLogin.hidden = false;
+    document.body.classList.add('no-scroll');
+    setTimeout(function(){ adminPass.focus(); }, 30);
+  }
+  function closeAdminLogin(){
+    adminLogin.hidden = true;
+    document.body.classList.remove('no-scroll');
+  }
+  function showAdminPanel(){
+    $('adminPanel').hidden = false;
+    $('adminPanel').scrollIntoView({behavior:'smooth', block:'center'});
+  }
+  function unlockAdmin(){
+    adminUnlocked = true;
+    closeAdminLogin();
+    showAdminPanel();
+    buildMatchingReport();
+  }
+
+  $('adminOpenBtn').addEventListener('click', function(){
+    if (adminUnlocked) { showAdminPanel(); } else { openAdminLogin(); }
+  });
+  $('adminCancelBtn').addEventListener('click', closeAdminLogin);
+  adminLogin.addEventListener('click', function(e){ if (e.target === adminLogin) closeAdminLogin(); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && !adminLogin.hidden) closeAdminLogin();
+  });
+  $('adminLoginForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var val = adminPass.value;
+    sha256Hex(val).then(function(hex){
+      if (hex === ADMIN_PASS_HASH) {
+        unlockAdmin();
+      } else {
+        adminErr.textContent = '비밀번호가 맞지 않습니다.';
+        adminPass.value = '';
+        adminPass.focus();
+      }
+    }).catch(function(){
+      adminErr.textContent = '확인 중 오류가 났습니다. 다시 시도해 주세요.';
+    });
+  });
+  ['rpName','rpSchool','rpComment'].forEach(function(id){
+    $(id).addEventListener('input', function(){
+      if (adminUnlocked) buildMatchingReport();
+    });
+  });
+  $('printReportBtn').addEventListener('click', function(){
+    if (!lastMatchReport) {
+      $('adminPanelNote').textContent = '먼저 테스트를 완료하신 뒤 인쇄할 수 있습니다.';
+      return;
+    }
+    $('adminPanelNote').textContent = PANEL_NOTE;
+    buildMatchingReport();
+    window.print();
+  });
+  $('adminCloseBtn').addEventListener('click', function(){ $('adminPanel').hidden = true; });
+
+  if (/(?:^|[?&])admin=1(?:&|$)/.test(location.search)) openAdminLogin();
 
   /* ---------- 다시 하기 ---------- */
   $('restartBtn').addEventListener('click', function(){
     state = {gender:state.gender, grade:state.grade, mbti:state.mbti, step:0, answers:{}, sides:{}, strength:null, pendingSide:null, level:{}, env:{}};
     state.levelCount = function(){ var n=0; for (var i=0;i<state.step;i++) if (QUIZ[i].type==='level') n++; return n; };
     state.envCount = function(){ var n=0; for (var i=0;i<state.step;i++) if (QUIZ[i].type==='env') n++; return n; };
+    lastMatchReport = null;
+    $('adminPrintReport').innerHTML = '';
+    document.body.classList.remove('report-mode');
     stepResult.classList.remove('is-on');
     stepStart.classList.add('is-on');
     progressBar.style.width = '0';

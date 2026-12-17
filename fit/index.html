@@ -47,6 +47,7 @@
 <link rel="stylesheet" href="../assets/pages-20261213.css">
 <link rel="stylesheet" href="../assets/matching-20261213.css">
 <link rel="stylesheet" href="../assets/fit-20261213.css">
+<link rel="stylesheet" href="../assets/report-20261217.css">
 
 <script type="application/ld+json">
 {
@@ -275,8 +276,7 @@
           <p class="mtype__kicker">Your Type</p>
           <h3 class="mtype__name" id="typeName"></h3>
           <p class="mtype__tagline" id="typeTagline"></p>
-          <p class="mtype__desc" id="typeDesc"></p>
-          <div class="mtype__axes mtype__axes--3" id="typeAxes"></div>
+          <p class="mtype__core" id="coreLine"></p>
         </div>
 
         <div class="ffit">
@@ -293,7 +293,6 @@
             <b id="fitNum"></b>
             <span id="fitLabel"></span>
           </div>
-          <div class="ffit__why" id="fitWhy"></div>
           <div class="ffit__honest" id="fitHonest" hidden></div>
         </div>
 
@@ -306,12 +305,13 @@
           <div id="trackWrap"></div>
         </div>
 
-        <div class="mres__block">
-          <div class="mres__head">
-            <span class="mres__kicker">3 Points</span>
-            <h3 class="mres__title">이 성향 학생이 성적을 내는 3가지 포인트</h3>
+        <div class="mlead" id="reportLead">
+          <b>더 자세한 분석은 방문 상담에서</b>
+          <p>학교별 내신 유불리·세부 지표 분석과 학생 맞춤 학습 처방이 담긴 심화 A4 리포트는 방문 상담 시 원장님이 직접 출력·해설해 드립니다.</p>
+          <div class="mlead__btns">
+            <a class="btn btn--gold" href="tel:032-710-0870">상담 문의 032-710-0870</a>
+            <a class="btn btn--line" href="https://booking.naver.com/booking/13/bizes/1482868" target="_blank" rel="noopener">네이버 예약</a>
           </div>
-          <div class="fpoints" id="pointsGrid"></div>
         </div>
 
         <div class="mshare">
@@ -335,10 +335,42 @@
           <p>이 테스트는 공식 검사가 아닌 성향 참고 도구입니다. MBTI는 유형 설명을 돕는 참고로만 두었고, 유형은 세 축의 답변으로 정했습니다.</p>
           <p>적합도는 세 축의 답변을 더퍼스트 수업 구조(정원 6명·매 수업 확인·5단계 재시험)와 견줘 환산한 값입니다. 대형 판서만을 선호하고 확인·반복을 모두 피하는 극단적인 경우에는 50점대로 표시합니다. 실제 반 배정은 1:1 진단 상담과 레벨테스트로 결정하세요.</p>
         </div>
+
+        <div class="mtrigger">
+          <button type="button" class="mlinkbtn" id="adminOpenBtn">원장님 리포트</button>
+        </div>
       </div>
     </div>
   </div>
 </section>
+
+
+<!-- ==================== 원장님 전용 패널 (인증 후 노출) ==================== -->
+<div class="wrap"><div class="apanel-holder">
+  <section class="apanel" id="adminPanel" hidden aria-label="원장님 전용 리포트 설정">
+    <div class="apanel__head">
+      <p class="apanel__kicker">Principal Report</p>
+      <h3>원장님 전용 심화 리포트</h3>
+      <p>학생 이름·학교/학년과 1:1 상담 코멘트를 입력하면 A4 심화 리포트에 바로 반영됩니다. 인쇄 대화상자에서 ‘대상: PDF로 저장’을 선택하면 PDF 파일로 저장할 수 있습니다.</p>
+    </div>
+    <div class="apanel__grid">
+      <label>학생 이름
+        <input type="text" id="rpName" maxlength="30" placeholder="예: 김더퍼" autocomplete="off">
+      </label>
+      <label>학교/학년
+        <input type="text" id="rpSchool" maxlength="40" placeholder="예: 중2 · 신송중" autocomplete="off">
+      </label>
+    </div>
+    <label class="apanel__full">원장님 1:1 상담 코멘트
+      <textarea id="rpComment" rows="4" maxlength="1200" placeholder="학생의 강점, 보완점, 상담 시 전달할 내용을 적어 주세요."></textarea>
+    </label>
+    <div class="apanel__actions">
+      <button type="button" class="btn btn--gold" id="printReportBtn">심화 A4 리포트 출력 / PDF 저장</button>
+      <button type="button" class="btn btn--line" id="adminCloseBtn">패널 닫기</button>
+    </div>
+    <p class="apanel__note" id="adminPanelNote">인쇄 미리보기에서 1~2장 A4로 출력됩니다. 인쇄 대화상자에서 ‘배경 그래픽’을 켜면 막대 그래프와 표 색상이 그대로 인쇄됩니다.</p>
+  </section>
+</div></div>
 
 <!-- ==================== 수업 구조 ==================== -->
 <section class="section" id="structure" aria-labelledby="structureTitle">
@@ -468,6 +500,27 @@
   </a>
   <a class="book" href="#test">성향 테스트 하기</a>
 </div>
+
+<!-- ==================== 원장님 전용 로그인 모달 ==================== -->
+<div class="alogin" id="adminLogin" hidden>
+  <div class="alogin__box" role="dialog" aria-modal="true" aria-labelledby="adminLoginTitle">
+    <p class="alogin__kicker">ADMIN ONLY</p>
+    <h3 id="adminLoginTitle">원장님 리포트</h3>
+    <p class="alogin__desc">원장님 전용 비밀번호를 입력하세요.</p>
+    <form id="adminLoginForm" autocomplete="off">
+      <label class="sr-only" for="adminPass">비밀번호</label>
+      <input type="password" id="adminPass" inputmode="numeric" placeholder="비밀번호" required>
+      <p class="alogin__err" id="adminErr" role="alert"></p>
+      <div class="alogin__btns">
+        <button type="submit" class="btn btn--navy">확인</button>
+        <button type="button" class="btn btn--line" id="adminCancelBtn">취소</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ==================== A4 인쇄 전용 심화 리포트 (인증 후 생성) ==================== -->
+<div id="adminPrintReport" class="aprint" aria-hidden="true"></div>
 
 <script>
 (function(){
@@ -820,6 +873,8 @@
   }
 
   /* ---------- 결과 ---------- */
+  var lastFitReport = null;
+
   function showResult(){
     var s = axisScores();
     var typeName = decideType(s);
@@ -827,36 +882,17 @@
     var gradeLabel = LABELS[state.grade] || '';
     var subjectLabel = SUBJECTS[state.subject] || '';
     var fit = fitScore(type, s);
+    var keys = state.subject === 'both' ? ['eng','math'] : [state.subject];
+    var trackText = state.subject === 'both' ? '영어 GW-6 · 수학 1:1 TOMA' : (state.subject === 'eng' ? '영어 GW-6' : '수학 1:1 TOMA');
 
     $('typeName').innerHTML = typeName.replace(/형$/, '<em>형</em>');
     $('typeTagline').textContent = type.tagline;
-    var mbtiNote = state.mbti
-      ? ' 선택한 MBTI ' + state.mbti + '는 참고로만 두었고, 유형은 세 축의 답변으로 정했습니다.'
-      : ' MBTI는 참고하지 않고 세 축의 답변만으로 정했습니다.';
-    $('typeDesc').textContent = type.desc + ' ' + gradeLabel + ' · ' + subjectLabel + ' 기준으로 계산했습니다.' + mbtiNote;
-
-    $('typeAxes').innerHTML = [
-      ['질문 ↔ 판서', s.s >= 6.5 ? '질문·밀착' : (s.s >= 4.0 ? '중간' : '판서·진도'), '지수 ' + s.s.toFixed(1) + '/10'],
-      ['자기주도 ↔ 점검', s.m >= 6 ? '점검 필요' : (s.m >= 4.5 ? '중간' : '자기주도'), '지수 ' + s.m.toFixed(1) + '/10'],
-      ['원리 ↔ 반복', s.r >= 6 ? '반복 학습' : (s.r >= 4.5 ? '중간' : '원리·응용'), '지수 ' + s.r.toFixed(1) + '/10']
-    ].map(function(row){
-      return '<div class="mtype__axis"><b>' + row[0] + '</b><span>' + row[1] + '</span><i>' + row[2] + '</i></div>';
-    }).join('');
+    $('coreLine').textContent = '적합도 ' + fit + '/100 · ' + type.style + ' — 추천 ' + trackText;
 
     $('fitStyle').textContent = type.style;
     $('fitBar').style.width = fit + '%';
     $('fitNum').innerHTML = fit + '<i>/100</i>';
     $('fitLabel').textContent = fitBand(fit);
-
-    var why = [];
-    why.push('<p><b>왜 이 결과인가</b> — 질문·밀착도 <b>' + s.s.toFixed(1) + '</b>(' + axisWord(s.s) + '), 관리 필요도 <b>' + s.m.toFixed(1) + '</b>(' + axisWord(s.m) + '), 반복 학습 <b>' + s.r.toFixed(1) + '</b>(' + axisWord(s.r) + ')로 계산했습니다. 세 축의 답변을 0~10으로 환산한 값입니다.</p>');
-    if (state.concern && CONCERN_NOTE[state.concern]) {
-      why.push('<p><b>지금 고민</b> — ' + CONCERN_NOTE[state.concern] + '</p>');
-    }
-    if (GRADE_NOTE[state.grade]) {
-      why.push('<p><b>' + gradeLabel + '</b> — ' + GRADE_NOTE[state.grade] + '</p>');
-    }
-    $('fitWhy').innerHTML = why.join('');
 
     if (fit < 70) {
       $('fitHonest').hidden = false;
@@ -866,7 +902,6 @@
       $('fitHonest').innerHTML = '';
     }
 
-    var keys = state.subject === 'both' ? ['eng','math'] : [state.subject];
     $('trackSub').textContent = gradeLabel + ' · ' + subjectLabel + ' · 정원 6명';
 
     var trackHtml = '';
@@ -876,31 +911,25 @@
     keys.forEach(function(k){
       var t = TRACKS[k];
       if (!t) return;
-      trackHtml += '<article class="ftrack">'
+      trackHtml += '<article class="ftrack ftrack--mini">'
         + '<div class="ftrack__head"><span class="ftrack__kicker">' + t.kicker + '</span><h4 class="ftrack__name">' + t.name + '</h4></div>'
         + '<div class="ftrack__tags">' + t.tags.map(function(x){ return '<span class="badge badge--gold">' + x + '</span>'; }).join('') + '</div>'
         + '<p class="ftrack__lead">' + t.lead + '</p>'
-        + '<dl class="ftrack__rows">' + t.rows.map(function(r){
-            return '<div class="ftrack__row"><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>';
-          }).join('') + '</dl>'
-        + '<p class="ftrack__note">' + t.note + '</p>'
-        + '<div class="ftrack__act">'
-        + '<a class="btn btn--navy" href="tel:032-710-0870">이 트랙으로 상담</a>'
-        + '<a class="btn btn--line" href="https://booking.naver.com/booking/13/bizes/1482868" target="_blank" rel="noopener">네이버 예약</a>'
-        + '</div>'
         + '</article>';
     });
     $('trackWrap').innerHTML = trackHtml;
 
-    $('pointsGrid').innerHTML = type.points.map(function(p){
-      return '<div class="fpoint"><span>' + p[0] + '</span><b>' + p[1] + '</b><p>' + p[2] + '</p></div>';
-    }).join('');
+    lastFitReport = {
+      typeName: typeName, type: type, scores: s, fit: fit, fitBand: fitBand(fit),
+      gradeKey: state.grade, gradeLabel: gradeLabel, subjectKey: state.subject, subjectLabel: subjectLabel,
+      concern: state.concern, mbti: state.mbti, keys: keys, trackText: trackText
+    };
 
     window.__fitResult = {
       type: typeName,
       fit: fit,
       style: type.style,
-      track: state.subject === 'both' ? '영어 GW-6 · 수학 1:1 TOMA' : (state.subject === 'eng' ? '영어 GW-6' : '수학 1:1 TOMA'),
+      track: trackText,
       scores: s
     };
 
@@ -908,12 +937,333 @@
     stepResult.classList.add('is-on');
     progressBar.style.width = '100%';
     progressText.textContent = '결과';
+    if (adminUnlocked) buildFitReport();
     stepResult.scrollIntoView({behavior:'smooth', block:'start'});
   }
+
+  /* ---------- 원장님 전용 심화 리포트 (어드민) ---------- */
+  var ADMIN_PASS_HASH = '3a576aea7d44d91fea1cca7045612ef1119b0caf88d42314574dd8d47acadd8e';
+  var adminUnlocked = false;
+  var PANEL_NOTE = '인쇄 미리보기에서 1~2장 A4로 출력됩니다. 인쇄 대화상자에서 ‘배경 그래픽’을 켜면 막대 그래프와 표 색상이 그대로 인쇄됩니다.';
+
+  function esc(v){
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function multiline(v){
+    var t = esc(v).replace(/\r\n/g, '\n').trim();
+    return t ? t.replace(/\n/g, '<br>') : '';
+  }
+  function todayStr(){
+    var d = new Date();
+    var p = function(n){ return (n < 10 ? '0' : '') + n; };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  }
+
+  /* crypto.subtle 이 없는 환경(비보안 http 등)을 위한 같은 알고리즘의 대체 계산 */
+  function sha256Fallback(ascii){
+    function rr(v, a){ return (v >>> a) | (v << (32 - a)); }
+    var mp = Math.pow, maxWord = mp(2, 32), result = '';
+    var words = [], asciiBitLength = ascii.length * 8;
+    var hash = sha256Fallback.h = sha256Fallback.h || [];
+    var k = sha256Fallback.k = sha256Fallback.k || [];
+    var primeCounter = k.length, isComposite = {};
+    for (var candidate = 2; primeCounter < 64; candidate++) {
+      if (!isComposite[candidate]) {
+        for (var i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+        hash[primeCounter] = (mp(candidate, 0.5) * maxWord) | 0;
+        k[primeCounter++] = (mp(candidate, 1 / 3) * maxWord) | 0;
+      }
+    }
+    ascii += '\x80';
+    while (ascii.length % 64 - 56) ascii += '\x00';
+    for (i = 0; i < ascii.length; i++) {
+      var j = ascii.charCodeAt(i);
+      if (j >> 8) return '';
+      words[i >> 2] |= j << ((3 - i) % 4) * 8;
+    }
+    words[words.length] = (asciiBitLength / maxWord) | 0;
+    words[words.length] = asciiBitLength;
+    for (j = 0; j < words.length;) {
+      var w = words.slice(j, j += 16), oldHash = hash;
+      hash = hash.slice(0, 8);
+      for (i = 0; i < 64; i++) {
+        var w15 = w[i - 15], w2 = w[i - 2];
+        var a = hash[0], e = hash[4];
+        var temp1 = hash[7]
+          + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25))
+          + ((e & hash[5]) ^ ((~e) & hash[6]))
+          + k[i]
+          + (w[i] = (i < 16) ? w[i] : (w[i - 16] + (rr(w15, 7) ^ rr(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rr(w2, 17) ^ rr(w2, 19) ^ (w2 >>> 10))) | 0);
+        var temp2 = (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22)) + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+        hash = [(temp1 + temp2) | 0].concat(hash);
+        hash[4] = (hash[4] + temp1) | 0;
+      }
+      for (i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+    }
+    for (i = 0; i < 8; i++) {
+      for (j = 3; j + 1; j--) {
+        var b = (hash[i] >> (j * 8)) & 255;
+        result += ((b < 16) ? 0 : '') + b.toString(16);
+      }
+    }
+    return result;
+  }
+
+  function sha256Hex(text){
+    if (window.crypto && window.crypto.subtle && window.crypto.subtle.digest && window.TextEncoder) {
+      try {
+        return window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)).then(function(buf){
+          var bytes = new Uint8Array(buf), out = '';
+          for (var i = 0; i < bytes.length; i++) out += ('0' + bytes[i].toString(16)).slice(-2);
+          return out;
+        });
+      } catch (e) { /* 아래 대체 계산으로 진행 */ }
+    }
+    return Promise.resolve(sha256Fallback(text));
+  }
+
+  function reportHeader(sub){
+    var name = ($('rpName').value || '').trim() || '—';
+    var school = ($('rpSchool').value || '').trim() || '—';
+    return '<div class="ap-head">'
+      + '<div class="ap-head__main">'
+      + '<p class="ap-en">THE FIRST · SONGDO</p>'
+      + '<h1 class="ap-title">더퍼스트영어수학학원 · 1:1 심화 분석 리포트</h1>'
+      + '<p class="ap-sub">' + sub + '</p>'
+      + '</div>'
+      + '<dl class="ap-meta">'
+      + '<div><dt>학생</dt><dd>' + esc(name) + '</dd></div>'
+      + '<div><dt>학교/학년</dt><dd>' + esc(school) + '</dd></div>'
+      + '<div><dt>진단일</dt><dd>' + todayStr() + '</dd></div>'
+      + '</dl>'
+      + '</div>'
+      + '<p class="ap-org">송도 닥터플러스몰 A동 A222호 · 032-710-0870</p>';
+  }
+
+  function axisRow(label, value, interp){
+    var pct = Math.max(0, Math.min(100, value * 10));
+    return '<div class="ap-axisblock">'
+      + '<div class="ap-axis">'
+      + '<div class="ap-axis__name">' + label + '</div>'
+      + '<div class="ap-axis__track"><span class="ap-axis__fill" style="width:' + pct.toFixed(1) + '%"></span></div>'
+      + '<div class="ap-axis__val">' + value.toFixed(1) + ' / 10</div>'
+      + '</div>'
+      + '<p class="ap-axis__note">' + interp + '</p>'
+      + '</div>';
+  }
+
+  function fitAxisText(s){
+    return {
+      s: s.s >= 7 ? '수업 중 질문하고 내 답을 바로 확인받는 자리가 편한 성향입니다. 6명 반에서 막힌 지점을 그 자리에서 해소할 수 있습니다.'
+        : (s.s >= 4.5 ? '질문과 설명을 함께 듣는 중간 성향입니다. 6명 반에서 확인이 필요한 부분만 골라 받는 방식이 맞습니다.'
+        : '판서와 진도 중심의 큰 강의에서 집중이 잘 되는 성향입니다. 질문·확인은 필요한 구간만 받는 편이 낫습니다.'),
+      m: s.m >= 6 ? '숙제·오답·시험 계획을 점검받을 때 성적이 오르는 성향입니다. 매 수업 확인과 정기 피드백이 효과를 냅니다.'
+        : (s.m >= 4.5 ? '큰 틀은 스스로 잡고 마감 점검을 받는 중간 성향입니다. 시험 2주 전 계획 확인이 특히 도움이 됩니다.'
+        : '스스로 계획하고 실행하는 자기주도형입니다. 과한 관리는 오히려 부담이 될 수 있습니다.'),
+      r: s.r >= 6 ? '예제 반복과 재시험을 부담 없이 받아들이는 성향입니다. 60점 미만 재시험과 오답 유사 재출제 구조가 그대로 성적이 됩니다.'
+        : (s.r >= 4.5 ? '원리 이해 뒤 오답을 다시 푸는 중간 성향입니다. 반복은 약한 유형에만 선택적으로 적용하는 편이 좋습니다.'
+        : '원리를 이해하고 응용으로 넘어가는 것을 선호합니다. 반복은 최소화하고 심화·응용 비중을 늘리는 편이 맞습니다.')
+    };
+  }
+
+  function buildFitReport(){
+    var r = lastFitReport;
+    var box = $('adminPrintReport');
+    if (!r) { box.innerHTML = ''; document.body.classList.remove('report-mode'); return; }
+
+    var s = r.scores;
+    var txt = fitAxisText(s);
+    var comment = multiline($('rpComment').value);
+    var smallFit = Math.max(0, Math.min(100, Math.round(((s.s + s.m + s.r) / 30) * 100)));
+    var largeFit = 100 - smallFit;
+    var matchedCount = [s.s, s.m, s.r].filter(function(v){ return v >= 4.5; }).length;
+    var bigType = r.typeName === '대형 판서 자기주도형';
+    var html = '';
+
+    html += reportHeader('내 성향으로 찾는 더퍼스트 학원·수업 — 심화 분석 리포트');
+
+    var mbtiNote = r.mbti
+      ? ' 선택한 MBTI ' + esc(r.mbti) + '는 참고로만 두었습니다.'
+      : ' MBTI는 참고하지 않고 세 축의 답변만으로 정했습니다.';
+    html += '<section class="ap-sec">'
+      + '<div class="ap-h"><span>01</span>유형 및 더퍼스트 적합도</div>'
+      + '<div class="ap-type">'
+      + '<div class="ap-type__main"><b class="ap-type__name">' + esc(r.typeName) + '</b>'
+      + '<span class="ap-type__tag">' + esc(r.type.tagline) + '</span></div>'
+      + '<p class="ap-type__desc">' + esc(r.type.desc) + esc(' ' + r.gradeLabel + ' · ' + r.subjectLabel + ' 기준으로 계산했습니다.') + mbtiNote + '</p>'
+      + '</div>'
+      + '<div class="ap-fitline"><span>더퍼스트 적합도</span><b>' + r.fit + '</b><i>/100</i><em>' + esc(r.fitBand) + '</em></div>'
+      + '</section>';
+
+    /* 02 3축 정밀 수치와 막대 그래프 */
+    html += '<section class="ap-sec">'
+      + '<div class="ap-h"><span>02</span>3축 정밀 수치와 해석</div>'
+      + '<div class="ap-axes">'
+      + axisRow('질문·밀착도', s.s, txt.s)
+      + axisRow('관리 필요도', s.m, txt.m)
+      + axisRow('반복 학습', s.r, txt.r)
+      + '</div>'
+      + '<p class="ap-note">세 축 모두 A(+1) 쪽 답변일수록 6명 소수 정예·점검·반복 구조에 가까운 성향이며, 0~10으로 환산했습니다.</p>'
+      + '</section>';
+
+    /* 03 대형 판서 vs 6명 소수 정예 적합도 분석 */
+    var verdict = bigType
+      ? '세 축 모두 대형 판서·자기주도 쪽에 가깝습니다. 대형 강의나 인강이 더 편할 수 있으며, 더퍼스트 6명 반을 모든 학생에게 권하지 않습니다. 내신 직전이나 약점 단원처럼 확인이 필요한 구간만 6명 반에서 채우는 방법이 있습니다.'
+      : '세 축 중 ' + matchedCount + '개가 더퍼스트 6명 소수 정예 구조와 맞습니다. '
+        + (r.fit >= 88 ? '지금의 확인·점검·반복 구조가 성향과 거의 같아, 6명 반·5단계 재시험·수학 1:1 TOMA가 그대로 성적이 되는 유형입니다.'
+        : (r.fit >= 75 ? '핵심 구조가 성향과 맞습니다. 6명 반과 매 수업 확인, 반복 구조를 기본으로 가져가되 필요한 구간만 강도를 조절하는 편이 좋습니다.'
+        : '필요한 구간만 골라 쓰는 편이 낫습니다. 과한 관리는 부담이 될 수 있으니 확인이 필요한 영역을 정해 6명 반에서 채웁니다.'));
+
+    function judge(ok, yes, no){
+      return '<span class="ap-badge ' + (ok ? 'ap-badge--navy' : '') + '">' + (ok ? yes : no) + '</span>';
+    }
+
+    html += '<section class="ap-sec">'
+      + '<div class="ap-h"><span>03</span>대형 판서 vs 6명 소수 정예 적합도 분석</div>'
+      + '<div class="ap-vs">'
+      + '<div class="ap-vs__row"><span class="ap-vs__label">6명 소수 정예 (더퍼스트)</span><div class="ap-vs__track"><span class="ap-vs__fill" style="width:' + smallFit + '%"></span></div><b>' + smallFit + '</b></div>'
+      + '<div class="ap-vs__row"><span class="ap-vs__label">대형 판서 강의</span><div class="ap-vs__track"><span class="ap-vs__fill ap-vs__fill--mute" style="width:' + largeFit + '%"></span></div><b>' + largeFit + '</b></div>'
+      + '<p class="ap-note">성향 기준 참고 지수 — 질문·밀착도, 관리 필요도, 반복 학습 세 축을 평균 환산한 값입니다.</p>'
+      + '</div>'
+      + '<table class="ap-table"><thead><tr><th style="width:15%">항목</th><th style="width:29%">6명 소수 정예 (더퍼스트)</th><th style="width:29%">대형 판서 강의</th><th style="width:27%">이 학생의 판정</th></tr></thead><tbody>'
+      + '<tr><td><b>질문·밀착도</b></td><td>정원 6명 — 모든 학생의 답을 한 수업에 한 번 이상 확인합니다.</td><td>판서와 진도 중심 — 질문은 학생이 직접 챙겨야 합니다.</td><td>' + judge(s.s >= 4.5, '6명 반 쪽이 맞음', '대형 강의 쪽이 편함') + '</td></tr>'
+      + '<tr><td><b>관리 필요도</b></td><td>단어테스트·1:1 구두테스트·단원평가, 결과는 카톡으로 전달합니다.</td><td>숙제·오답·시험 계획을 학생 본인이 관리합니다.</td><td>' + judge(s.m >= 4.5, '6명 반 쪽이 맞음', '자기주도 쪽이 맞음') + '</td></tr>'
+      + '<tr><td><b>반복 학습</b></td><td>영어 60점 미만 재시험, 수학 오답 유사 재출제로 통과할 때까지 반복합니다.</td><td>이해하면 다음 진도로 넘어갑니다.</td><td>' + judge(s.r >= 4.5, '6명 반 쪽이 맞음', '원리·응용 쪽이 맞음') + '</td></tr>'
+      + '</tbody></table>'
+      + '<p class="ap-verdict"><b>종합 판정</b> — ' + verdict + '</p>'
+      + '</section>';
+
+    /* 04 추천 수업 트랙 세부 처방 */
+    var tr = '';
+    r.keys.forEach(function(k){
+      var t = TRACKS[k];
+      if (!t) return;
+      tr += '<div class="ap-track">'
+        + '<div class="ap-track__head"><span class="ap-track__kicker">' + t.kicker + '</span><b>' + t.name + '</b></div>'
+        + '<p class="ap-track__lead">' + t.lead + '</p>'
+        + '<table class="ap-kv">' + t.rows.map(function(row){ return '<tr><th>' + row[0] + '</th><td>' + row[1] + '</td></tr>'; }).join('') + '</table>'
+        + '<p class="ap-note">' + t.note + '</p>'
+        + '</div>';
+    });
+
+    var gradeKey = r.gradeKey;
+    var highSchool = gradeKey === 'g3' || gradeKey === 'g4';
+    var examTitle = highSchool ? '고등 내신' : '중등 내신';
+    var examText = gradeKey === 'g1'
+      ? '초5·초6 구간은 중등으로 올라가기 전 어휘와 연산의 빈틈을 메우는 시기입니다. 레벨테스트 기반 수준별 반 편성으로 현재 수준에 맞춰 시작하고, 내신 기간에는 학교 진도에 맞춘 범위 정리를 병행합니다.'
+      : gradeKey === 'g2'
+      ? '중1·중2는 내신이 시작되는 구간입니다. 레벨테스트 기반 수준별 반 편성으로 운영하며, 내신 기간에는 학교별 시험 범위에 맞춰 어법·연산 실수 같은 감점 지점을 먼저 정리합니다.'
+      : gradeKey === 'g3'
+      ? '중3·예비고1은 고교 진입 전 마지막 정리 구간입니다. 고1 첫 시험 범위(공통수학1·대수, 영어 어법·제목·순서)를 겨울에 미리 만나 두고, 고등부 내신 기간에는 학교·학년별 분반으로 시험 범위를 다시 정리합니다.'
+      : '고1~고3은 내신 기간에 학교·학년별 분반(정원 6명)으로 시험 범위를 다시 정리합니다. 고등 내신 서술형과 서답형, 고난도 문항을 학교 출제 경향에 맞춰 대비하며, 내신 2주 전 시험 계획을 학원이 함께 잡습니다.';
+
+    tr += '<div class="ap-track ap-track--exam">'
+      + '<div class="ap-track__head"><span class="ap-track__kicker">Exam</span><b>' + examTitle + ' 대비 처방</b></div>'
+      + '<p class="ap-track__lead">' + examText + '</p>'
+      + '</div>';
+
+    html += '<section class="ap-sec ap-sec--newpage">'
+      + '<div class="ap-h"><span>04</span>추천 수업 트랙 세부 처방 — GW-6 · 1:1 TOMA(수학) · 내신</div>'
+      + (r.concern && CONCERN_NOTE[r.concern] ? '<p class="ap-verdict"><b>지금 고민</b> — ' + CONCERN_NOTE[r.concern] + '</p>' : '')
+      + '<p class="ap-verdict"><b>' + r.gradeLabel + '</b> — ' + GRADE_NOTE[gradeKey] + '</p>'
+      + tr
+      + '</section>';
+
+    /* 05 3가지 포인트 */
+    html += '<section class="ap-sec">'
+      + '<div class="ap-h"><span>05</span>이 성향 학생이 성적을 내는 3가지 포인트</div>'
+      + '<div class="ap-points">' + r.type.points.map(function(p){
+          return '<div class="ap-point"><span>' + p[0] + '</span><b>' + p[1] + '</b><p>' + p[2] + '</p></div>';
+        }).join('') + '</div>'
+      + '</section>';
+
+    /* 06 원장님 1:1 상담 코멘트 */
+    html += '<section class="ap-sec">'
+      + '<div class="ap-comment"><div class="ap-comment__head">원장님 1:1 상담 코멘트</div>'
+      + '<div class="ap-comment__body">' + (comment || '<span class="ap-empty">—</span>') + '</div></div>'
+      + '</section>';
+
+    html += '<div class="ap-foot"><span>더퍼스트영어수학학원 · 송도 닥터플러스몰 A동 A222호 · 032-710-0870</span><span>본 리포트는 성향 참고용이며 실제 반 배정은 1:1 진단 상담과 레벨테스트로 결정합니다.</span></div>';
+
+    box.innerHTML = html;
+    document.body.classList.add('report-mode');
+    box.setAttribute('aria-hidden', 'false');
+  }
+
+  /* ---------- 원장님 인증 · 패널 연결 ---------- */
+  var adminLogin = $('adminLogin'), adminPass = $('adminPass'), adminErr = $('adminErr');
+
+  function openAdminLogin(){
+    adminErr.textContent = '';
+    adminPass.value = '';
+    adminLogin.hidden = false;
+    document.body.classList.add('no-scroll');
+    setTimeout(function(){ adminPass.focus(); }, 30);
+  }
+  function closeAdminLogin(){
+    adminLogin.hidden = true;
+    document.body.classList.remove('no-scroll');
+  }
+  function showAdminPanel(){
+    $('adminPanel').hidden = false;
+    $('adminPanel').scrollIntoView({behavior:'smooth', block:'center'});
+  }
+  function unlockAdmin(){
+    adminUnlocked = true;
+    closeAdminLogin();
+    showAdminPanel();
+    buildFitReport();
+  }
+
+  $('adminOpenBtn').addEventListener('click', function(){
+    if (adminUnlocked) { showAdminPanel(); } else { openAdminLogin(); }
+  });
+  $('adminCancelBtn').addEventListener('click', closeAdminLogin);
+  adminLogin.addEventListener('click', function(e){ if (e.target === adminLogin) closeAdminLogin(); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && !adminLogin.hidden) closeAdminLogin();
+  });
+  $('adminLoginForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var val = adminPass.value;
+    sha256Hex(val).then(function(hex){
+      if (hex === ADMIN_PASS_HASH) {
+        unlockAdmin();
+      } else {
+        adminErr.textContent = '비밀번호가 맞지 않습니다.';
+        adminPass.value = '';
+        adminPass.focus();
+      }
+    }).catch(function(){
+      adminErr.textContent = '확인 중 오류가 났습니다. 다시 시도해 주세요.';
+    });
+  });
+  ['rpName','rpSchool','rpComment'].forEach(function(id){
+    $(id).addEventListener('input', function(){
+      if (adminUnlocked) buildFitReport();
+    });
+  });
+  $('printReportBtn').addEventListener('click', function(){
+    if (!lastFitReport) {
+      $('adminPanelNote').textContent = '먼저 테스트를 완료하신 뒤 인쇄할 수 있습니다.';
+      return;
+    }
+    $('adminPanelNote').textContent = PANEL_NOTE;
+    buildFitReport();
+    window.print();
+  });
+  $('adminCloseBtn').addEventListener('click', function(){ $('adminPanel').hidden = true; });
+
+  if (/(?:^|[?&])admin=1(?:&|$)/.test(location.search)) openAdminLogin();
 
   /* ---------- 다시 하기 ---------- */
   $('restartBtn').addEventListener('click', function(){
     state = {grade:state.grade, subject:state.subject, mbti:state.mbti, step:0, answers:{}, strength:null, pendingSide:null, concern:null};
+    lastFitReport = null;
+    $('adminPrintReport').innerHTML = '';
+    document.body.classList.remove('report-mode');
     stepResult.classList.remove('is-on');
     stepStart.classList.add('is-on');
     progressBar.style.width = '0';
