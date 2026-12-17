@@ -4,7 +4,12 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <title>viewport check</title>
-<style>html,body{margin:0;background:#ffffff}iframe{width:390px;height:2600px;border:0;display:block}</style>
+<style>html,body{margin:0;background:#ffffff}
+.frame{position:absolute;top:0;width:390px;height:2600px;border:0}
+.a{left:0}.b{left:420px}</style>
 </head>
-<body><iframe src="/#hits" title="390px check"></iframe></body>
+<body>
+<iframe class="frame a" src="/#hits" title="index 390"></iframe>
+<iframe class="frame b" src="/schools/#hits" title="schools 390"></iframe>
+</body>
 </html>
