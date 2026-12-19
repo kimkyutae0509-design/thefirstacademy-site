@@ -384,7 +384,7 @@ gtag('config', 'G-9LDPXEM4QT');
           <p><b>자기주도 요구</b> — 학급당 학생 수(클수록 교사 1인당 관심이 분산), 학교 유형, 1,000명 이상 규모를 합산했습니다. 값이 높을수록 스스로 일정을 챙겨야 하는 환경입니다.</p>
           <p><b>내신 비중</b> — 일반고 8, 자사고 5, 영재학교 2를 기본으로 하고 학급당 29명 이상이면 1을 더했습니다. 값이 높을수록 내신 등급 관리의 비중이 큰 구조입니다.</p>
           <p><b>통학 거리</b> — 학원(송도 3공구)에서 같은 동 9, 옥련동 6, 동춘동·연수동 4로 두었습니다. 개인의 실제 통학 시간과 다를 수 있습니다.</p>
-          <p><b>체감 난이도</b> — 학급당 학생 수, 학교 유형, 입학생 학업 수준과 교과별 학업성취도 공시(2026년 9월)·내신 출제 경향을 반영해 낮음·중간·높음 구간을 나눴습니다. 2027년 개교 예정교는 자료가 없어 표시하지 않습니다.</p>
+          <p><b>체감 난이도</b> — 학급당 학생 수, 학교 유형, 입학생 학업 수준과 교과별 학업성취도 공시(2026년 9월)·내신 출제 경향을 반영해 <strong>극상·상·중·중하</strong> 4단계로 나눴습니다. <strong>극상</strong>은 자사고·영재학교 2개교(인천포스코고·인천과학예술영재학교), 일반고 10개교는 <strong>상</strong> 4개교(신송고·해송고·송도고·인천여고) · <strong>중</strong> 4개교(박문여고·연수고·연송고·대건고) · <strong>중하</strong> 2개교(옥련여고·연수여고)입니다. 2027년 개교 예정교는 자료가 없어 표시하지 않습니다.</p>
         </div>
       </div>
     </div>
@@ -495,7 +495,7 @@ gtag('config', 'G-9LDPXEM4QT');
     {id:'haesong', name:'인천해송고등학교', short:'해송고', gender:'여', type:'일반고', founded:'2010', students:937, perClass:30.2, perTeacher:16.4, dong:'송도동', addr:'인천 연수구 해송로 20', tel:'032-831-0321', home:'https://ihs.icehs.kr', sid:'eb558cd3-53f1-479e-a8c2-9558e6189014', grads:[50.1,55.6,57.0],
       note:'공립 일반고 · 2010년 개교 · 송도동', examTrend:'높은 학급 밀도 · 영어 어법·서답형 + 수학 모의고사형 준킬러(공시 최저권) 변별', admission:'평준화 일반고(교육청 배정)', profile:{c:8.8,d:5,n:9,l:9}},
     {id:'bakmun', name:'박문여자고등학교', short:'박문여고', gender:'여', type:'일반고', founded:'1951', students:903, perClass:29.1, perTeacher:14.8, dong:'송도동', addr:'인천 연수구 송도과학로51번길 16', tel:'032-550-1940', home:'https://bakmun.icehs.kr', sid:'adae7ed6-7dee-4fbb-bcda-19d0b99935c7', grads:[57.2,49.7,53.5],
-      note:'사립 일반고 · 1951년 개교 · 송도동 · 체감 난이도 중간(상위권 실수 주의)', examTrend:'문제 자체는 평이하나 입학 시 기본기 편차로 D·E 비율이 넓고, 상위권은 1~2문항 실수 시 등급 하락', admission:'평준화 일반고(교육청 배정)', profile:{c:6.5,d:4,n:8.5,l:9}},
+      note:'사립 일반고 · 1951년 개교 · 송도동 · 체감 난이도 중(상위권 실수 주의)', examTrend:'문제 자체는 평이하나 입학 시 기본기 편차로 D·E 비율이 넓고, 상위권은 1~2문항 실수 시 등급 하락', admission:'평준화 일반고(교육청 배정)', profile:{c:6.5,d:4,n:8.5,l:9}},
     {id:'posco', name:'인천포스코고등학교', short:'포스코고', gender:'공', type:'자사고', founded:'2015', students:723, perClass:30.1, perTeacher:13.1, dong:'송도동', addr:'인천 연수구 컨벤시아대로42번길 50', tel:'032-850-8600', home:'http://icpa.icehs.kr', sid:'cd460ab8-5f2f-465a-bf69-d0093a7c8d41', grads:[70.0,61.5,78.4],
       note:'사립 자율형사립고 · 2015년 개교 · 남녀공학', examTrend:'중학교 전 학년 올 A 최상위권이 모여 평균은 높으나 최상위권 등급 경쟁이 극심(영어 외부지문 + 수학 수능형 고난도)', admission:'자사고 별도 전형(요강 확인)', profile:{c:10,d:8,n:6,l:9}},
     {id:'iasa', name:'인천과학예술영재학교', short:'영재학교', gender:'공', type:'영재학교', founded:'2016', students:238, perClass:15.9, perTeacher:5.1, dong:'송도동', addr:'인천 연수구 아카데미로 192', tel:'032-890-6700', home:'https://iasa.icehs.kr', sid:'8a3c221a-16d9-4e7b-90a8-058e9a6cdba2', grads:[96.2,97.5,98.8],
@@ -828,10 +828,11 @@ gtag('config', 'G-9LDPXEM4QT');
     return 2;
   }
   function difficultyLabel(sc, school){
-    if (school && school.id === 'bakmun') return '중간 (상위권 실수 주의)';
-    if (sc >= 4) return '높음';
-    if (sc >= 3) return '중간';
-    return '낮음';
+    if (sc >= 4.5 || (school && (school.id === 'posco' || school.id === 'iasa'))) return '극상';
+    if (school && school.id === 'bakmun') return '중 (상위권 실수 주의)';
+    if (sc >= 4) return '상';
+    if (sc >= 3) return '중';
+    return '중하';
   }
 
   function eligible(school){
@@ -927,7 +928,7 @@ gtag('config', 'G-9LDPXEM4QT');
         + '</div>'
         + '<div class="match__tags">'
         + '<span class="badge badge--navy">' + tag + '</span>'
-        + '<span class="badge">체감 난이도 ' + diff + '</span>'
+        + '<span class="badge' + (diff === '극상' ? ' badge--gold' : '') + '">체감 난이도 ' + diff + '</span>'
         + '</div>'
         + '<p class="match__oneline">' + one + '</p>'
         + '</article>';
@@ -1131,7 +1132,7 @@ gtag('config', 'G-9LDPXEM4QT');
       return '<tr>'
         + '<td class="ap-col-school"><span class="ap-rank">NO.' + (idx + 1) + '</span><strong>' + sc.name + '</strong>'
         + '<span class="ap-small">' + sc.type + ' · ' + (sc.gender === '공' ? '남녀공학' : sc.gender + '학교') + ' · ' + sc.dong + '</span>'
-        + '<span class="ap-small">체감 난이도 ' + diff + ' · ' + sc.admission + '</span></td>'
+        + '<span class="ap-small">체감 난이도 <b>' + diff + '</b> · ' + sc.admission + '</span></td>'
         + '<td class="ap-col-fit"><b>' + item.score + '%</b><span class="ap-badge ap-badge--navy">' + tag + '</span></td>'
         + '<td><span class="ap-small">재학 ' + sc.students + '명 · 학급당 ' + sc.perClass + '명 · 교원 1인당 ' + sc.perTeacher + '명</span>'
         + '<span class="ap-small">' + sc.note + '</span>'
@@ -1168,7 +1169,7 @@ gtag('config', 'G-9LDPXEM4QT');
       var tagLine = tag === '도전' ? '상위권 경쟁을 전제로 첫 학기 루틴을 미리 잡아야 합니다.'
         : tag === '적정' ? '요구 수준과 비슷해 따라갈 수 있으나 첫 학기 루틴이 중요합니다.'
         : '여유가 있는 구간이나 상위권 내신을 목표로 방심은 금물입니다.';
-      cp.push('<b>' + (idx + 1) + '순위 ' + sc.short + '</b> — ' + tag + ' 구간(체감 난이도 ' + difficultyLabel(difficulty(sc), sc) + '). ' + tagLine + ' 출제 경향: ' + sc.examTrend + '.');
+      cp.push('<b>' + (idx + 1) + '순위 ' + sc.short + '</b> — ' + tag + ' 구간(체감 난이도 <b>' + difficultyLabel(difficulty(sc), sc) + '</b>). ' + tagLine + ' 출제 경향: ' + sc.examTrend + '.');
     });
 
     var engTxt = r.level.eng === 'low' ? '고1 첫 시험은 제목 추론·어법·순서 배열부터 시작됩니다. GW-6 5단계로 어법·쓰기를 반복하고 60점 미만은 통과할 때까지 재시험합니다.'
@@ -1432,7 +1433,7 @@ gtag('config', 'G-9LDPXEM4QT');
         + '<div class="mschool__top"><h3 class="mschool__name">' + sc.name + '</h3>'
         + '<span class="mschool__kind">' + sc.type + '</span>'
         + '<span class="mschool__tag">' + (sc.gender === '공' ? '남녀공학' : sc.gender + '학교') + '</span>'
-        + '<span class="mschool__tag">체감 난이도 ' + diff + '</span></div>'
+        + '<span class="mschool__tag' + (diff === '극상' ? ' mschool__tag--top' : '') + '">체감 난이도 ' + diff + '</span></div>'
         + '<dl class="mschool__rows">'
         + '<div class="mschool__row"><dt>설립·개교</dt><dd>' + sc.note + '</dd></div>'
         + '<div class="mschool__row"><dt>규모</dt><dd>재학 ' + sc.students + '명 · 학급당 ' + sc.perClass + '명 · 교원 1인당 ' + sc.perTeacher + '명</dd></div>'
