@@ -12,7 +12,7 @@ gtag('config', 'G-9LDPXEM4QT');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0c1a33">
-<title>토킨 그래머 원어민 음성 듣기 | Talk in Grammar NATIVE CONVERSATION · FOCUS | 더퍼스트영어수학학원</title>
+<title>토킨 그래머 원어민 음성 듣기 | Talk in Grammar BOOK 1·2·3 · HIGH | 더퍼스트영어수학학원</title>
 <meta name="description" content="중등 영문법 교재 토킨 그래머(Talk in Grammar) BOOK 1·2·3 유닛별 NATIVE CONVERSATION·FOCUS 원어민 음성을 듣는 페이지입니다. 교과서 QR코드를 스캔하면 해당 유닛 음원이 바로 재생됩니다. 더퍼스트영어수학학원 송도.">
 <meta name="author" content="더퍼스트영어수학학원">
 <meta name="robots" content="index, follow">
@@ -56,7 +56,7 @@ a{color:inherit;}
 .wrap{max-width:860px; margin:0 auto; padding:14px 14px 0;}
 
 /* book tabs */
-.tabs{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:2px 0 12px;}
+.tabs{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:2px 0 12px;}
 .tab{appearance:none; border:1.5px solid var(--line); background:var(--card); color:var(--muted); border-radius:14px; padding:9px 6px 8px; cursor:pointer; text-align:center; transition:border-color .15s, background .15s, box-shadow .15s;}
 .tab b{display:block; font-family:"Inter","Helvetica Neue",Arial,sans-serif; font-weight:800; font-size:14px; letter-spacing:.02em; color:var(--ink); line-height:1.1;}
 .tab span{display:block; margin-top:3px; font-size:11.5px; font-weight:600;}
@@ -242,9 +242,11 @@ a{color:inherit;}
     r.setProperty('--bc-light', b.light);
   }
 
+  function bookTag(bk){ return bk === 'H' ? 'HIGH' : ('BOOK ' + bk); }
+  function bookName(bk){ var b = M.books[bk]; return bk === 'H' ? ('HIGH ' + b.level + ' 영문법') : ('BOOK ' + bk + ' ' + b.level); }
   function renderTabs(){
     tabsEl.innerHTML = '';
-    ['1','2','3'].forEach(function(bk){
+    ['1','2','3','H'].forEach(function(bk){
       var b = M.books[bk]; if (!b) return;
       var el = document.createElement('button');
       el.type = 'button';
@@ -252,7 +254,7 @@ a{color:inherit;}
       el.style.setProperty('--tcol', b.color);
       el.style.setProperty('--tdeep', b.deep);
       el.style.setProperty('--tlight', b.light);
-      el.innerHTML = '<b>BOOK ' + bk + '</b><span>' + b.level + ' · ' + b.grade + '</span>';
+      el.innerHTML = '<b>' + bookTag(bk) + '</b><span>' + b.level + ' · ' + b.grade + '</span>';
       el.addEventListener('click', function(){
         if (bk === state.b) return;
         var u = M.books[bk].units[state.u] ? state.u : firstUnit(bk);
@@ -345,7 +347,7 @@ a{color:inherit;}
   function updateMeta(){
     var u = unit(), b = book();
     if (!u){
-      $('heroBook').textContent = 'TALK IN GRAMMAR · BOOK ' + state.b + ' ' + b.level;
+      $('heroBook').textContent = 'TALK IN GRAMMAR · ' + bookName(state.b);
       $('heroNo').textContent = state.u;
       $('heroTitle').textContent = '음원 없음';
       $('heroSub').textContent = '이 단원은 아직 원어민 음성이 준비되지 않았습니다.';
@@ -362,11 +364,11 @@ a{color:inherit;}
     $('listTitle').textContent = isFocus ? 'FOCUS 핵심 예문 8' : '원어민 실용회화 예문 8';
     $('listSub').textContent = isFocus ? 'FOCUS' : 'NATIVE CONVERSATION';
     $('heroPlay').disabled = false; $('heroPlay').style.opacity = '';
-    $('heroBook').textContent = 'TALK IN GRAMMAR · BOOK ' + state.b + ' ' + b.level;
+    $('heroBook').textContent = 'TALK IN GRAMMAR · ' + bookName(state.b);
     $('heroNo').textContent = state.u;
     $('heroTitle').textContent = u.title;
     $('heroSub').textContent = u.sub;
-    $('dockTitle').textContent = 'BOOK ' + state.b + ' · UNIT ' + state.u + ' ' + u.title;
+    $('dockTitle').textContent = bookTag(state.b) + ' · UNIT ' + state.u + ' ' + u.title;
     renderSentences(u);
   }
 
@@ -387,7 +389,7 @@ a{color:inherit;}
       $('dockTime').textContent = '0:00 / ' + fmt(u.duration);
     }
     if (push){
-      try { history.replaceState(null, '', '?b=' + bk + '&u=' + un); } catch(e){}
+      try { history.replaceState(null, '', bk === 'H' ? ('?id=h' + un) : ('?b=' + bk + '&u=' + un)); } catch(e){}
     }
     updatePlayButtons(false);
     autoTried = false;
@@ -452,7 +454,12 @@ a{color:inherit;}
     return m ? decodeURIComponent(m[1]) : '';
   }
 
-  var qb = param('b'), qu = param('u');
+  var qid = param('id'), qb = param('b'), qu = param('u');
+  if (qid && /^h\d{1,2}$/i.test(qid) && M.books['H']){
+    qb = 'H'; qu = qid.slice(1);
+  } else if (qid && /^b[123]-u\d{1,2}$/i.test(qid)){
+    var mm = /^b([123])-u(\d{1,2})$/i.exec(qid); qb = mm[1]; qu = mm[2];
+  }
   if (!M.books[qb]) qb = '1';
   if (!qu || qu.length === 1) qu = '0' + qu;
   if (!M.books[qb].units[qu]) qu = firstUnit(qb);
