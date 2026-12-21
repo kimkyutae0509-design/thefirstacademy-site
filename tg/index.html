@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- Google Analytics 4 (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9LDPXEM4QT"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-9LDPXEM4QT');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c1a33">
+<title>토킨 그래머 원어민 음성 듣기 | Talk in Grammar NATIVE CONVERSATION | 더퍼스트영어수학학원</title>
+<meta name="description" content="중등 영문법 교재 토킨 그래머(Talk in Grammar) BOOK 1·2·3 유닛별 NATIVE CONVERSATION 원어민 음성을 듣는 페이지입니다. 교과서 QR코드를 스캔하면 해당 유닛 음원이 바로 재생됩니다. 더퍼스트영어수학학원 송도.">
+<meta name="author" content="더퍼스트영어수학학원">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://thefirstacademy.kr/tg/">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+<link rel="apple-touch-icon" href="/assets/logo-touch-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="더퍼스트영어수학학원">
+<meta property="og:title" content="토킨 그래머 원어민 음성 듣기 | Talk in Grammar">
+<meta property="og:description" content="토킨 그래머 BOOK 1·2·3 유닛별 NATIVE CONVERSATION 원어민 음성 플레이어. QR 스캔으로 바로 재생.">
+<meta property="og:url" content="https://thefirstacademy.kr/tg/">
+<meta property="og:image" content="https://thefirstacademy.kr/assets/og-image.png">
+<meta property="og:locale" content="ko_KR">
+<style>
+:root{
+  --navy:#0c1a33; --navy2:#15294c; --gold:#c9a25a; --gold-l:#e8d3a4;
+  --ink:#15213b; --muted:#5b6b86; --line:#e3e8f0; --paper:#f4f6fa; --card:#ffffff;
+  --bc:#3182F6; --bc-deep:#1B64DA; --bc-light:#E8F3FF;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+html,body{margin:0; padding:0;}
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:'Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+  line-height:1.5; letter-spacing:-.01em;
+  padding-bottom:calc(88px + env(safe-area-inset-bottom));
+  word-break:keep-all;
+}
+button{font-family:inherit;}
+a{color:inherit;}
+
+/* header */
+.tg-hdr{position:sticky; top:0; z-index:30; background:var(--navy); color:#fff; box-shadow:0 2px 14px rgba(12,26,51,.22);}
+.tg-hdr__in{max-width:860px; margin:0 auto; height:54px; display:flex; align-items:center; gap:10px; padding:0 14px;}
+.tg-hdr__mark{width:26px; height:22px; object-fit:contain; flex:none;}
+.tg-hdr__en{font-family:"Inter","Helvetica Neue",Arial,sans-serif; font-weight:800; font-size:11px; letter-spacing:.18em; color:var(--gold-l); white-space:nowrap;}
+.tg-hdr__ko{font-weight:700; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex:1; min-width:0;}
+.tg-hdr__sep{width:1px; height:18px; background:rgba(255,255,255,.22); flex:none;}
+.tg-hdr__home{margin-left:auto; flex:none; font-size:12px; font-weight:600; color:#d6deee; text-decoration:none; border:1px solid rgba(255,255,255,.22); border-radius:999px; padding:5px 10px; white-space:nowrap;}
+
+.wrap{max-width:860px; margin:0 auto; padding:14px 14px 0;}
+
+/* book tabs */
+.tabs{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:2px 0 12px;}
+.tab{appearance:none; border:1.5px solid var(--line); background:var(--card); color:var(--muted); border-radius:14px; padding:9px 6px 8px; cursor:pointer; text-align:center; transition:border-color .15s, background .15s, box-shadow .15s;}
+.tab b{display:block; font-family:"Inter","Helvetica Neue",Arial,sans-serif; font-weight:800; font-size:14px; letter-spacing:.02em; color:var(--ink); line-height:1.1;}
+.tab span{display:block; margin-top:3px; font-size:11.5px; font-weight:600;}
+.tab.is-on{border-color:var(--tcol); background:var(--tlight); box-shadow:0 4px 14px -8px var(--tcol);}
+.tab.is-on b{color:var(--tdeep);}
+
+/* hero */
+.hero{position:relative; background:var(--card); border-radius:22px; padding:18px 18px 16px; box-shadow:0 10px 30px -18px rgba(12,26,51,.35); overflow:hidden;}
+.hero::before{content:""; position:absolute; left:0; top:0; right:0; height:5px; background:var(--bc);}
+.hero__eyebrow{display:flex; align-items:center; gap:8px; font-family:"Inter","Helvetica Neue",Arial,sans-serif; font-weight:800; font-size:11px; letter-spacing:.16em; color:var(--bc-deep); text-transform:uppercase;}
+.hero__eyebrow i{display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--bc); font-style:normal;}
+.hero__unit{margin-top:8px; display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;}
+.hero__no{font-family:"Inter","Helvetica Neue",Arial,sans-serif; font-weight:900; font-size:34px; line-height:1; letter-spacing:-.02em; color:var(--bc);}
+.hero__no small{font-size:13px; font-weight:800; letter-spacing:.1em; color:var(--bc-deep); margin-right:2px; vertical-align:6px;}
+.hero__title{margin:0; font-size:22px; font-weight:800; letter-spacing:-.02em; color:var(--ink); line-height:1.25;}
+.hero__sub{margin-top:4px; font-size:13.5px; color:var(--muted); font-weight:500;}
+.hero__band{margin-top:12px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;}
+.hero__tag{display:inline-flex; align-items:center; gap:6px; background:var(--bc-light); color:var(--bc-deep); border-radius:999px; padding:5px 11px; font-weight:700; font-size:12px;}
+.hero__tag2{font-size:12px; color:var(--muted); font-weight:500;}
+.hero__play{appearance:none; border:0; cursor:pointer; background:var(--bc); color:#fff; font-weight:800; font-size:15px; border-radius:999px; padding:12px 20px 11px; display:inline-flex; align-items:center; gap:8px; box-shadow:0 10px 22px -12px var(--bc); transition:transform .1s;}
+.hero__play:active{transform:scale(.97);}
+.hero__play.pulse{animation:pulse 1.6s ease-out infinite;}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(49,130,246,.45);}100%{box-shadow:0 0 0 16px rgba(49,130,246,0);}}
+.hero__hint{margin-top:8px; font-size:12px; color:var(--muted);}
+
+/* units */
+.sec{margin-top:16px;}
+.sec__h{display:flex; align-items:center; gap:8px; margin:0 2px 8px; font-size:13px; font-weight:800; color:var(--ink);}
+.sec__h .bar{width:4px; height:14px; border-radius:2px; background:var(--bc);}
+.sec__h small{font-family:"Inter","Helvetica Neue",Arial,sans-serif; font-weight:700; font-size:10px; letter-spacing:.18em; color:#9aa7bb; margin-left:2px;}
+.ugrid{display:grid; grid-template-columns:repeat(5,1fr); gap:6px;}
+.ubtn{appearance:none; border:1.5px solid var(--line); background:var(--card); color:var(--ink); border-radius:12px; padding:8px 2px 7px; font-family:"Inter","Helvetica Neue",Arial,sans-serif; font-weight:800; font-size:13.5px; cursor:pointer; text-align:center; line-height:1.1;}
+.ubtn small{display:block; font-size:9.5px; font-weight:700; color:#9aa7bb; letter-spacing:.04em; margin-bottom:1px;}
+.ubtn.is-on{border-color:var(--bc); background:var(--bc); color:#fff;}
+.ubtn.is-on small{color:rgba(255,255,255,.8);}
+.ubtn:disabled{opacity:.38; cursor:default; background:#eef1f6;}
+
+/* sentences */
+.list{margin-top:4px; display:flex; flex-direction:column; gap:8px;}
+.srow{position:relative; display:flex; align-items:flex-start; gap:10px; width:100%; text-align:left; appearance:none; border:1.5px solid var(--line); background:var(--card); border-radius:16px; padding:11px 13px 11px 11px; cursor:pointer; transition:border-color .12s, background .12s;}
+.srow:active{background:#f3f6fb;}
+.srow.is-act{border-color:var(--bc); background:var(--bc-light);}
+.srow__n{flex:none; width:26px; height:26px; border-radius:50%; background:var(--bc-light); color:var(--bc-deep); font-family:"Inter","Helvetica Neue",Arial,sans-serif; font-weight:800; font-size:12.5px; display:flex; align-items:center; justify-content:center; margin-top:1px;}
+.srow.is-act .srow__n{background:var(--bc); color:#fff;}
+.srow__b{flex:1; min-width:0;}
+.srow__who{display:inline-block; font-family:"Inter","Helvetica Neue",Arial,sans-serif; font-weight:800; font-size:10.5px; letter-spacing:.06em; color:#fff; background:#7c8aa3; border-radius:6px; padding:1px 6px 0; margin-right:6px; vertical-align:1px;}
+.srow__who.a{background:#3b82f6;} .srow__who.b{background:#0f9d8f;}
+.srow__t{font-size:16px; font-weight:600; line-height:1.45; color:var(--ink); letter-spacing:-.005em; font-family:"Inter","Pretendard",sans-serif;}
+.srow__go{flex:none; width:26px; height:26px; margin-top:1px; display:flex; align-items:center; justify-content:center; color:#9aa7bb;}
+.srow.is-act .srow__go{color:var(--bc-deep);}
+.srow__go svg{width:14px; height:14px;}
+
+.empty{background:var(--card); border:1.5px dashed var(--line); border-radius:16px; padding:26px 16px; text-align:center; color:var(--muted); font-size:13.5px;}
+
+/* dock player */
+.dock{position:fixed; left:0; right:0; bottom:0; z-index:40; background:var(--navy); color:#fff; box-shadow:0 -14px 30px -18px rgba(12,26,51,.6); padding:10px 12px calc(10px + env(safe-area-inset-bottom));}
+.dock__in{max-width:860px; margin:0 auto; display:flex; align-items:center; gap:10px;}
+.dock__play{flex:none; width:46px; height:46px; border-radius:50%; border:0; background:var(--bc); color:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer;}
+.dock__play svg{width:18px; height:18px;}
+.dock__mid{flex:1; min-width:0;}
+.dock__tt{display:flex; align-items:baseline; justify-content:space-between; gap:8px; font-size:11.5px; font-weight:600; color:#c9d4e6; white-space:nowrap;}
+.dock__tt b{font-family:"Inter","Helvetica Neue",Arial,sans-serif; color:#fff; font-weight:800; font-size:12px; overflow:hidden; text-overflow:ellipsis;}
+.dock__seek{-webkit-appearance:none; appearance:none; width:100%; height:22px; background:transparent; margin:0; cursor:pointer; display:block;}
+.dock__seek::-webkit-slider-runnable-track{height:5px; border-radius:3px; background:rgba(255,255,255,.2);}
+.dock__seek::-webkit-slider-thumb{-webkit-appearance:none; width:14px; height:14px; border-radius:50%; background:#fff; margin-top:-4.5px; box-shadow:0 1px 4px rgba(0,0,0,.4);}
+.dock__seek::-moz-range-track{height:5px; border-radius:3px; background:rgba(255,255,255,.2);}
+.dock__seek::-moz-range-thumb{width:14px; height:14px; border:0; border-radius:50%; background:#fff;}
+.dock__sp{flex:none; border:1px solid rgba(255,255,255,.28); background:rgba(255,255,255,.08); color:#fff; border-radius:10px; padding:7px 8px; font-family:"Inter",sans-serif; font-weight:800; font-size:12px; cursor:pointer; min-width:46px;}
+
+/* footer */
+.tg-ftr{max-width:860px; margin:26px auto 0; padding:0 16px; text-align:center; color:#8b98ad; font-size:11.5px; line-height:1.7;}
+.tg-ftr b{color:var(--muted);}
+.tg-ftr a{color:var(--muted); text-decoration:underline; text-underline-offset:2px;}
+
+@media (min-width:640px){
+  .ugrid{grid-template-columns:repeat(10,1fr);}
+  .hero{padding:22px 24px 20px;}
+  .hero__no{font-size:40px;} .hero__title{font-size:26px;}
+}
+</style>
+</head>
+<body>
+
+<header class="tg-hdr">
+  <div class="tg-hdr__in">
+    <img class="tg-hdr__mark" src="/assets/logo-thefirst.png" alt="" aria-hidden="true">
+    <span class="tg-hdr__en">THE FIRST</span>
+    <span class="tg-hdr__sep"></span>
+    <span class="tg-hdr__ko">토킨 그래머 음성 듣기</span>
+    <a class="tg-hdr__home" href="/">학원 홈</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="tabs" id="tabs" aria-label="교재 선택"></nav>
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero__eyebrow"><i></i><span id="heroBook">TALK IN GRAMMAR · BOOK 1 기초</span></div>
+    <div class="hero__unit">
+      <span class="hero__no"><small>UNIT</small><span id="heroNo">01</span></span>
+      <h1 class="hero__title" id="heroTitle">—</h1>
+    </div>
+    <div class="hero__sub" id="heroSub"></div>
+    <div class="hero__band">
+      <span class="hero__tag">NATIVE CONVERSATION · 원어민 실용회화 예문 8</span>
+      <span class="hero__tag2">QR을 스캔하면 이 유닛 음원이 열립니다</span>
+    </div>
+    <div style="margin-top:12px; display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+      <button class="hero__play" id="heroPlay" type="button">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        <span id="heroPlayTxt">원어민 음성 듣기</span>
+      </button>
+      <span class="hero__hint" id="heroHint">재생 버튼을 누르거나 문장을 탭하면 그 문장부터 재생됩니다.</span>
+    </div>
+  </section>
+
+  <section class="sec" aria-label="유닛 선택">
+    <div class="sec__h"><span class="bar"></span>유닛 선택<small>UNIT</small></div>
+    <div class="ugrid" id="ugrid"></div>
+  </section>
+
+  <section class="sec" aria-label="회화 예문">
+    <div class="sec__h"><span class="bar"></span>원어민 실용회화 예문 8<small>NATIVE CONVERSATION</small></div>
+    <div class="list" id="list"></div>
+  </section>
+</main>
+
+<footer class="tg-ftr">
+  <b>더퍼스트영어수학학원</b> · 인천광역시 연수구 송도 닥터플러스몰 A동 A222호<br>
+  <a href="https://thefirstacademy.kr/">thefirstacademy.kr</a> · 상담 032-710-0870
+</footer>
+
+<div class="dock" id="dock" role="region" aria-label="오디오 플레이어">
+  <div class="dock__in">
+    <button class="dock__play" id="dockPlay" type="button" aria-label="재생">
+      <svg id="dockIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+    </button>
+    <div class="dock__mid">
+      <div class="dock__tt"><b id="dockTitle">—</b><span id="dockTime">0:00 / 0:00</span></div>
+      <input class="dock__seek" id="dockSeek" type="range" min="0" max="1000" value="0" step="1" aria-label="재생 위치">
+    </div>
+    <button class="dock__sp" id="dockSpeed" type="button" aria-label="재생 속도">1.0×</button>
+  </div>
+</div>
+
+<script src="manifest.js"></script>
+<script>
+(function(){
+  'use strict';
+  var M = window.TG_MANIFEST;
+  var audio = new Audio();
+  audio.preload = 'metadata';
+
+  var state = { b: '1', u: '01' };
+  var activeIdx = -1;
+  var speeds = [1.0, 0.8, 1.2, 1.5];
+  var speedIdx = 0;
+  var seeking = false;
+  var autoTried = false;
+
+  var $ = function(id){ return document.getElementById(id); };
+  var tabsEl = $('tabs'), ugridEl = $('ugrid'), listEl = $('list');
+
+  function fmt(t){
+    if (!isFinite(t) || t < 0) t = 0;
+    var m = Math.floor(t / 60), s = Math.floor(t % 60);
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  function book(){ return M.books[state.b]; }
+  function unit(){ var b = book(); return b && b.units[state.u]; }
+  function unitKeys(bk){
+    var keys = Object.keys(M.books[bk].units);
+    keys.sort(function(a, b){ return parseInt(a, 10) - parseInt(b, 10); });
+    return keys;
+  }
+  function firstUnit(bk){ return unitKeys(bk)[0]; }
+
+  function applyTheme(){
+    var b = book(); if (!b) return;
+    var r = document.documentElement.style;
+    r.setProperty('--bc', b.color);
+    r.setProperty('--bc-deep', b.deep);
+    r.setProperty('--bc-light', b.light);
+  }
+
+  function renderTabs(){
+    tabsEl.innerHTML = '';
+    ['1','2','3'].forEach(function(bk){
+      var b = M.books[bk]; if (!b) return;
+      var el = document.createElement('button');
+      el.type = 'button';
+      el.className = 'tab' + (bk === state.b ? ' is-on' : '');
+      el.style.setProperty('--tcol', b.color);
+      el.style.setProperty('--tdeep', b.deep);
+      el.style.setProperty('--tlight', b.light);
+      el.innerHTML = '<b>BOOK ' + bk + '</b><span>' + b.level + ' · ' + b.grade + '</span>';
+      el.addEventListener('click', function(){
+        if (bk === state.b) return;
+        var u = M.books[bk].units[state.u] ? state.u : firstUnit(bk);
+        load(bk, u, false, true);
+      });
+      tabsEl.appendChild(el);
+    });
+  }
+
+  function renderUnits(){
+    var b = book();
+    ugridEl.innerHTML = '';
+    for (var n = 1; n <= 20; n++){
+      var key = (n < 10 ? '0' : '') + n;
+      var u = b.units[key];
+      var el = document.createElement('button');
+      el.type = 'button';
+      el.className = 'ubtn' + (key === state.u ? ' is-on' : '');
+      el.innerHTML = '<small>U</small>' + key;
+      if (!u){
+        el.disabled = true;
+        el.title = '이 단원은 NATIVE CONVERSATION(실용회화) 섹션이 없는 단원입니다.';
+        el.setAttribute('aria-label', 'UNIT ' + key + ' (음원 없음)');
+      } else {
+        el.setAttribute('aria-label', 'UNIT ' + key + ' ' + u.title);
+        el.addEventListener('click', function(k){ return function(){ if (k !== state.u || audio.paused) load(state.b, k, true, false); }; }(key));
+      }
+      ugridEl.appendChild(el);
+    }
+  }
+
+  function renderSentences(u){
+    listEl.innerHTML = '';
+    var lastN = null;
+    u.sentences.forEach(function(s, i){
+      var row = document.createElement('button');
+      row.type = 'button';
+      row.className = 'srow';
+      row.setAttribute('data-i', i);
+      var num = (s.n !== lastN) ? s.n : '';
+      lastN = s.n;
+      var who = s.who ? '<span class="srow__who ' + (s.who === 'A' ? 'a' : 'b') + '">' + s.who + '</span>' : '';
+      row.innerHTML = '<span class="srow__n">' + (num || '·') + '</span>' +
+        '<span class="srow__b"><span class="srow__t">' + who + escapeHtml(s.text) + '</span></span>' +
+        '<span class="srow__go"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>';
+      row.addEventListener('click', function(){
+        audio.currentTime = Math.max(0, s.start - 0.05);
+        audio.play().catch(function(){});
+      });
+      listEl.appendChild(row);
+    });
+  }
+
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+
+  function setActive(i){
+    if (i === activeIdx) return;
+    activeIdx = i;
+    var rows = listEl.querySelectorAll('.srow');
+    for (var k = 0; k < rows.length; k++){
+      rows[k].classList.toggle('is-act', k === i);
+    }
+  }
+
+  function findSentence(t){
+    var u = unit(); if (!u) return -1;
+    var ss = u.sentences;
+    for (var i = 0; i < ss.length; i++){
+      if (t >= ss[i].start - 0.05 && t < ss[i].end + 0.25) return i;
+    }
+    // inside a gap: keep the previous sentence if we are right after it, else next upcoming
+    for (var j = ss.length - 1; j >= 0; j--){
+      if (t >= ss[j].start) return j;
+    }
+    return 0;
+  }
+
+  function updatePlayButtons(playing){
+    var path = playing ? 'M6 5h4v14H6zm8 0h4v14h-4z' : 'M8 5v14l11-7z';
+    $('dockIcon').innerHTML = '<path d="' + path + '"/>';
+    $('dockPlay').setAttribute('aria-label', playing ? '일시정지' : '재생');
+    $('heroPlayTxt').textContent = playing ? '일시정지' : '원어민 음성 듣기';
+    $('heroPlay').classList.toggle('pulse', !playing && !autoTried);
+  }
+
+  function updateMeta(){
+    var u = unit(), b = book();
+    if (!u){
+      $('heroBook').textContent = 'TALK IN GRAMMAR · BOOK ' + state.b + ' ' + b.level;
+      $('heroNo').textContent = state.u;
+      $('heroTitle').textContent = '음원 없음';
+      $('heroSub').textContent = '이 단원은 NATIVE CONVERSATION 섹션이 없는 단원입니다.';
+      listEl.innerHTML = '<div class="empty">이 단원에는 실용회화(NATIVE CONVERSATION) 섹션이 없어 원어민 음성이 제공되지 않습니다.</div>';
+      $('dockTitle').textContent = '—'; $('dockTime').textContent = '0:00 / 0:00';
+      $('heroPlay').disabled = true; $('heroPlay').style.opacity = '.4';
+      return;
+    }
+    $('heroPlay').disabled = false; $('heroPlay').style.opacity = '';
+    $('heroBook').textContent = 'TALK IN GRAMMAR · BOOK ' + state.b + ' ' + b.level;
+    $('heroNo').textContent = state.u;
+    $('heroTitle').textContent = u.title;
+    $('heroSub').textContent = u.sub;
+    $('dockTitle').textContent = 'BOOK ' + state.b + ' · UNIT ' + state.u + ' ' + u.title;
+    renderSentences(u);
+  }
+
+  function load(bk, un, autoplay, push){
+    if (!M.books[bk] || !M.books[bk].units[un]){ un = firstUnit(bk); }
+    state.b = bk; state.u = un;
+    applyTheme();
+    renderTabs();
+    renderUnits();
+    updateMeta();
+    activeIdx = -1;
+    var u = unit();
+    if (u){
+      audio.src = u.audio;
+      audio.playbackRate = speeds[speedIdx];
+      try { audio.load(); } catch(e){}
+      $('dockSeek').value = 0;
+      $('dockTime').textContent = '0:00 / ' + fmt(u.duration);
+    }
+    if (push){
+      try { history.replaceState(null, '', '?b=' + bk + '&u=' + un); } catch(e){}
+    }
+    updatePlayButtons(false);
+    autoTried = false;
+    if (autoplay && u){
+      autoTried = true;
+      var p = audio.play();
+      if (p && p.catch) p.catch(function(){ $('heroPlay').classList.add('pulse'); });
+    }
+  }
+
+  function togglePlay(){
+    if (!unit()) return;
+    if (audio.paused) { audio.play().catch(function(){}); }
+    else { audio.pause(); }
+  }
+
+  $('heroPlay').addEventListener('click', function(){ autoTried = true; togglePlay(); });
+  $('dockPlay').addEventListener('click', function(){ autoTried = true; togglePlay(); });
+
+  $('dockSpeed').addEventListener('click', function(){
+    speedIdx = (speedIdx + 1) % speeds.length;
+    audio.playbackRate = speeds[speedIdx];
+    $('dockSpeed').textContent = speeds[speedIdx].toFixed(1) + '×';
+  });
+
+  $('dockSeek').addEventListener('input', function(){
+    seeking = true;
+    var d = audio.duration;
+    if (isFinite(d) && d > 0){
+      var t = (this.value / 1000) * d;
+      $('dockTime').textContent = fmt(t) + ' / ' + fmt(d);
+    }
+  });
+  $('dockSeek').addEventListener('change', function(){
+    var d = audio.duration;
+    if (isFinite(d) && d > 0){ audio.currentTime = (this.value / 1000) * d; }
+    seeking = false;
+  });
+
+  audio.addEventListener('loadedmetadata', function(){
+    $('dockTime').textContent = '0:00 / ' + fmt(audio.duration);
+  });
+  audio.addEventListener('play', function(){ updatePlayButtons(true); });
+  audio.addEventListener('pause', function(){ updatePlayButtons(false); });
+  audio.addEventListener('ended', function(){ updatePlayButtons(false); setActive(-1); });
+  audio.addEventListener('timeupdate', function(){
+    var d = audio.duration;
+    if (isFinite(d) && d > 0){
+      if (!seeking){
+        $('dockSeek').value = Math.round((audio.currentTime / d) * 1000);
+        $('dockTime').textContent = fmt(audio.currentTime) + ' / ' + fmt(d);
+      }
+      setActive(findSentence(audio.currentTime));
+    }
+  });
+  audio.addEventListener('error', function(){
+    if (audio.src) $('heroHint').textContent = '음원을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.';
+  });
+
+  function param(name){
+    var m = new RegExp('[?&]' + name + '=([^&]+)').exec(location.search);
+    return m ? decodeURIComponent(m[1]) : '';
+  }
+
+  var qb = param('b'), qu = param('u');
+  if (!M.books[qb]) qb = '1';
+  if (!qu || qu.length === 1) qu = '0' + qu;
+  if (!M.books[qb].units[qu]) qu = firstUnit(qb);
+  load(qb, qu, true, true);
+})();
+</script>
+</body>
+</html>
