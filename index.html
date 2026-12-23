@@ -87,14 +87,17 @@ gtag('config', 'G-9LDPXEM4QT');
   ],
   "openingHoursSpecification": [
     { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "14:00", "closes": "23:00" },
-    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "19:00" }
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "10:00", "closes": "23:00", "validFrom": "2027-01-04", "validThrough": "2027-02-26" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "19:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "19:00", "closes": "22:00", "validFrom": "2027-01-03", "validThrough": "2027-02-28" }
   ],
   "sameAs": [
     "https://blog.naver.com/thefirstema222",
     "https://www.instagram.com/thefirst_ema/",
     "https://m.place.naver.com/place/1639373426/home",
     "https://www.gangmom.kr/institute/6ab231e83d03c44a169e6a46",
-    "https://www.youtube.com/@thefirst_ema"
+    "https://www.youtube.com/@thefirst_ema",
+    "https://pf.kakao.com/_gxfxfxmG"
   ],
   "knowsAbout": ["영어교육", "수학교육", "내신 대비", "GW-6", "NELT", "TOMA", "매쓰홀릭"],
   "employee": [
@@ -596,6 +599,10 @@ section[id][tabindex="-1"]:focus{outline:none}
 .form__note{margin-top:16px;font-size:12.5px;line-height:1.75;color:var(--ink-mute);font-weight:300}
 .form__err{margin-top:10px;font-size:13px;color:#b4453c;font-weight:500;display:none}
 .form__err.is-on{display:block}
+.consent{display:flex;gap:10px;align-items:flex-start;padding:13px 14px;border:1px solid var(--line);background:var(--paper);margin:2px 0 16px}
+.consent input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--navy);flex:0 0 auto}
+.consent label{font-size:12.5px;line-height:1.65;color:var(--ink-soft);font-weight:300}
+.consent label b{display:block;font-size:13px;font-weight:600;color:var(--navy);margin-bottom:2px}
 
 /* ---------- 모달 / 토스트 ---------- */
 .modal{
@@ -1308,7 +1315,7 @@ section[id][tabindex="-1"]:focus{outline:none}
         <h2 class="h2" id="winterTitle">2026-2027 겨울방학 특강</h2>
         <p class="lead winter__lead" style="margin-top:18px">
           과목별 대표원장(영어 김규태 · 수학 곽미화)과 영재고·KAIST 출신 정대원 선생님이 직접 지도하는 반 정원 6명 특강입니다.
-          반마다 개강일과 요일·시간·기간이 다르니, 아래 시간표에서 반별 수강료까지 함께 확인해 주세요.
+          반마다 개강일과 요일·시간·기간이 다르니, 아래 시간표 포스터에서 반별 기간·회차·수강료(180,000원~490,000원)를 함께 확인해 주세요.
         </p>
         <div class="winter__cta">
           <a class="btn btn--gold" href="#contact">연말 레벨테스트 신청 (선착순 5명)</a>
@@ -1328,7 +1335,7 @@ section[id][tabindex="-1"]:focus{outline:none}
           <li><b>송도 남고 1학년 내신 기출 체험반</b>화 12:00~14:00 · 7회</li>
           <li><b>예비중3·예비고1 중3 문법&amp;쓰기 완성반</b>수 12:00~14:00 · 7회</li>
           <li><b>송도 여고 1학년 내신 기출 체험반</b>목 12:00~14:00 · 8회</li>
-          <li><b>1:1 인텐시브 클리닉반</b>금 12:00~14:00 · 기초·재시험·오답 집중</li>
+          <li><b>1:1 인텐시브 클리닉반</b>금 12:00~14:00 · 정원 6명 소수 구성, 학생별 진도·약점에 맞춘 1:1 개별 맞춤 클리닉(기초·재시험·오답 집중)</li>
         </ul>
       </article>
 
@@ -1380,7 +1387,7 @@ section[id][tabindex="-1"]:focus{outline:none}
     </div>
 
     <div class="winter__foot reveal">
-      <p>모든 반 정원 6명, 자리가 남은 반은 선착순으로 마감됩니다. 특강 수강료와 반별 잔여석은 레벨테스트·상담 후 안내드립니다.</p>
+      <p>모든 반 정원 6명, 자리가 남은 반은 선착순으로 마감됩니다. 특강 수강료는 아래 포스터와 <a href="winter/">겨울특강 페이지</a> 표에 표시된 금액(180,000원~490,000원)이 확정 금액이며, 학원법에 따라 표시한 교습비 이하로만 수납합니다. 고등 수학 월·수 2개 반은 설 연휴 2/8과 고교 2월 단기 등교 주간 2/1·2/3을 빼고 13회, 화·금 2개 반은 2/9·2/2를 빼고 14회로 운영합니다. 반별 잔여석은 전화 032-710-0870으로 확인해 주세요.</p>
       <a class="btn btn--gold" href="#contact">연말 레벨테스트 신청 (선착순 5명)</a>
       <a class="btn btn--line" href="winter/">겨울특강 전체 안내</a>
     </div>
@@ -3122,6 +3129,10 @@ section[id][tabindex="-1"]:focus{outline:none}
             <dd><a href="https://booking.naver.com/booking/13/bizes/1482868" target="_blank" rel="noopener">레벨테스트 · 상담 예약하기</a></dd>
           </div>
           <div class="contact__row">
+            <dt>카카오톡 채널</dt>
+            <dd><a href="https://pf.kakao.com/_gxfxfxmG" target="_blank" rel="noopener">더퍼스트영어수학학원 채널 바로가기</a></dd>
+          </div>
+          <div class="contact__row">
             <dt>주소</dt>
             <dd>인천광역시 연수구 컨벤시아대로230번길 54<br>닥터플러스몰 A동 A222호 (송도동 98-1)</dd>
           </div>
@@ -3131,7 +3142,7 @@ section[id][tabindex="-1"]:focus{outline:none}
           </div>
           <div class="contact__row">
             <dt>운영 시간</dt>
-            <dd>월~금 14:00~23:00 · 토 10:00~19:00 · 일 19:00~22:00 (겨울특강 기간)</dd>
+            <dd>겨울특강 기간(1/4~2/26) 평일 <strong>10:00~23:00</strong><br>정규 학기 평일 14:00~23:00<br>토 10:00~19:00 · 일 19:00~22:00 (예비고3 특강 기간 한정)</dd>
           </div>
           <div class="contact__row">
             <dt>학원 등록</dt>
@@ -3152,6 +3163,10 @@ section[id][tabindex="-1"]:focus{outline:none}
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s7-5.7 7-11a7 7 0 1 0-14 0c0 5.3 7 11 7 11z" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.6"/></svg>
             네이버 플레이스
           </a>
+          <a href="https://pf.kakao.com/_gxfxfxmG" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.9 3 2.8 6.2 2.8 10.1c0 2.5 1.7 4.7 4.2 6L6 19.6c-.1.5.4.8.8.5l3.6-2.4c.5.1 1 .1 1.6.1 5.1 0 9.2-3.2 9.2-7.1S17.1 3 12 3z"/></svg>
+            카카오톡 채널
+          </a>
         </div>
       </div>
 
@@ -3161,15 +3176,40 @@ section[id][tabindex="-1"]:focus{outline:none}
           <span>NELT · MATHHOLIC · COUNSELING</span>
         </div>
 
-        <label class="field">
-          <span>학생 이름<em>*</em></span>
-          <input type="text" name="student" id="f-student" autocomplete="name" placeholder="예) 김하늘" required>
-        </label>
+        <div class="field field--row">
+          <label class="field field--tight">
+            <span>학생 이름<em>*</em></span>
+            <input type="text" name="student" id="f-student" autocomplete="name" placeholder="예) 김하늘" required>
+          </label>
+          <label class="field field--tight">
+            <span>학교 (선택)</span>
+            <input type="text" name="school" id="f-school" placeholder="예) 해송중">
+          </label>
+        </div>
 
-        <label class="field">
-          <span>학교 · 학년<em>*</em></span>
-          <input type="text" name="grade" id="f-grade" placeholder="예) 해송중 2학년 / 초6" required>
-        </label>
+        <div class="field field--row">
+          <label class="field field--tight">
+            <span>학년<em>*</em></span>
+            <select name="grade" id="f-grade" required>
+              <option value="">학년 선택</option>
+              <option value="초5·6">초5·6</option>
+              <option value="예비중1">예비중1</option>
+              <option value="예비중2">예비중2</option>
+              <option value="예비중3">예비중3</option>
+              <option value="예비고1">예비고1</option>
+              <option value="예비고2">예비고2</option>
+              <option value="예비고3">예비고3</option>
+            </select>
+          </label>
+          <label class="field field--tight">
+            <span>상담 희망 과목<em>*</em></span>
+            <select name="subject" id="f-subject" required>
+              <option value="영어">영어</option>
+              <option value="수학">수학</option>
+              <option value="영어+수학" selected>영어+수학</option>
+            </select>
+          </label>
+        </div>
 
         <label class="field">
           <span>학부모님 연락처<em>*</em></span>
@@ -3177,14 +3217,6 @@ section[id][tabindex="-1"]:focus{outline:none}
         </label>
 
         <div class="field field--row">
-          <label class="field field--tight">
-            <span>상담 희망 과목</span>
-            <select name="subject" id="f-subject">
-              <option value="영어">영어</option>
-              <option value="수학">수학</option>
-              <option value="영어 + 수학" selected>영어 + 수학</option>
-            </select>
-          </label>
           <label class="field field--tight">
             <span>희망 시작 시기</span>
             <select name="when" id="f-when">
@@ -3195,26 +3227,33 @@ section[id][tabindex="-1"]:focus{outline:none}
               <option value="아직 미정">아직 미정</option>
             </select>
           </label>
+          <label class="field field--tight">
+            <span>문의 내용</span>
+            <input type="text" name="message" id="f-message" placeholder="예) 수학 2학년 1학기부터">
+          </label>
         </div>
 
-        <label class="field">
-          <span>문의 내용</span>
-          <textarea name="message" id="f-message" rows="3" placeholder="예) 수학 2학년 1학기부터 다시 잡고 싶어요. 가능한 시간대를 알려주세요."></textarea>
-        </label>
+        <div class="consent">
+          <input type="checkbox" id="f-consent" name="consent" required>
+          <label for="f-consent">
+            <b>개인정보 수집·이용에 동의합니다. (필수)</b>
+            수집 항목: 학생 이름·학교·학년·연락처·문의 내용 · 이용 목적: 입학·레벨테스트 상담 · 보유 기간: 상담 완료 후 지체 없이 파기
+          </label>
+        </div>
 
-        <button class="btn btn--navy form__submit" type="submit">레벨테스트 신청 내용 만들기</button>
+        <button class="btn btn--navy form__submit" type="submit" id="formSubmit">레벨테스트 신청 접수하기</button>
         <p class="form__note" style="margin-top:2px">
           정밀 레벨테스트 정가 과목당 10,000원 · 연말 선착순 5명 한정 무료 혜택 (영어 NELT · 수학 매쓰홀릭 각 1과목)
         </p>
         <noscript>
           <p class="form__note" style="color:#8a6a24;font-weight:500">
-            지금 보고 계신 환경에서는 신청서 자동 정리가 동작하지 않습니다. 전화 032-710-0870 또는 네이버 예약으로 레벨테스트·상담을 신청해 주세요.
+            지금 보고 계신 환경에서는 신청서가 동작하지 않습니다. 전화 032-710-0870 또는 네이버 예약으로 레벨테스트·상담을 신청해 주세요.
           </p>
         </noscript>
         <p class="form__err" id="formErr" role="alert"></p>
         <p class="form__note">
-          이 페이지는 입력 내용을 서버로 보내지 않습니다. 신청서를 만들면 내용이 정리되어 <strong>복사 · 네이버 예약 · 전화</strong>로 바로 이어집니다.
-          입력하신 정보는 상담 목적으로만 사용됩니다.
+          신청서를 제출하면 <strong>더퍼스트영어수학학원으로 바로 접수</strong>됩니다. 학원에서 확인 후 기재하신 연락처로 연락드립니다.
+          입력하신 정보는 상담 목적으로만 사용합니다.
         </p>
       </form>
     </div>
@@ -3283,23 +3322,24 @@ section[id][tabindex="-1"]:focus{outline:none}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>
     </button>
     <p class="modal__eyebrow">Step 2 / 2</p>
-    <h2 class="modal__title" id="requestTitle">신청 내용이 정리되었습니다</h2>
+    <h2 class="modal__title" id="requestTitle">접수되었습니다</h2>
     <p class="modal__desc">
-      아래 내용을 복사해 문자·카카오톡으로 보내시거나, 네이버 예약으로 시간을 잡아주세요.
-      전화로 바로 연결하셔도 됩니다.
+      신청이 더퍼스트영어수학학원으로 접수되었습니다. 학원에서 확인 후 기재하신 연락처로 연락드립니다.
+      카카오톡 채널이나 네이버 예약으로 바로 이어가셔도 됩니다.
     </p>
     <pre class="modal__summary" id="summaryText"></pre>
     <div class="modal__actions">
-      <button class="btn btn--navy" id="copyBtn" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.6"/><path d="M15 5.5A1.5 1.5 0 0 0 13.5 4H5.5A1.5 1.5 0 0 0 4 5.5v8A1.5 1.5 0 0 0 5.5 15" stroke-linecap="round"/></svg>
-        상담 내용 복사
-      </button>
+      <a class="btn btn--gold" href="https://pf.kakao.com/_gxfxfxmG" target="_blank" rel="noopener">카카오톡 채널 열기</a>
       <div class="modal__actions modal__actions--2">
-        <a class="btn btn--gold" id="naverBtn" href="https://booking.naver.com/booking/13/bizes/1482868" target="_blank" rel="noopener">네이버 예약</a>
+        <a class="btn btn--line" id="naverBtn" href="https://booking.naver.com/booking/13/bizes/1482868" target="_blank" rel="noopener">네이버 예약</a>
         <a class="btn btn--line" href="tel:032-710-0870">전화 연결</a>
       </div>
+      <button class="btn btn--navy" id="copyBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.6"/><path d="M15 5.5A1.5 1.5 0 0 0 13.5 4H5.5A1.5 1.5 0 0 0 4 5.5v8A1.5 1.5 0 0 0 5.5 15" stroke-linecap="round"/></svg>
+        신청 내용 복사
+      </button>
     </div>
-    <p class="form__note" style="margin-top:14px">이 창을 닫아도 입력한 내용은 이 기기에만 남아 있고, 어디에도 전송되지 않습니다.</p>
+    <p class="form__note" style="margin-top:14px">신청 내용은 학원 신청 명단으로 접수되었습니다. 창을 닫아도 접수는 그대로 유지됩니다.</p>
   </div>
 </div>
 
@@ -3559,45 +3599,85 @@ section[id][tabindex="-1"]:focus{outline:none}
     if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
   });
 
+  var FORM_ENDPOINT = 'https://docs.google.com/forms/d/e/1FAIpQLSezev230f1kECjC0yzSb2cEOLACjtRKNIG9_pvlQWtLwAs2Mw/formResponse';
+  var ENTRY = { name:'entry.1000177091', grade:'entry.1630140094', subject:'entry.1957814140', phone:'entry.1297595107', school:'entry.1677077543', when:'entry.765240821', message:'entry.413455961', consent:'entry.1896696917' };
+
   form.addEventListener('submit', function(e){
     e.preventDefault();
     var student = $('#f-student').value.trim();
-    var grade   = $('#f-grade').value.trim();
+    var school  = $('#f-school').value.trim();
+    var grade   = $('#f-grade').value;
     var phone   = $('#f-phone').value.trim();
     var subject = $('#f-subject').value;
     var when    = $('#f-when').value;
     var message = $('#f-message').value.trim();
+    var consent = $('#f-consent').checked;
 
     var problems = [];
+    var phoneBad = false;
     if (!student) problems.push('학생 이름');
-    if (!grade) problems.push('학교·학년');
+    if (!grade) problems.push('학년');
     if (!phone) problems.push('연락처');
-    else if (!/^0\d{1,2}-?\d{3,4}-?\d{4}$/.test(phone.replace(/\s/g, ''))) problems.push('연락처 형식');
+    else if (!/^0\d{1,2}-?\d{3,4}-?\d{4}$/.test(phone.replace(/\s/g, ''))) { problems.push('연락처 형식'); phoneBad = true; }
+    if (!consent) problems.push('개인정보 수집·이용 동의');
 
     if (problems.length){
-      errEl.textContent = problems.join(', ') + '을(를) 확인해 주세요. 연락처는 010-0000-0000 형식으로 적어주세요.';
+      errEl.textContent = problems.join(', ') + '을(를) 확인해 주세요.' + (phoneBad ? ' 연락처는 010-0000-0000 형식으로 적어 주세요.' : '');
       errEl.classList.add('is-on');
       var first = $('#f-student');
-      if (student && grade) first = $('#f-phone');
-      else if (student) first = $('#f-grade');
+      if (student && !grade) first = $('#f-grade');
+      else if (student && grade && (!phone || phoneBad)) first = $('#f-phone');
+      else if (student && grade && phone && !phoneBad) first = $('#f-consent');
       first.focus();
       return;
     }
     errEl.classList.remove('is-on');
 
     var lines = [
-      '[더퍼스트영어수학학원 입학 상담 신청]',
-      '· 학생 이름: ' + student,
-      '· 학교·학년: ' + grade,
-      '· 학부모 연락처: ' + phone,
-      '· 희망 과목: ' + subject,
-      '· 희망 시작 시기: ' + when
+      '[더퍼스트영어수학학원 레벨테스트 신청]',
+      '· 학생 이름: ' + student
     ];
+    if (school) lines.push('· 학교: ' + school);
+    lines.push('· 학년: ' + grade);
+    lines.push('· 학부모 연락처: ' + phone);
+    lines.push('· 희망 과목: ' + subject);
+    lines.push('· 희망 시작 시기: ' + when);
     if (message) lines.push('· 문의 내용: ' + message);
+    lines.push('· 개인정보 수집·이용 동의: 동의함');
     lines.push('');
     lines.push('(인천 연수구 컨벤시아대로230번길 54 닥터플러스몰 A동 A222호 · 032-710-0870)');
 
-    openModal(lines.join('\n'));
+    var body = new URLSearchParams();
+    body.append(ENTRY.name, student);
+    body.append(ENTRY.grade, grade);
+    body.append(ENTRY.subject, subject);
+    body.append(ENTRY.phone, phone);
+    if (school) body.append(ENTRY.school, school);
+    body.append(ENTRY.when, when);
+    if (message) body.append(ENTRY.message, message);
+    body.append(ENTRY.consent, '개인정보 수집·이용에 동의합니다.');
+
+    var submitBtn = form.querySelector('.form__submit');
+    submitBtn.disabled = true;
+    submitBtn.textContent = '접수 중…';
+
+    fetch(FORM_ENDPOINT, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+      body: body.toString()
+    }).then(function(){
+      openModal(lines.join('\n'));
+      form.reset();
+      submitBtn.disabled = false;
+      submitBtn.textContent = '레벨테스트 신청 접수하기';
+      showToast('접수되었습니다. 학원에서 확인 후 연락드립니다.');
+    }).catch(function(){
+      errEl.textContent = '접속이 원활하지 않아 접수가 완료되지 않았습니다. 잠시 후 다시 시도하시거나 전화 032-710-0870 · 카카오톡 채널 · 네이버 예약으로 신청해 주세요.';
+      errEl.classList.add('is-on');
+      submitBtn.disabled = false;
+      submitBtn.textContent = '레벨테스트 신청 접수하기';
+    });
   });
 
   copyBtn.addEventListener('click', function(){
@@ -3606,9 +3686,9 @@ section[id][tabindex="-1"]:focus{outline:none}
       if (ok){
         copyBtn.innerHTML = '복사 완료 — 문자·카톡에 붙여넣기';
         window.setTimeout(function(){
-          copyBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" style="width:16px;height:16px"><rect x="9" y="9" width="11" height="11" rx="1.6"></rect><path d="M15 5.5A1.5 1.5 0 0 0 13.5 4H5.5A1.5 1.5 0 0 0 4 5.5v8A1.5 1.5 0 0 0 5.5 15" stroke-linecap="round"></path></svg> 상담 내용 복사';
+          copyBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" style="width:16px;height:16px"><rect x="9" y="9" width="11" height="11" rx="1.6"></rect><path d="M15 5.5A1.5 1.5 0 0 0 13.5 4H5.5A1.5 1.5 0 0 0 4 5.5v8A1.5 1.5 0 0 0 5.5 15" stroke-linecap="round"></path></svg> 신청 내용 복사';
         }, 3200);
-        showToast('상담 신청 내용을 복사했습니다. 문자·카카오톡에 붙여넣어 보내주세요.');
+        showToast('신청 내용을 복사했습니다.');
       } else {
         showToast('복사가 차단되었습니다. 내용을 길게 눌러 직접 복사해 주세요.');
       }
