@@ -933,7 +933,7 @@ section[id][tabindex="-1"]:focus{outline:none}
 
 /* 인쇄 */
 @media print{
-  .header,.drawer,.mobile-bar,.scroll-cue,.progress,.modal,.toast{display:none!important}
+  .header,.drawer,.mobile-bar,.scroll-cue,.progress,.modal,.toast,.pbn{display:none!important}
   body{background:#fff}
   .section{padding:28px 0;break-inside:avoid}
 }
@@ -1079,6 +1079,73 @@ section[id][tabindex="-1"]:focus{outline:none}
   .hit-row__tag{grid-column:3;grid-row:1;margin-top:0;align-self:start}
   .hit-row__body{grid-column:1 / span 3;grid-row:2;margin-top:4px}
   .hit-score__v{font-size:30px}
+}
+
+/* ==================== 하단 롤링 팝업 배너 (인천e음 스타일 · 2026-12) ==================== */
+body.pbn-lock{overflow:hidden}
+.pbn{position:fixed;inset:0;z-index:140;display:flex;align-items:center;justify-content:center;visibility:hidden;opacity:0;pointer-events:none;transition:opacity .3s var(--ease),visibility .3s}
+.pbn.is-open{visibility:visible;opacity:1;pointer-events:auto}
+.pbn__dim{position:absolute;inset:0;background:rgba(8,18,42,.64)}
+.pbn__dialog{position:relative;width:min(420px,calc(100vw - 40px));background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 36px 90px -30px rgba(8,18,42,.8);transform:translateY(16px) scale(.97);opacity:0;transition:transform .4s var(--ease),opacity .28s var(--ease);outline:none}
+.pbn.is-open .pbn__dialog{transform:none;opacity:1}
+.pbn__viewport{position:relative;overflow:hidden;background:var(--navy)}
+.pbn__track{display:flex;align-items:stretch;transition:transform .55s var(--ease);will-change:transform;touch-action:pan-y}
+.pbn__slide{flex:0 0 100%;width:100%;min-height:340px;display:flex;flex-direction:column;padding:26px 26px 48px;text-decoration:none;color:#fff;position:relative}
+.pbn__slide--navy{background:#0c1a33;color:#fff}
+.pbn__slide--gold{background:#c9a25a;color:#0c1a33}
+.pbn__slide--white{background:#fff;color:#0c1a33}
+.pbn__inner{display:flex;flex-direction:column;align-items:flex-start;width:100%;max-width:420px;margin:0 auto;flex:1;min-width:0}
+.pbn__k{font-family:var(--latin);font-size:11px;letter-spacing:.2em;font-weight:600;text-transform:uppercase;line-height:1.4}
+.pbn__slide--navy .pbn__k{color:var(--gold)}
+.pbn__slide--gold .pbn__k{color:rgba(12,26,51,.78)}
+.pbn__slide--white .pbn__k{color:var(--gold-deep)}
+.pbn__t{font-family:var(--serif);font-size:clamp(26px,7vw,34px);font-weight:700;line-height:1.32;letter-spacing:-.03em;margin-top:10px;color:inherit}
+.pbn__hl{display:inline-block;margin-top:14px;font-size:14px;font-weight:700;letter-spacing:-.01em;line-height:1.4;padding:7px 13px;border-radius:999px}
+.pbn__slide--navy .pbn__hl{background:rgba(201,162,90,.14);border:1px solid rgba(201,162,90,.55);color:var(--gold-soft)}
+.pbn__slide--gold .pbn__hl{background:rgba(12,26,51,.09);border:1px solid rgba(12,26,51,.28);color:#0c1a33}
+.pbn__slide--white .pbn__hl{background:var(--sand);border:1px solid var(--line-strong);color:var(--navy)}
+.pbn__d{margin-top:12px;font-size:13px;line-height:1.75;font-weight:300}
+.pbn__slide--navy .pbn__d{color:#c6cedd}
+.pbn__slide--gold .pbn__d{color:rgba(12,26,51,.82)}
+.pbn__slide--white .pbn__d{color:var(--ink-soft)}
+.pbn__cta{margin-top:auto;padding-top:16px;display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;letter-spacing:-.01em}
+.pbn__cta i{font-style:normal;font-family:var(--latin);font-size:16px;line-height:1;transition:transform .25s var(--ease)}
+.pbn__slide:hover .pbn__cta i{transform:translateX(4px)}
+.pbn__slide--navy .pbn__cta{color:var(--gold)}
+.pbn__slide--gold .pbn__cta{color:#0c1a33}
+.pbn__slide--white .pbn__cta{color:var(--gold-deep)}
+.pbn__rule{display:block;width:36px;height:2px;background:var(--gold);margin:14px 0 0;border:0}
+.pbn__stats{display:grid;gap:6px;margin-top:14px;width:100%}
+.pbn__stat{display:flex;align-items:baseline;justify-content:space-between;gap:10px;background:rgba(12,26,51,.08);border:1px solid rgba(12,26,51,.16);border-radius:4px;padding:8px 12px;line-height:1.4}
+.pbn__stat-s{font-size:11.5px;font-weight:600;letter-spacing:-.01em;color:rgba(12,26,51,.82);white-space:nowrap}
+.pbn__stat b{font-size:14px;font-weight:800;letter-spacing:-.01em;color:#0c1a33;white-space:nowrap}
+.pbn__note{margin-top:8px;font-size:10.5px;line-height:1.65;font-weight:400;color:rgba(12,26,51,.72)}
+.pbn__arrow{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(12,26,51,.72);color:#fff;display:none;align-items:center;justify-content:center;z-index:2;padding:0;transition:background .2s,border-color .2s}
+.pbn__arrow:hover{background:rgba(12,26,51,.92);border-color:var(--gold)}
+.pbn__arrow svg{width:15px;height:15px}
+.pbn__arrow--prev{left:calc(50% - 252px)}
+.pbn__arrow--next{right:calc(50% - 252px)}
+.pbn__count{position:absolute;right:12px;bottom:12px;z-index:4;font-family:var(--latin);font-size:12px;font-weight:600;letter-spacing:.08em;line-height:1;color:#fff;background:rgba(12,26,51,.58);border:1px solid rgba(255,255,255,.32);border-radius:999px;padding:6px 11px;pointer-events:none}
+.pbn__dots{position:absolute;left:12px;bottom:12px;z-index:4;display:flex;align-items:center;gap:2px;background:rgba(12,26,51,.58);border:1px solid rgba(255,255,255,.32);border-radius:999px;padding:3px 5px}
+.pbn__dot{width:18px;height:18px;border:0;background:transparent;padding:0;display:flex;align-items:center;justify-content:center}
+.pbn__dot i{display:block;width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.45);transition:background .2s,width .2s}
+.pbn__dot.is-on i{background:var(--gold);width:14px;border-radius:999px}
+.pbn__bar{display:grid;grid-template-columns:1fr 1fr;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.pbn__btn{height:52px;border:0;background:transparent;padding:0 8px;font-family:inherit;font-size:14px;font-weight:600;letter-spacing:-.01em;color:var(--navy);display:flex;align-items:center;justify-content:center;line-height:1}
+.pbn__btn + .pbn__btn{border-left:1px solid var(--line)}
+.pbn__btn:hover{background:#f7f5f0}
+.pbn__btn--today{color:var(--ink-soft);font-weight:500;font-size:13.5px}
+@media (min-width:769px){.pbn__arrow{display:flex}}
+@media (max-width:768px){
+  .pbn{align-items:flex-end}
+  .pbn__dialog{width:100%;max-width:520px;border-radius:18px 18px 0 0;transform:translateY(104%);opacity:1}
+  .pbn.is-open .pbn__dialog{transform:translateY(0)}
+}
+@media (max-width:360px){
+  .pbn__slide{padding:22px 18px 20px}
+  .pbn__stat{padding:7px 9px}
+  .pbn__stat-s{font-size:10.5px}
+  .pbn__stat b{font-size:13px}
 }
 </style>
 <noscript><style>
@@ -3356,6 +3423,67 @@ section[id][tabindex="-1"]:focus{outline:none}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<!-- ==================== 하단 롤링 팝업 배너 (2026-12) ==================== -->
+<div class="pbn" id="promoBanner" aria-hidden="true">
+  <div class="pbn__dim" data-pbn-close></div>
+  <div class="pbn__dialog" role="dialog" aria-modal="true" aria-label="더퍼스트영어수학학원 안내 배너" tabindex="-1">
+    <div class="pbn__viewport">
+      <div class="pbn__track">
+        <!-- 1 / 3 : 겨울방학 특강 -->
+        <a class="pbn__slide pbn__slide--navy" href="winter/" aria-label="2027 겨울방학 특강 모집 — 겨울특강 페이지 보기">
+          <div class="pbn__inner">
+            <span class="pbn__k">2026-2027 Winter Special</span>
+            <strong class="pbn__t">2027 겨울방학<br>특강 모집</strong>
+            <span class="pbn__hl">2027. 1. 3 ~ 2. 28 · 반별 개강일 상이</span>
+            <p class="pbn__d">초5~고3 · 모든 반 정원 6명 · 선착순 마감<br>영어 GW-6 · 수학 1:1 TOMA · 고등 수학 정대원T</p>
+            <span class="pbn__cta">겨울특강 시간표·신청 보기 <i aria-hidden="true">→</i></span>
+          </div>
+        </a>
+        <!-- 2 / 3 : 기말 직접 적중 -->
+        <a class="pbn__slide pbn__slide--gold" href="#hits" data-pbn-hits aria-label="2026 기말 자체 예상문제 유형·핵심 직접 적중 — 학교별 적중 분석으로 이동">
+          <div class="pbn__inner">
+            <span class="pbn__k">2026 2학기 기말고사 · 내신 분석</span>
+            <strong class="pbn__t">자체 예상문제<br>유형·핵심 직접 적중</strong>
+            <div class="pbn__stats">
+              <div class="pbn__stat"><span class="pbn__stat-s">예송중 2학년 · 영어</span><b>22문항 · 82점</b></div>
+              <div class="pbn__stat"><span class="pbn__stat-s">연송고 1학년 · 공통영어2</span><b>13문항 · 43점</b></div>
+              <div class="pbn__stat"><span class="pbn__stat-s">예송중 1학년 · 수학</span><b>14문항 · 53점</b></div>
+            </div>
+            <p class="pbn__note">실제 시험지와 자체 제작 예상문제·유사 시험지를 1문항씩 대조해 같은 유형·같은 정답 포인트만 직접 적중으로 셉니다.</p>
+            <span class="pbn__cta">학교별 적중 분석 보기 <i aria-hidden="true">→</i></span>
+          </div>
+        </a>
+        <!-- 3 / 3 : 매칭 테스트 -->
+        <a class="pbn__slide pbn__slide--white" href="fit/" aria-label="송도 고교·학원 매칭 테스트 — 학원·수업 성향 매칭 페이지 보기">
+          <div class="pbn__inner">
+            <span class="pbn__k">Matching Test · 3분 · 개인정보 입력 없음</span>
+            <strong class="pbn__t">송도 고교·학원<br>매칭 테스트</strong>
+            <hr class="pbn__rule">
+            <p class="pbn__d">내 성향으로 찾는 더퍼스트 학원·수업 매칭<br>3분 12문항 · 영어 GW-6 / 수학 1:1 TOMA 트랙</p>
+            <span class="pbn__cta">매칭 테스트 시작하기 <i aria-hidden="true">→</i></span>
+          </div>
+        </a>
+      </div>
+      <div class="pbn__dots" role="group" aria-label="배너 선택">
+        <button type="button" class="pbn__dot is-on" aria-label="1번 배너"><i></i></button>
+        <button type="button" class="pbn__dot" aria-label="2번 배너"><i></i></button>
+        <button type="button" class="pbn__dot" aria-label="3번 배너"><i></i></button>
+      </div>
+      <span class="pbn__count" aria-live="polite">1 / 3</span>
+    </div>
+    <div class="pbn__bar">
+      <button type="button" class="pbn__btn pbn__btn--today" data-pbn-today>오늘 그만 보기</button>
+      <button type="button" class="pbn__btn" data-pbn-close>닫기</button>
+    </div>
+  </div>
+  <button type="button" class="pbn__arrow pbn__arrow--prev" aria-label="이전 배너">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button type="button" class="pbn__arrow pbn__arrow--next" aria-label="다음 배너">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+</div>
+
 <script>
 (function(){
   'use strict';
@@ -3766,6 +3894,209 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('/sw.js').catch(function(){});
   });
 }
+</script>
+<script>
+/* 하단 롤링 팝업 배너 (2026-12) */
+(function(){
+  'use strict';
+  var root = document.getElementById('promoBanner');
+  if (!root) return;
+
+  var KEY = 'tfa_promo_hidden_date';
+  var SHOW_DELAY = 750;
+  var ROLL_MS = 4500;
+
+  function seoulToday(){
+    try {
+      var parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+      var y = '', m = '', d = '';
+      parts.forEach(function(p){ if (p.type === 'year') y = p.value; else if (p.type === 'month') m = p.value; else if (p.type === 'day') d = p.value; });
+      if (y && m && d) return y + '-' + m + '-' + d;
+    } catch (e) {}
+    var t = new Date(Date.now() + 9 * 3600 * 1000);
+    return t.getUTCFullYear() + '-' + ('0' + (t.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + t.getUTCDate()).slice(-2);
+  }
+  function readHidden(){ try { return window.localStorage.getItem(KEY); } catch (e) { return null; } }
+  function saveHidden(){ try { window.localStorage.setItem(KEY, seoulToday()); } catch (e) {} }
+
+  if (readHidden() === seoulToday()) return;
+
+  function q(s){ return root.querySelector(s); }
+  function qa(s){ return Array.prototype.slice.call(root.querySelectorAll(s)); }
+
+  var dialog = q('.pbn__dialog');
+  var viewport = q('.pbn__viewport');
+  var track = q('.pbn__track');
+  var slides = qa('.pbn__slide');
+  var dots = qa('.pbn__dot');
+  var countEl = q('.pbn__count');
+  var prevBtn = q('.pbn__arrow--prev');
+  var nextBtn = q('.pbn__arrow--next');
+  var total = slides.length;
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  var index = 0;
+  var timer = null;
+  var isOpen = false;
+  var hovering = false;
+  var lastFocus = null;
+  var suppressClick = false;
+
+  function render(instant){
+    track.style.transition = (instant || reduce) ? 'none' : '';
+    track.style.transform = 'translateX(' + (-index * 100) + '%)';
+    if (instant) { void track.offsetWidth; }
+    if (countEl) countEl.textContent = (index + 1) + ' / ' + total;
+    slides.forEach(function(s, i){
+      var on = i === index;
+      s.tabIndex = on ? 0 : -1;
+      s.setAttribute('aria-hidden', on ? 'false' : 'true');
+    });
+    dots.forEach(function(d, i){
+      var on = i === index;
+      d.classList.toggle('is-on', on);
+      if (on) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+    });
+  }
+  function stop(){ if (timer){ window.clearInterval(timer); timer = null; } }
+  function start(){
+    stop();
+    if (reduce || !isOpen || hovering || document.hidden) return;
+    timer = window.setInterval(function(){ index = (index + 1) % total; render(); }, ROLL_MS);
+  }
+  function go(n){ index = (n + total) % total; render(); }
+  function userGo(n){ go(n); start(); }
+  function open(){
+    if (isOpen) return;
+    isOpen = true;
+    lastFocus = document.activeElement;
+    root.classList.add('is-open');
+    root.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('pbn-lock');
+    render(true);
+    try { dialog.focus({ preventScroll: true }); } catch (e) { try { dialog.focus(); } catch (e2) {} }
+    start();
+  }
+  function close(today){
+    if (!isOpen) return;
+    if (today) saveHidden();
+    isOpen = false;
+    stop();
+    root.classList.remove('is-open');
+    root.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('pbn-lock');
+    if (lastFocus && lastFocus.focus){ try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+  }
+
+  function headerOffset(){
+    var headerEl = document.querySelector('.header');
+    var h = headerEl ? (headerEl.offsetHeight || 0) : 0;
+    var v = parseInt(window.getComputedStyle(document.documentElement).getPropertyValue('--header-h'), 10);
+    if (v > 0) h = v;
+    return h + 12;
+  }
+  function scrollToHits(){
+    var target = document.getElementById('hits');
+    if (!target){ window.location.hash = '#hits'; return; }
+    var y = (window.pageYOffset || document.documentElement.scrollTop || 0);
+    var top = target.getBoundingClientRect().top + y - headerOffset();
+    if (top < 0) top = 0;
+    try { window.history.replaceState(null, '', '#hits'); } catch (e) {}
+    window.scrollTo({ top: Math.round(top), behavior: reduce ? 'auto' : 'smooth' });
+  }
+
+  /* 닫기 · 오늘 그만 보기 */
+  qa('[data-pbn-close]').forEach(function(el){
+    el.addEventListener('click', function(){ close(false); });
+  });
+  var todayBtn = q('[data-pbn-today]');
+  if (todayBtn) todayBtn.addEventListener('click', function(){ close(true); });
+
+  /* 화살표 · 도트 */
+  if (prevBtn) prevBtn.addEventListener('click', function(){ userGo(index - 1); });
+  if (nextBtn) nextBtn.addEventListener('click', function(){ userGo(index + 1); });
+  dots.forEach(function(d, i){ d.addEventListener('click', function(){ userGo(i); }); });
+
+  /* 2번 배너: 닫고 #hits로 이동 */
+  var hitsLink = q('[data-pbn-hits]');
+  if (hitsLink){
+    hitsLink.addEventListener('click', function(e){
+      if (suppressClick) return;
+      e.preventDefault();
+      close(false);
+      window.requestAnimationFrame(function(){
+        window.requestAnimationFrame(scrollToHits);
+      });
+    });
+  }
+
+  /* 마우스 호버 시 자동 롤링 일시정지 (터치 기기의 합성 마우스 이벤트는 무시) */
+  dialog.addEventListener('pointerenter', function(e){ if (e.pointerType === 'mouse'){ hovering = true; stop(); } });
+  dialog.addEventListener('pointerleave', function(e){ if (e.pointerType === 'mouse'){ hovering = false; if (isOpen) start(); } });
+
+  /* 터치 좌우 스와이프 */
+  var startX = 0, startY = 0, dragging = false;
+  viewport.addEventListener('touchstart', function(e){
+    if (e.touches.length !== 1) return;
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+    dragging = true;
+    stop();
+  }, { passive: true });
+  viewport.addEventListener('touchend', function(e){
+    if (!dragging) return;
+    dragging = false;
+    var t = e.changedTouches[0];
+    var dx = t.clientX - startX;
+    var dy = t.clientY - startY;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)){
+      suppressClick = true;
+      window.setTimeout(function(){ suppressClick = false; }, 400);
+      go(index + (dx < 0 ? 1 : -1));
+    }
+    start();
+  }, { passive: true });
+  viewport.addEventListener('touchcancel', function(){ dragging = false; start(); }, { passive: true });
+  viewport.addEventListener('click', function(e){
+    if (suppressClick){ e.preventDefault(); e.stopPropagation(); }
+  }, true);
+
+  /* 키보드: ESC 닫기, 좌우 이동, 포커스 가두기 */
+  window.addEventListener('keydown', function(e){
+    if (!isOpen) return;
+    if (e.key === 'Escape'){ close(false); return; }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight'){
+      if (e.key === 'ArrowLeft') userGo(index - 1); else userGo(index + 1);
+      return;
+    }
+    if (e.key === 'Tab'){
+      var f = qa('a[href], button:not([disabled])').filter(function(el){ return el.offsetWidth > 0 && el.offsetHeight > 0; });
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === dialog)){
+        e.preventDefault(); last.focus();
+      } else if (!e.shiftKey && document.activeElement === last){
+        e.preventDefault(); first.focus();
+      }
+    }
+  });
+
+  document.addEventListener('visibilitychange', function(){
+    if (document.hidden) stop(); else if (isOpen) start();
+  });
+
+  /* 페이지 로드 0.75초 뒤 표시 */
+  function schedule(){
+    window.setTimeout(function(){
+      if (readHidden() === seoulToday()) return;
+      open();
+    }, SHOW_DELAY);
+  }
+  if (document.readyState === 'complete') schedule();
+  else window.addEventListener('load', schedule);
+
+  render(true);
+})();
 </script>
 </body>
 </html>
