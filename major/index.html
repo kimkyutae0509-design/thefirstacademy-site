@@ -12,7 +12,7 @@ gtag('config', 'G-9LDPXEM4QT');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=yes">
-<meta name="theme-color" content="#0c1a33">
+<meta name="theme-color" content="#141414">
 
 <title>고교학점제 진로·선택과목·학과 매칭 맵 | 더퍼스트영어수학학원</title>
 <meta name="description" content="2022 개정 교육과정·고교학점제 기준, 학생의 관심사에서 출발해 고등학교 선택과목 루트(일반선택·진로선택·융합선택)와 최종 대학 학과 및 2028 주요 대학 권장과목까지 한눈에 연결하는 진로진학 페이지 맵입니다.">
@@ -49,6 +49,7 @@ gtag('config', 'G-9LDPXEM4QT');
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@500;600;700;900&display=swap">
 <link rel="stylesheet" href="../assets/pages-20261213.css">
+<link rel="stylesheet" href="../assets/preview-20261227.css">
 <style>
 .jhero{padding-bottom:clamp(36px,4.5vw,56px)}
 .jhero .phero__inner{grid-template-columns:minmax(0,1.45fr) minmax(0,.75fr);align-items:end}
@@ -56,7 +57,7 @@ gtag('config', 'G-9LDPXEM4QT');
 .jhero .phero__side{border-left:0;padding-left:0;border-top:1px solid var(--navy-line);padding-top:18px}
 .header__cta svg{width:15px;height:15px;flex:none}
 .jhero__badge{
-  display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(201,162,90,.55);
+  display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(243,112,33,.55);
   color:var(--gold-soft);border-radius:2px;padding:6px 12px;font-size:12px;letter-spacing:.04em;margin-bottom:18px;
 }
 .jhero__badge b{color:#fff;font-weight:600}
@@ -94,7 +95,7 @@ gtag('config', 'G-9LDPXEM4QT');
 
 .jflow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:22px}
 @media(max-width:860px){.jflow{grid-template-columns:minmax(0,1fr)}}
-.jcol{border:1px solid var(--line-strong);border-radius:2px;padding:18px 20px;background:#fbfaf7}
+.jcol{border:1px solid var(--line-strong);border-radius:2px;padding:18px 20px;background:#FFFFFF}
 .jcol__step{font-family:var(--latin);font-size:11.5px;letter-spacing:.18em;color:var(--gold-deep);font-weight:600;margin-bottom:6px}
 .jcol h3{font-size:16px;font-weight:700;margin-bottom:12px;color:var(--navy)}
 .jlist{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
@@ -107,9 +108,9 @@ gtag('config', 'G-9LDPXEM4QT');
 .juni h3{font-family:var(--serif);font-size:19px;font-weight:700;margin-bottom:10px;color:#fff}
 .juni p{font-size:14px;line-height:1.75;color:rgba(255,255,255,.88)}
 .juni__majors{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.juni__chip{border:1px solid rgba(201,162,90,.55);color:var(--gold-soft);padding:5px 11px;font-size:12.5px;border-radius:2px}
+.juni__chip{border:1px solid rgba(243,112,33,.55);color:var(--gold-soft);padding:5px 11px;font-size:12.5px;border-radius:2px}
 
-.jrec{border:1px solid var(--line-strong);border-radius:2px;padding:22px 24px;background:#fbfaf7;margin-bottom:20px}
+.jrec{border:1px solid var(--line-strong);border-radius:2px;padding:22px 24px;background:#FFFFFF;margin-bottom:20px}
 .jrec__eyebrow{font-family:var(--latin);font-size:11.5px;letter-spacing:.2em;color:var(--gold-deep);font-weight:600;margin-bottom:6px}
 .jrec__title{font-family:var(--serif);font-size:19px;font-weight:700;color:var(--navy);margin-bottom:4px}
 .jrec__sub{font-size:13.5px;color:var(--ink-mute);margin-bottom:16px}
@@ -150,21 +151,26 @@ gtag('config', 'G-9LDPXEM4QT');
     <a class="brand" href="/" aria-label="더퍼스트영어수학학원 홈으로">
       <img class="brand__mark" src="../assets/logo-thefirst.png" width="256" height="218" alt="" aria-hidden="true">
       <span class="brand__text">
-        <span class="brand__en">THE FIRST</span>
+        <span class="brand__en"><b class="brand__the">THE</b> <b class="brand__first">FIRST</b></span>
         <span class="brand__ko">더퍼스트영어수학학원</span>
       </span>
     </a>
 
     <nav class="nav" aria-label="주요 메뉴">
-      <a href="/winter/">겨울특강</a>
-      <a href="/schools/">학교별 안내</a>
-      <a href="/matching/">고교 매칭</a>
-      <a href="/fit/">학원 매칭</a>
-      <a href="/major/" class="is-active">과목·학과 맵</a>
-      <a href="/#program">수업 프로그램</a>
-      <a href="/roadmap/">진학 로드맵</a>
-      <a href="/#faculty">강사진</a>
-      <a href="/#contact">상담 문의</a>
+      <a href="/about/">학원 소개</a>
+      <a href="/#method">수업</a>
+      <a href="/analysis/">시험 분석</a>
+      <div class="nav-drop">
+        <button type="button" class="nav-drop__btn is-active" aria-expanded="false" aria-haspopup="true" aria-controls="navDropMenu">무료 진단<i aria-hidden="true">▾</i></button>
+        <div class="nav-drop__menu" id="navDropMenu"><div>
+          <a href="/matching/">고교 매칭 테스트</a>
+          <a href="/fit/">학원·수업 매칭</a>
+          <a href="/major/">과목·학과 맵</a>
+          <a href="/roadmap/">진학 로드맵</a>
+        </div></div>
+      </div>
+      <a href="/news/">소식</a>
+      <a href="/#contact">상담 신청</a>
     </nav>
 
     <div class="header__cta">
@@ -179,21 +185,33 @@ gtag('config', 'G-9LDPXEM4QT');
   </div>
 </header>
 
-<div class="drawer" id="drawer" aria-hidden="true">
-  <a href="/winter/">겨울특강</a>
-  <a href="/schools/">학교별 안내</a>
-  <a href="/matching/">고교 매칭</a>
-  <a href="/fit/">학원 매칭</a>
-  <a href="/major/">과목·학과 맵</a>
-  <a href="/#about">학원 소개</a>
-  <a href="/#program">수업 프로그램</a>
-  <a href="/roadmap/">진학 로드맵</a>
-  <a href="/#reels">릴스·블로그</a>
-  <a href="/#faculty">강사진</a>
-  <a href="/#rules">학습 원칙</a>
-  <a href="/#faq">자주 묻는 질문</a>
-  <a href="/#contact">상담 문의</a>
-  <a class="drawer__cta" href="tel:032-710-0870">전화 상담 032-710-0870</a>
+<div class="drawer" id="drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="메뉴">
+  <p class="drawer__eyebrow">THE FIRST · SONGDO</p>
+  <nav aria-label="모바일 메뉴">
+    <a href="/about/">학원 소개<i>I</i></a>
+    <a href="/#method">수업<i>II</i></a>
+    <a href="/analysis/">시험 분석<i>III</i></a>
+    <div class="drawer-group">
+      <p class="drawer-group__t">무료 진단<i>IV</i></p>
+      <div class="drawer-group__links">
+        <a href="/matching/">고교 매칭 테스트</a>
+        <a href="/fit/">학원·수업 매칭</a>
+        <a href="/major/">과목·학과 맵</a>
+        <a href="/roadmap/">진학 로드맵</a>
+      </div>
+    </div>
+    <a href="/news/">소식<i>V</i></a>
+    <a href="/#contact">상담 신청<i>VI</i></a>
+  </nav>
+  <div class="drawer__actions">
+    <a class="btn btn--gold" href="tel:032-710-0870">전화 상담 032-710-0870</a>
+  </div>
+  <div class="drawer__info">
+    <strong>오시는 길</strong>
+    인천 연수구 컨벤시아대로230번길 54<br>
+    닥터플러스몰 A동 A222호 (송도동 98-1)<br>
+    학원등록번호 제3975호
+  </div>
 </div>
 
 <main id="main">
@@ -282,7 +300,7 @@ const MAJORS = [
       { name: '연세대학교', dept: '컴퓨터과학과 · 인공지능학과', strength: '바이오·의료·경영 데이터와의 융합 연구가 활발하고, 신촌·송도(국제캠퍼스) 기반 글로벌 산학 협력이 뛰어납니다.' }
     ],
     academyTitle: '이 루트를 버텨내는 더퍼스트 전략',
-    academyDesc: '수학은 대수→미적분Ⅰ→미적분Ⅱ·기하까지 위계가 끊기면 바로 흔들립니다. 정대원 선생님·곽미화 대표원장의 고등 수학 1:1 TOMA로 약점 단원을 그날 바로 메우고, 영어는 Gordi 대표원장의 GW-6로 원서·논리 독해와 고등 서술형을 함께 잡습니다.'
+    academyDesc: '수학은 대수→미적분Ⅰ→미적분Ⅱ·기하까지 위계가 끊기면 바로 흔들립니다. 정대원 선생님·곽미화 대표원장의 고등 수학 1:1 약점 관리로 약점 단원을 그날 바로 메우고, 영어는 Gordi 대표원장의 GW-6로 원서·논리 독해와 고등 서술형을 함께 잡습니다.'
   },
   {
     id: 'eng',
@@ -313,7 +331,7 @@ const MAJORS = [
       { name: '성균관대학교', dept: '반도체시스템 · 지능형로봇', strength: '국내 최초 삼성전자 계약학과를 운영하며, 수원 자연과학캠퍼스 중심의 반도체·신소재 산학 클러스터가 강점입니다.' }
     ],
     academyTitle: '이 루트를 버텨내는 더퍼스트 전략',
-    academyDesc: '고2~고3에 미적분Ⅱ와 기하가 동시에 몰릴 때 내신·수능을 놓치지 않도록 한 반 6명 안에서 개념과 오답을 끝까지 확인합니다. 고등 수학 심화 및 수리논술 흐름까지 1:1 TOMA로 정밀하게 점검합니다.'
+    academyDesc: '고2~고3에 미적분Ⅱ와 기하가 동시에 몰릴 때 내신·수능을 놓치지 않도록 한 반 6명 안에서 개념과 오답을 끝까지 확인합니다. 고등 수학 심화 및 수리논술 흐름까지 1:1 약점 관리로 정밀하게 점검합니다.'
   },
   {
     id: 'med',
@@ -344,7 +362,7 @@ const MAJORS = [
       { name: '중앙대학교', dept: '약학부 · 의학부 · 생명과학과', strength: '국내 최대 정원의 전통 명문 약학부(제약·임상·공직 진출 최상위)와 부속병원 연계 임상 인프라가 강점입니다.' }
     ],
     academyTitle: '이 루트를 버텨내는 더퍼스트 전략',
-    academyDesc: '의약학 목표 학생에게 가장 위험한 건 "아는 문제 실수 1~2개"입니다. 영어는 60점 미만 재시험·5단계 평가로 문법과 서술형 감점을 막고, 수학은 매쓰홀릭·1:1 TOMA 유사문항 재출제로 실수 자체를 지워 냅니다.'
+    academyDesc: '의약학 목표 학생에게 가장 위험한 건 "아는 문제 실수 1~2개"입니다. 영어는 60점 미만 재시험·5단계 평가로 문법과 서술형 감점을 막고, 수학은 매쓰홀릭·1:1 약점 관리 유사문항 재출제로 실수 자체를 지워 냅니다.'
   },
   {
     id: 'biz',
@@ -375,7 +393,7 @@ const MAJORS = [
       { name: '서강대학교', dept: '경영학부 · 경제학과', strength: '소수정예 밀착 교육과 다전공 자유도가 매우 높고, 금융권·대기업 취업률과 계량경제 교육이 탄탄합니다.' }
     ],
     academyTitle: '이 루트를 버텨내는 더퍼스트 전략',
-    academyDesc: '상경계 지망생은 수학과 영어가 모두 1~2등급으로 받쳐줘야 선택지가 넓어집니다. 영어 GW-6와 수학 1:1 TOMA를 원팀으로 병행해 국·사·과 강점에 영·수 경쟁력을 더해 줍니다.'
+    academyDesc: '상경계 지망생은 수학과 영어가 모두 1~2등급으로 받쳐줘야 선택지가 넓어집니다. 영어 GW-6와 수학 1:1 약점 관리를 원팀으로 병행해 국·사·과 강점에 영·수 경쟁력을 더해 줍니다.'
   },
   {
     id: 'hum',
@@ -614,5 +632,6 @@ if (burgerBtn && drawer) {
   });
 }
 </script>
+<script src="../assets/nav-drop-20261227.js"></script>
 </body>
 </html>

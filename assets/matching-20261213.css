@@ -1,7 +1,7 @@
 /* =========================================================
    더퍼스트영어수학학원 — 「내 성향으로 찾는 송도 고교 매칭」
    /matching/ 전용 스타일 (pages-20261213.css 뒤에 로드)
-   네이비 #0c1a33 / 골드 #c9a25a / 페이퍼 #fbfaf7
+   네이비 #141414 / 골드 #F37021 / 페이퍼 #FFFFFF
    장식용 그라데이션·세로 장식선 없이 선과 여백으로만 구성
    ========================================================= */
 
@@ -9,7 +9,7 @@
 .mhero .phero__inner{grid-template-columns:minmax(0,1.45fr) minmax(0,.75fr);align-items:end}
 .mhero .phero__side{border-left:0;padding-left:0;border-top:1px solid var(--navy-line);padding-top:18px}
 .mhero__badge{
-  display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(201,162,90,.55);
+  display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(243,112,33,.55);
   color:var(--gold-soft);border-radius:2px;padding:6px 12px;font-size:12px;letter-spacing:.04em;margin-bottom:18px;
 }
 .mhero__badge b{color:#fff;font-weight:600}
@@ -89,7 +89,7 @@
 .mtype__kicker{font-family:var(--latin);font-size:12px;letter-spacing:.28em;color:var(--gold);font-weight:600;margin-bottom:14px}
 .mtype__name{font-family:var(--serif);font-size:clamp(28px,3.6vw,40px);font-weight:900;letter-spacing:-.04em;line-height:1.25}
 .mtype__name em{font-style:normal;color:var(--gold-soft)}
-.mtype__tagline{margin-top:10px;font-size:15px;line-height:1.8;color:#e6d3a8;font-weight:400}
+.mtype__tagline{margin-top:10px;font-size:15px;line-height:1.8;color:#FFB98C;font-weight:400}
 .mtype__desc{margin-top:16px;font-size:14px;line-height:1.9;color:#c9d0dd;font-weight:300;max-width:640px}
 .mtype__axes{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--navy-line);border:1px solid var(--navy-line);margin-top:24px}
 .mtype__axis{background:rgba(255,255,255,.03);padding:14px 16px}
@@ -112,14 +112,14 @@
 .match__score{margin-left:auto;display:inline-flex;align-items:baseline;gap:4px;font-family:var(--latin);font-size:22px;font-weight:600;color:var(--navy)}
 .match__score span{font-family:var(--sans);font-size:11.5px;color:var(--ink-mute);font-weight:400}
 .match__tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.badge{display:inline-block;font-size:11.5px;font-weight:500;border:1px solid var(--line-strong);border-radius:2px;padding:3px 9px;color:var(--ink-soft);background:#fbfaf7}
+.badge{display:inline-block;font-size:11.5px;font-weight:500;border:1px solid var(--line-strong);border-radius:2px;padding:3px 9px;color:var(--ink-soft);background:#FFFFFF}
 .badge--navy{background:var(--navy);border-color:var(--navy);color:#fff}
 .badge--gold{background:#f6efdd;border-color:#d9c391;color:#6d531a}
 .match__why{margin-top:16px;display:flex;flex-direction:column;gap:8px}
 .match__why li{position:relative;padding-left:15px;font-size:13.5px;line-height:1.85;color:var(--ink-soft);font-weight:300}
 .match__why li::before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;background:var(--gold);border-radius:50%}
 .match__facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:16px}
-.match__fact{background:#fbfaf7;padding:12px 14px}
+.match__fact{background:#FFFFFF;padding:12px 14px}
 .match__fact b{display:block;font-size:11.5px;letter-spacing:.03em;color:var(--gold-deep);font-weight:600;margin-bottom:4px}
 .match__fact span{font-size:13px;color:var(--ink-soft);font-weight:400;line-height:1.6}
 .match__keep{margin-top:16px;background:#f6f4ee;border:1px solid var(--line);padding:16px 18px}
@@ -130,7 +130,7 @@
 .match__act .btn{min-height:44px;padding:12px 18px;font-size:13px}
 .match__act a{flex:0 0 auto}
 
-.mnext-cards{margin-top:24px;border:1px solid var(--line);background:#fbfaf7;padding:20px 22px}
+.mnext-cards{margin-top:24px;border:1px solid var(--line);background:#FFFFFF;padding:20px 22px}
 .mnext-cards b{display:block;font-size:13.5px;font-weight:700;margin-bottom:8px}
 .mnext-cards p{font-size:13px;line-height:1.85;color:var(--ink-soft);font-weight:300}
 
@@ -162,7 +162,7 @@
 .mschool__row dt{color:var(--gold-deep);font-weight:600}
 .mschool__row dd{color:var(--ink-soft);font-weight:300}
 .mschool__src{margin-top:12px;font-size:11px;line-height:1.7;color:var(--ink-mute)}
-.mschool--new{background:#fbfaf7}
+.mschool--new{background:#FFFFFF}
 .mschool--new .mschool__name{color:#3a4763}
 
 .mformula{margin-top:clamp(24px,3vw,34px);border:1px solid var(--line);background:#fff;padding:clamp(18px,2.4vw,26px)}

@@ -12,11 +12,11 @@ gtag('config', 'G-9LDPXEM4QT');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=yes">
-<meta name="theme-color" content="#0c1a33">
+<meta name="theme-color" content="#141414">
 
 <title>내 성향으로 찾는 더퍼스트 학원·수업 매칭 | 더퍼스트영어수학학원</title>
-<meta name="description" content="3분 12문항으로 학습 성향을 확인하고, 대형 판서 강의와 6명 소수 정예 중 어느 구조가 맞는지, 맞다면 더퍼스트의 어떤 트랙(영어 GW-6 5단계·수학 1:1 TOMA)에서 성적이 나는지 확인합니다. 초5~고3, 개인정보 입력 없음.">
-<meta name="keywords" content="학원 선택 기준, 학원 성향 테스트, 송도 영어수학학원, 소수 정예 6명, 더퍼스트영어수학학원, GW-6, 1:1 TOMA, 송도 중등 내신, 송도 고등 내신">
+<meta name="description" content="3분 12문항으로 학습 성향을 확인하고, 대형 판서 강의와 6명 소수 정예 중 어느 구조가 맞는지, 맞다면 더퍼스트의 어떤 트랙(영어 GW-6 5단계·수학 1:1 약점 관리)에서 성적이 나는지 확인합니다. 초5~고3, 개인정보 입력 없음.">
+<meta name="keywords" content="학원 선택 기준, 학원 성향 테스트, 송도 영어수학학원, 소수 정예 6명, 더퍼스트영어수학학원, GW-6, 1:1 약점 관리, 송도 중등 내신, 송도 고등 내신">
 <meta name="author" content="더퍼스트영어수학학원">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="geo.region" content="KR-28">
@@ -56,6 +56,7 @@ gtag('config', 'G-9LDPXEM4QT');
 <link rel="stylesheet" href="../assets/matching-20261213.css">
 <link rel="stylesheet" href="../assets/fit-20261213.css">
 <link rel="stylesheet" href="../assets/report-20261217.css">
+<link rel="stylesheet" href="../assets/preview-20261227.css">
 
 <script type="application/ld+json">
 {
@@ -111,21 +112,26 @@ gtag('config', 'G-9LDPXEM4QT');
     <a class="brand" href="/" aria-label="더퍼스트영어수학학원 홈으로">
       <img class="brand__mark" src="../assets/logo-thefirst.png" width="256" height="218" alt="" aria-hidden="true">
       <span class="brand__text">
-        <span class="brand__en">THE FIRST</span>
+        <span class="brand__en"><b class="brand__the">THE</b> <b class="brand__first">FIRST</b></span>
         <span class="brand__ko">더퍼스트영어수학학원</span>
       </span>
     </a>
 
     <nav class="nav" aria-label="주요 메뉴">
-      <a href="/winter/">겨울특강</a>
-      <a href="/schools/">학교별 안내</a>
-      <a href="/matching/">고교 매칭</a>
-      <a href="/fit/" class="is-active">학원 매칭</a>
-      <a href="/major/">과목·학과 맵</a>
-      <a href="/#program">수업 프로그램</a>
-      <a href="/roadmap/">진학 로드맵</a>
-      <a href="/#faculty">강사진</a>
-      <a href="/#contact">상담 문의</a>
+      <a href="/about/">학원 소개</a>
+      <a href="/#method">수업</a>
+      <a href="/analysis/">시험 분석</a>
+      <div class="nav-drop">
+        <button type="button" class="nav-drop__btn is-active" aria-expanded="false" aria-haspopup="true" aria-controls="navDropMenu">무료 진단<i aria-hidden="true">▾</i></button>
+        <div class="nav-drop__menu" id="navDropMenu"><div>
+          <a href="/matching/">고교 매칭 테스트</a>
+          <a href="/fit/">학원·수업 매칭</a>
+          <a href="/major/">과목·학과 맵</a>
+          <a href="/roadmap/">진학 로드맵</a>
+        </div></div>
+      </div>
+      <a href="/news/">소식</a>
+      <a href="/#contact">상담 신청</a>
     </nav>
 
     <div class="header__cta">
@@ -144,19 +150,20 @@ gtag('config', 'G-9LDPXEM4QT');
 <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="메뉴">
   <p class="drawer__eyebrow">THE FIRST · SONGDO</p>
   <nav aria-label="모바일 메뉴">
-    <a href="/winter/">겨울특강<i>W</i></a>
-    <a href="/schools/">학교별 안내<i>S</i></a>
-    <a href="/matching/">고교 매칭<i>M</i></a>
-    <a href="/fit/">학원 매칭<i>F</i></a>
-    <a href="/major/">과목·학과 맵<i>J</i></a>
-    <a href="/#about">학원 소개<i>I</i></a>
-    <a href="/#program">수업 프로그램<i>II</i></a>
-    <a href="/roadmap/">진학 로드맵<i>III</i></a>
-    <a href="/#reels">릴스·블로그<i>IV</i></a>
-    <a href="/#faculty">강사진<i>V</i></a>
-    <a href="/#rules">학습 원칙<i>VI</i></a>
-    <a href="/#faq">자주 묻는 질문<i>VII</i></a>
-    <a href="/#contact">상담 문의<i>VIII</i></a>
+    <a href="/about/">학원 소개<i>I</i></a>
+    <a href="/#method">수업<i>II</i></a>
+    <a href="/analysis/">시험 분석<i>III</i></a>
+    <div class="drawer-group">
+      <p class="drawer-group__t">무료 진단<i>IV</i></p>
+      <div class="drawer-group__links">
+        <a href="/matching/">고교 매칭 테스트</a>
+        <a href="/fit/">학원·수업 매칭</a>
+        <a href="/major/">과목·학과 맵</a>
+        <a href="/roadmap/">진학 로드맵</a>
+      </div>
+    </div>
+    <a href="/news/">소식<i>V</i></a>
+    <a href="/#contact">상담 신청<i>VI</i></a>
   </nav>
   <div class="drawer__actions">
     <a class="btn btn--gold" href="tel:032-710-0870">전화 상담 032-710-0870</a>
@@ -191,6 +198,7 @@ gtag('config', 'G-9LDPXEM4QT');
           <a class="btn btn--gold" href="#test" id="heroStart">테스트 시작하기</a>
           <a class="btn btn--ghost" href="#structure">수업 구조 먼저 보기</a>
         </div>
+        <p class="phero__note"><strong>용어 안내</strong> · GW-6: 문법과 쓰기를 각 3회 이상 반복하는 더퍼스트 영어 수업 · NELT: NE능률의 영어 진단 평가 · 매쓰홀릭: 수학 수준별·진도별 진단 테스트 · TOMA: 매월 치르는 전국 단위 수학경시</p>
         <p class="phero__note"><strong>참고용 성향 테스트</strong> · 결과는 학원 선택을 대신하지 않습니다. 실제 반 배정은 1:1 진단 상담으로 정합니다.</p>
       </div>
 
@@ -213,7 +221,7 @@ gtag('config', 'G-9LDPXEM4QT');
     <div class="phero__facts">
       <div class="phero__fact"><b>정원 6명</b><span>한 반 6명 소수 정예</span></div>
       <div class="phero__fact"><b>5단계 완전학습</b><span>영어 GW-6 · 60점 미만 재시험</span></div>
-      <div class="phero__fact"><b>1:1 TOMA</b><span>수학 약점·오답 유사 재출제</span></div>
+      <div class="phero__fact"><b>1:1 약점 관리</b><span>수학 약점·오답 유사 재출제</span></div>
       <div class="phero__fact"><b>대표원장 직강</b><span>영어 Gordi · 수학 곽미화</span></div>
     </div>
   </div>
@@ -408,7 +416,7 @@ gtag('config', 'G-9LDPXEM4QT');
           <div class="fstruct__item">
             <em>02 · Teacher</em>
             <b>대표원장이 직접</b>
-            <p>영어는 Gordi(김규태) 대표원장이 문법·쓰기와 고등 내신 서술형을, 수학은 곽미화 대표원장이 1:1 TOMA를 직접 맡습니다.</p>
+            <p>영어는 Gordi(김규태) 대표원장이 문법·쓰기와 고등 내신 서술형을, 수학은 곽미화 대표원장이 1:1 약점 관리를 직접 맡습니다.</p>
           </div>
           <div class="fstruct__item">
             <em>03 · Check</em>
@@ -418,17 +426,17 @@ gtag('config', 'G-9LDPXEM4QT');
           <div class="fstruct__item">
             <em>04 · Class</em>
             <b>수준별·학교별 반 편성</b>
-            <p>초등·중등은 레벨테스트를 통한 수준별 반 편성으로 운영하고, 고등부는 내신 기간에 학교·학년별로 분반합니다.</p>
+            <p>중등은 평소 수준별 반으로 수업하고, 내신 기간에는 학교별로 나누어 대비합니다. 고등부는 내신 기간에 학교·학년별로 분반합니다.</p>
           </div>
         </div>
 
         <div class="notices" style="margin-top:26px">
           <div class="notice">
             <b>영어 · GW-6 5단계 완전학습</b>
-            <p>문법과 쓰기를 각각 3회 이상 반복하고, 모든 평가는 60점 미만이면 통과할 때까지 재시험합니다. 입학 시 NELT(NE능률) 진단, 이후 6개월마다 재응시합니다.</p>
+            <p>문법과 쓰기를 각각 3회 이상 반복하고, 모든 평가는 60점 미만이면 통과할 때까지 재시험합니다. 입학 시 NELT(NE능률의 영어 진단 평가) 진단, 이후 6개월마다 재응시합니다.</p>
           </div>
           <div class="notice">
-            <b>수학 · 1:1 TOMA 약점 관리</b>
+            <b>수학 · 1:1 약점 관리</b>
             <p>수업과 테스트에서 드러난 약점을 학생별로 기록하고, 오답과 같은 유형을 다시 출제해 스스로 풀어낼 때까지 반복합니다. 부족한 단원은 다음으로 넘어가지 않습니다.</p>
           </div>
           <div class="notice">
@@ -477,7 +485,7 @@ gtag('config', 'G-9LDPXEM4QT');
       <div>
         <div class="footer__brand">
           <img src="../assets/logo-thefirst.png" width="256" height="218" alt="" aria-hidden="true">
-          <span class="brand__en" style="color:var(--gold)">THE FIRST</span>
+          <span class="brand__en"><b class="brand__the">THE</b> <b class="brand__first">FIRST</b></span>
         </div>
         <p class="footer__name">더퍼스트영어수학학원</p>
         <p class="footer__meta">
@@ -556,7 +564,7 @@ gtag('config', 'G-9LDPXEM4QT');
     {axis:'r', q:'60점 미만이면 다시 보는 재시험', sub:'평가 방식을 어떻게 받아들이는지 봅니다.', a:'통과할 때까지 다시 보는 게 좋다', b:'약한 문제만 다시 확인하면 좋다', c:'한 번 보고 다음 단원으로 가는 게 좋다'},
     {axis:'m', q:'성적이 오르는 순간은', sub:'무엇이 계기였는지 봅니다.', a:'점검받고 약점을 메웠을 때', b:'설명과 혼자 정리가 균형 맞을 때', c:'내 방식대로 밀어붙였을 때'},
     {axis:'s', q:'수업에서 가장 답답한 순간은', sub:'어떤 수업이 편한지 봅니다.', a:'진도가 빨라 내가 이해했는지 확인 없이 넘어갈 때', b:'질문과 진도 속도가 내 템포와 어긋날 때', c:'설명이 길어 혼자 풀 시간이 부족할 때'},
-    {axis:'m', q:'내신 2주 전, 가장 필요한 것은', sub:'시험 대비에 필요한 도움을 봅니다.', a:'수준별·학교별 맞춤 범위 정리 반(초·중 수준별 / 고교 학교별)', b:'핵심 정리와 기출 풀이를 함께 점검받는 시간', c:'혼자 기출을 돌릴 수 있는 시간'},
+    {axis:'m', q:'내신 2주 전, 가장 필요한 것은', sub:'시험 대비에 필요한 도움을 봅니다.', a:'수준별·학교별 맞춤 범위 정리 반(평소 수준별 / 내신 기간 학교별)', b:'핵심 정리와 기출 풀이를 함께 점검받는 시간', c:'혼자 기출을 돌릴 수 있는 시간'},
     {axis:'r', q:'성적이 올랐던 경험에 가까운 쪽은', sub:'어떤 방식으로 성적이 오르는지 봅니다.', a:'같은 유형을 여러 번 풀어서', b:'원리 이해 뒤 오답을 다시 풀어서', c:'원리를 이해하고 나서'},
     {axis:'concern', q:'지금 가장 큰 고민은', sub:'추천 트랙의 강조점을 정하는 데만 씁니다.', a:'약점 보완·기초 다지기', b:'심화·선행으로 올리기', c:'시험 대비 습관·공부 계획'}
   ];
@@ -564,12 +572,12 @@ gtag('config', 'G-9LDPXEM4QT');
   var TYPES = {
     '6명 밀착 완전학습형': {
       tagline:'확인받고 반복할 때 성적이 오르는 타입',
-      desc:'여섯 자리 안에서 내 답을 바로 확인받고, 틀린 것을 통과할 때까지 다시 하는 구조에서 힘이 납니다. 질문을 아끼지 않고 점검받는 일을 부담이 아니라 신호로 받아들이는 편이라, 6명 정원과 5단계 재시험, 수학 1:1 TOMA가 그대로 성적이 됩니다.',
+      desc:'여섯 자리 안에서 내 답을 바로 확인받고, 틀린 것을 통과할 때까지 다시 하는 구조에서 힘이 납니다. 질문을 아끼지 않고 점검받는 일을 부담이 아니라 신호로 받아들이는 편이라, 6명 정원과 5단계 재시험, 수학 1:1 약점 관리가 그대로 성적이 됩니다.',
       base:94, style:'소수 정예 6명 · 밀착 완전학습형',
       points:[
         ['01 · Check','매 수업 확인','단어테스트와 1:1 구두테스트, 수학은 단원평가로 그날의 빈틈을 그날 잡습니다. 확인받는 습관이 그대로 시험장에서 나옵니다.'],
         ['02 · Repeat','통과할 때까지','영어는 60점 미만이면 재시험, 수학은 오답과 같은 유형을 다시 냅니다. 다시 푸는 일을 싫어하지 않는 성향이라 이 구조가 오래 갑니다.'],
-        ['03 · Exam','수준별·학교별 맞춤 대비','초등·중등은 레벨테스트 기반 수준별 반 편성, 고등부는 학교·학년별 분반으로 시험 2주 전 계획을 학원이 함께 잡습니다.']
+        ['03 · Exam','수준별·학교별 맞춤 대비','중등은 평소 수준별 반으로 수업하고, 내신 기간에는 학교별로 나누어 대비합니다. 고등부는 학교·학년별 분반으로 시험 2주 전 계획을 학원이 함께 잡습니다.']
       ]
     },
     '소수 질문·심화형': {
@@ -578,27 +586,27 @@ gtag('config', 'G-9LDPXEM4QT');
       base:90, style:'소수 정예 6명 · 질문·심화형',
       points:[
         ['01 · Ask','질문 소진','6명이면 모르는 것을 다음 수업으로 넘기지 않습니다. 스스로 하는 힘은 그대로 두고, 막힌 지점만 그 자리에서 지나갑니다.'],
-        ['02 · Accuracy','감점 지점 줄이기','영어는 문법·쓰기를 각각 3회 이상 반복하고, 수학은 1:1 TOMA로 오답과 같은 유형을 다시 냅니다. 서술형·계산 실수처럼 새는 점수를 줄입니다.'],
+        ['02 · Accuracy','감점 지점 줄이기','영어는 문법·쓰기를 각각 3회 이상 반복하고, 수학은 1:1 약점 관리로 오답과 같은 유형을 다시 냅니다. 서술형·계산 실수처럼 새는 점수를 줄입니다.'],
         ['03 · Depth','심화까지 직강','Gordi(김규태)·곽미화 대표원장이 직접 가르치므로, 이해가 빠진 단원은 넘기지 않으면서 심화 문항까지 같은 시간에 다룹니다.']
       ]
     },
     '균형 실전형': {
       tagline:'빈틈만 채우면 점수가 오르는 타입',
-      desc:'질문과 진도, 관리와 자기주도 사이에서 균형을 잡습니다. 한쪽으로 치우치지 않아 어디서든 무난히 따라가지만, 그만큼 시험에서 새는 지점도 고르게 남습니다. 6명 반과 수학 1:1 TOMA는 이 학생에게 과한 관리가 아니라 빈틈을 정확히 메우는 도구입니다.',
+      desc:'질문과 진도, 관리와 자기주도 사이에서 균형을 잡습니다. 한쪽으로 치우치지 않아 어디서든 무난히 따라가지만, 그만큼 시험에서 새는 지점도 고르게 남습니다. 6명 반과 수학 1:1 약점 관리는 이 학생에게 과한 관리가 아니라 빈틈을 정확히 메우는 도구입니다.',
       base:84, style:'균형 · 원팀 맞춤형',
       points:[
         ['01 · Diagnose','약한 과목부터','영어는 NELT, 수학은 매쓰홀릭 진단으로 단원과 유형을 눈으로 확인하고 시작합니다. 감이 아니라 데이터로 우선순위를 정합니다.'],
         ['02 · Fill','새는 곳만 집중','6명 반이라 모든 단원을 다시 하지 않습니다. 평가에서 드러난 빈틈만 골라 반복하고, 아는 단원은 진도를 당깁니다.'],
-        ['03 · Exam','내신 2주 전 집중 대비','평소에는 자기주도로, 내신 2주 전에는 초·중 수준별 점검과 고등부 학교·학년별 분반(서답형 대비 포함)으로. 시기에 따라 쓰는 방식이 달라집니다.']
+        ['03 · Exam','내신 2주 전 집중 대비','평소에는 자기주도로, 내신 2주 전에는 중등 학교별 점검과 고등부 학교·학년별 분반(서답형 대비 포함)으로. 시기에 따라 쓰는 방식이 달라집니다.']
       ]
     },
     '자기주도 심화·오답정밀형': {
       tagline:'진도는 스스로, 감점은 정밀하게',
-      desc:'수업은 판서와 진도가 또렷할 때 집중이 잘 되는 편입니다. 다만 상위권에서 갈리는 것은 진도가 아니라 감점입니다. 판서를 따라가는 시간은 그대로 두고 질문과 1:1 확인만 골라 받는 방식이 통하며, 영어 고등 서술형·어법과 수학 1:1 TOMA의 오답 유사 재출제로 새는 점수를 막을 때 최상위권이 굳습니다.',
+      desc:'수업은 판서와 진도가 또렷할 때 집중이 잘 되는 편입니다. 다만 상위권에서 갈리는 것은 진도가 아니라 감점입니다. 판서를 따라가는 시간은 그대로 두고 질문과 1:1 확인만 골라 받는 방식이 통하며, 영어 고등 서술형·어법과 수학 1:1 약점 관리의 오답 유사 재출제로 새는 점수를 막을 때 최상위권이 굳습니다.',
       base:80, style:'자기주도 · 심화·오답 정밀형',
       points:[
         ['01 · Keep','진도는 그대로','이미 굴러가는 진도는 다시 가르치지 않습니다. 수업은 판서를 따라가는 자리보다 질문과 확인에 씁니다.'],
-        ['02 · Seal','감점 봉합','영어 서술형·어법, 수학 실수 유형처럼 등급을 가르는 감점을 1:1 TOMA와 오답 유사 재출제로 막습니다.'],
+        ['02 · Seal','감점 봉합','영어 서술형·어법, 수학 실수 유형처럼 등급을 가르는 감점을 1:1 약점 관리와 오답 유사 재출제로 막습니다.'],
         ['03 · Ceiling','상위권 굳히기','6명 심화반에서 고난도 문항을 대표원장 직강으로 다룹니다. 혼자 풀던 문제를 설명하게 하며 빈틈을 드러냅니다.']
       ]
     },
@@ -624,22 +632,22 @@ gtag('config', 'G-9LDPXEM4QT');
         ['수업 방식','매 수업 단어테스트와 1:1 구두테스트로 시작해, 주간 문법·쓰기 평가 → 월간 통합평가 → 교재 마무리 평가까지 5단계로 확인합니다.'],
         ['반복','문법과 쓰기를 각각 3회 이상 반복하고, 모든 평가는 <b>60점 미만이면 통과할 때까지 재시험</b>합니다.'],
         ['담당','<b>Gordi(김규태) 대표원장</b> — 초5~고등 영어, 문법·쓰기와 고등 내신 서술형 직강. <b>차주연 선생님</b> — 화·목, 초·중등 독해·듣기 전담.'],
-        ['반 편성','초등·중등은 레벨테스트 기반 수준별 반 편성 · 고등부는 내신 기간 학교·학년별 분반.']
+        ['반 편성','중등은 평소 수준별 반으로 수업하고, 내신 기간에는 학교별로 나누어 대비합니다. 고등부는 내신 기간 학교·학년별 분반.']
       ],
       note:'입학 시 NELT(NE능률) 진단, 이후 6개월마다 재응시해 다음 구간을 정합니다. 매 수업 후 수업 내용과 결과를 카톡으로 보내 드립니다.'
     },
     math: {
-      kicker:'Mathematics · 1:1 TOMA',
-      name:'수학 · 1:1 TOMA 약점 관리',
+      kicker:'Mathematics · 1:1 약점 관리',
+      name:'수학 · 1:1 약점 관리',
       tags:['정원 6명','오답 유사 재출제','단원평가·기출진단','매쓰홀릭 진단'],
       lead:'매 수업과 테스트에서 드러난 약점을 학생별로 기록하고, 오답관리에서 끝내지 않고 오답과 같은 유형의 문제를 다시 출제해 스스로 풀어낼 때까지 반복합니다.',
       rows:[
         ['수업 방식','수업·테스트에서 약점을 기록하고, 부족한 단원은 다음 단원으로 넘어가지 않습니다. 단원평가와 기출진단평가지로 확인합니다.'],
         ['담당','<b>곽미화 대표원장</b> — 초5~고등 수학, 금요일 고등 개별진도. <b>정대원 선생님</b> — 월·수 고등 전담(한국과학영재학교·KAIST 물리학과). <b>박이슬 선생님</b> — 월·수·금 초·중등 개념·내신.'],
         ['진단','매쓰홀릭(MATHOLIC) 수준별·진도별 진단 테스트로 입학 진단을 하고, 단원별 약점을 데이터로 남깁니다.'],
-        ['반 편성','초등·중등은 레벨테스트 기반 수준별 반 편성 · 고등부는 내신 기간 학교·학년별 분반.']
+        ['반 편성','중등은 평소 수준별 반으로 수업하고, 내신 기간에는 학교별로 나누어 대비합니다. 고등부는 내신 기간 학교·학년별 분반.']
       ],
-      note:'1:1 TOMA는 수학 수업에만 적용합니다. 영어에는 쓰지 않습니다.'
+      note:'1:1 약점 관리는 수학 수업에만 적용합니다. 영어에는 쓰지 않습니다.'
     }
   };
 
@@ -898,7 +906,7 @@ gtag('config', 'G-9LDPXEM4QT');
     var subjectLabel = SUBJECTS[state.subject] || '';
     var fit = fitScore(type, s);
     var keys = state.subject === 'both' ? ['eng','math'] : [state.subject];
-    var trackText = state.subject === 'both' ? '영어 GW-6 · 수학 1:1 TOMA' : (state.subject === 'eng' ? '영어 GW-6' : '수학 1:1 TOMA');
+    var trackText = state.subject === 'both' ? '영어 GW-6 · 수학 1:1 약점 관리' : (state.subject === 'eng' ? '영어 GW-6' : '수학 1:1 약점 관리');
 
     $('typeName').innerHTML = typeName.replace(/형$/, '<em>형</em>');
     $('typeTagline').textContent = type.tagline;
@@ -1127,7 +1135,7 @@ gtag('config', 'G-9LDPXEM4QT');
     var verdict = bigType
       ? '세 축 모두 대형 판서·자기주도 쪽에 가깝습니다. 대형 강의나 인강이 더 편할 수 있으며, 더퍼스트 6명 반을 모든 학생에게 권하지 않습니다. 내신 직전이나 약점 단원처럼 확인이 필요한 구간만 6명 반에서 채우는 방법이 있습니다.'
       : '세 축 중 ' + matchedCount + '개가 더퍼스트 6명 소수 정예 구조와 맞습니다. '
-        + (r.fit >= 88 ? '지금의 확인·점검·반복 구조가 성향과 거의 같아, 6명 반·5단계 재시험·수학 1:1 TOMA가 그대로 성적이 되는 유형입니다.'
+        + (r.fit >= 88 ? '지금의 확인·점검·반복 구조가 성향과 거의 같아, 6명 반·5단계 재시험·수학 1:1 약점 관리가 그대로 성적이 되는 유형입니다.'
         : (r.fit >= 75 ? '핵심 구조가 성향과 맞습니다. 6명 반과 매 수업 확인, 반복 구조를 기본으로 가져가되 필요한 구간만 강도를 조절하는 편이 좋습니다.'
         : '필요한 구간만 골라 쓰는 편이 낫습니다. 과한 관리는 부담이 될 수 있으니 확인이 필요한 영역을 정해 6명 반에서 채웁니다.'));
 
@@ -1169,7 +1177,7 @@ gtag('config', 'G-9LDPXEM4QT');
     var examText = gradeKey === 'g1'
       ? '초5·초6 구간은 중등으로 올라가기 전 어휘와 연산의 빈틈을 메우는 시기입니다. 레벨테스트 기반 수준별 반 편성으로 현재 수준에 맞춰 시작하고, 내신 기간에는 학교 진도에 맞춘 범위 정리를 병행합니다.'
       : gradeKey === 'g2'
-      ? '중1·중2는 내신이 시작되는 구간입니다. 레벨테스트 기반 수준별 반 편성으로 운영하며, 내신 기간에는 학교별 시험 범위에 맞춰 어법·연산 실수 같은 감점 지점을 먼저 정리합니다.'
+      ? '중1·중2는 내신이 시작되는 구간입니다. 중등은 평소 수준별 반으로 수업하고, 내신 기간에는 학교별로 나누어 대비합니다. 내신 기간에는 학교별 시험 범위에 맞춰 어법·연산 실수 같은 감점 지점을 먼저 정리합니다.'
       : gradeKey === 'g3'
       ? '중3·예비고1은 고교 진입 전 마지막 정리 구간입니다. 고1 첫 시험 범위(공통수학1·대수, 영어 어법·제목·순서)를 겨울에 미리 만나 두고, 고등부 내신 기간에는 학교·학년별 분반으로 시험 범위를 다시 정리합니다.'
       : '고1~고3은 내신 기간에 학교·학년별 분반(정원 6명)으로 시험 범위를 다시 정리합니다. 고등 내신 서술형과 서답형, 고난도 문항을 학교 출제 경향에 맞춰 대비하며, 내신 2주 전 시험 계획을 학원이 함께 잡습니다.';
@@ -1180,7 +1188,7 @@ gtag('config', 'G-9LDPXEM4QT');
       + '</div>';
 
     html += '<section class="ap-sec ap-sec--newpage">'
-      + '<div class="ap-h"><span>04</span>추천 수업 트랙 세부 처방 — GW-6 · 1:1 TOMA(수학) · 내신</div>'
+      + '<div class="ap-h"><span>04</span>추천 수업 트랙 세부 처방 — GW-6 · 1:1 약점 관리(수학) · 내신</div>'
       + (r.concern && CONCERN_NOTE[r.concern] ? '<p class="ap-verdict"><b>지금 고민</b> — ' + CONCERN_NOTE[r.concern] + '</p>' : '')
       + '<p class="ap-verdict"><b>' + r.gradeLabel + '</b> — ' + GRADE_NOTE[gradeKey] + '</p>'
       + tr
@@ -1338,14 +1346,14 @@ gtag('config', 'G-9LDPXEM4QT');
     var cv = document.createElement('canvas');
     cv.width = W; cv.height = H;
     var ctx = cv.getContext('2d');
-    ctx.fillStyle = '#0c1a33';
+    ctx.fillStyle = '#141414';
     ctx.fillRect(0, 0, W, H);
 
-    ctx.strokeStyle = 'rgba(201,162,90,.55)';
+    ctx.strokeStyle = 'rgba(243,112,33,.55)';
     ctx.lineWidth = 3;
     ctx.strokeRect(48, 48, W - 96, H - 96);
 
-    ctx.fillStyle = '#c9a25a';
+    ctx.fillStyle = '#F37021';
     ctx.font = '600 30px "Cormorant Garamond", Georgia, serif';
     ctx.fillText('THE FIRST · SONGDO', 92, 160);
 
@@ -1353,7 +1361,7 @@ gtag('config', 'G-9LDPXEM4QT');
     ctx.font = '400 26px "Noto Sans KR", sans-serif';
     ctx.fillText('내 성향으로 찾는 더퍼스트 학원·수업', 92, 208);
 
-    ctx.fillStyle = '#e6d3a8';
+    ctx.fillStyle = '#FFB98C';
     ctx.font = '600 28px "Noto Sans KR", sans-serif';
     ctx.fillText('나의 유형', 92, 372);
 
@@ -1366,10 +1374,10 @@ gtag('config', 'G-9LDPXEM4QT');
     }
     ctx.fillText(r.type || '', 92, 470);
 
-    ctx.fillStyle = '#c9a25a';
+    ctx.fillStyle = '#F37021';
     ctx.fillRect(92, 520, 120, 4);
 
-    ctx.fillStyle = '#e6d3a8';
+    ctx.fillStyle = '#FFB98C';
     ctx.font = '400 38px "Noto Sans KR", sans-serif';
     ctx.fillText((TYPES[r.type] || {}).tagline || '', 92, 600);
 
@@ -1380,7 +1388,7 @@ gtag('config', 'G-9LDPXEM4QT');
     ctx.fillStyle = 'rgba(255,255,255,.06)';
     ctx.fillRect(92, 880, W - 184, 250);
 
-    ctx.fillStyle = '#c9a25a';
+    ctx.fillStyle = '#F37021';
     ctx.font = '600 26px "Noto Sans KR", sans-serif';
     ctx.fillText('더퍼스트 적합도', 124, 936);
 
@@ -1396,7 +1404,7 @@ gtag('config', 'G-9LDPXEM4QT');
     ctx.font = '300 24px "Noto Sans KR", sans-serif';
     ctx.fillText('성향 3축 · 소수 정예 6명 · 대표원장 직강', 124, 1100);
 
-    ctx.fillStyle = '#c9a25a';
+    ctx.fillStyle = '#F37021';
     ctx.font = '600 28px "Noto Sans KR", sans-serif';
     ctx.fillText('thefirstacademy.kr/fit', 92, 1220);
 
@@ -1459,5 +1467,6 @@ gtag('config', 'G-9LDPXEM4QT');
   }
 })();
 </script>
+<script src="../assets/nav-drop-20261227.js"></script>
 </body>
 </html>

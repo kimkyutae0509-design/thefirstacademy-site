@@ -6,10 +6,14 @@
 'use strict';
 
 var VERSION = 'thefirst-v1.0.0';
-var CACHE = 'thefirst-static-v2.30';
+var CACHE = 'thefirst-static-v2.31';
 
 var PRECACHE = [
   '/',
+  '/about/',
+  '/analysis/',
+  '/news/',
+  '/results/',
   '/winter/',
   '/schools/',
   '/matching/',
@@ -21,6 +25,8 @@ var PRECACHE = [
   '/assets/fit-20261213.css',
   '/assets/report-20261217.css',
   '/assets/hits-20261217.css',
+  '/assets/v2-20261227.css',
+  '/assets/preview-20261227.css',
   '/assets/logo-thefirst.png',
   '/assets/logo-touch-180.png',
   '/assets/icon-192.png',
@@ -77,7 +83,7 @@ function networkFirst(request) {
     }).then(function (fallback) {
       if (fallback) return fallback;
       return new Response(
-        '<!DOCTYPE html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>더퍼스트영어수학학원</title><body style="margin:0;font-family:sans-serif;background:#0c1a33;color:#fff;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;padding:24px"><div><p style="letter-spacing:.2em;font-size:12px;color:#c9a25a">THE FIRST</p><h1 style="font-size:20px;line-height:1.6">지금은 연결이 원활하지 않습니다.</h1><p style="font-size:14px;color:#c9d0dd">전화 <a style="color:#e6d3a8" href="tel:032-710-0870">032-710-0870</a>으로 문의해 주세요.</p></div></body></html>',
+        '<!DOCTYPE html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>더퍼스트영어수학학원</title><body style="margin:0;font-family:sans-serif;background:#141414;color:#fff;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;padding:24px"><div><p style="letter-spacing:.2em;font-size:12px;color:#F37021">THE FIRST</p><h1 style="font-size:20px;line-height:1.6">지금은 연결이 원활하지 않습니다.</h1><p style="font-size:14px;color:#c9d0dd">전화 <a style="color:#FFB98C" href="tel:032-710-0870">032-710-0870</a>으로 문의해 주세요.</p></div></body></html>',
         { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
       );
     });

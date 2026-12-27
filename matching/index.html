@@ -12,7 +12,7 @@ gtag('config', 'G-9LDPXEM4QT');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=yes">
-<meta name="theme-color" content="#0c1a33">
+<meta name="theme-color" content="#141414">
 
 <title>내 성향으로 찾는 송도 고교 매칭 테스트 | 더퍼스트영어수학학원</title>
 <meta name="description" content="3분 14문항으로 학습 성향을 확인하고 송도·연수 12개 고교와 2027년 개교 예정 2개교까지 비교합니다. 경쟁 자극·자기주도·내신/탐구·통학 4축으로 1~3순위 학교와 보완점을 제시합니다. 학교알리미 공개 지표 기준, 개인정보 입력 없음.">
@@ -55,6 +55,7 @@ gtag('config', 'G-9LDPXEM4QT');
 <link rel="stylesheet" href="../assets/pages-20261213.css">
 <link rel="stylesheet" href="../assets/matching-20261213.css">
 <link rel="stylesheet" href="../assets/report-20261217.css">
+<link rel="stylesheet" href="../assets/preview-20261227.css">
 
 <script type="application/ld+json">
 {
@@ -110,21 +111,26 @@ gtag('config', 'G-9LDPXEM4QT');
     <a class="brand" href="/" aria-label="더퍼스트영어수학학원 홈으로">
       <img class="brand__mark" src="../assets/logo-thefirst.png" width="256" height="218" alt="" aria-hidden="true">
       <span class="brand__text">
-        <span class="brand__en">THE FIRST</span>
+        <span class="brand__en"><b class="brand__the">THE</b> <b class="brand__first">FIRST</b></span>
         <span class="brand__ko">더퍼스트영어수학학원</span>
       </span>
     </a>
 
     <nav class="nav" aria-label="주요 메뉴">
-      <a href="/winter/">겨울특강</a>
-      <a href="/schools/">학교별 안내</a>
-      <a href="/matching/" class="is-active">고교 매칭</a>
-      <a href="/fit/">학원 매칭</a>
-      <a href="/major/">과목·학과 맵</a>
-      <a href="/#program">수업 프로그램</a>
-      <a href="/roadmap/">진학 로드맵</a>
-      <a href="/#faculty">강사진</a>
-      <a href="/#contact">상담 문의</a>
+      <a href="/about/">학원 소개</a>
+      <a href="/#method">수업</a>
+      <a href="/analysis/">시험 분석</a>
+      <div class="nav-drop">
+        <button type="button" class="nav-drop__btn is-active" aria-expanded="false" aria-haspopup="true" aria-controls="navDropMenu">무료 진단<i aria-hidden="true">▾</i></button>
+        <div class="nav-drop__menu" id="navDropMenu"><div>
+          <a href="/matching/">고교 매칭 테스트</a>
+          <a href="/fit/">학원·수업 매칭</a>
+          <a href="/major/">과목·학과 맵</a>
+          <a href="/roadmap/">진학 로드맵</a>
+        </div></div>
+      </div>
+      <a href="/news/">소식</a>
+      <a href="/#contact">상담 신청</a>
     </nav>
 
     <div class="header__cta">
@@ -143,19 +149,20 @@ gtag('config', 'G-9LDPXEM4QT');
 <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="메뉴">
   <p class="drawer__eyebrow">THE FIRST · SONGDO</p>
   <nav aria-label="모바일 메뉴">
-    <a href="/winter/">겨울특강<i>W</i></a>
-    <a href="/schools/">학교별 안내<i>S</i></a>
-    <a href="/matching/">고교 매칭<i>M</i></a>
-    <a href="/fit/">학원 매칭<i>F</i></a>
-    <a href="/major/">과목·학과 맵<i>J</i></a>
-    <a href="/#about">학원 소개<i>I</i></a>
-    <a href="/#program">수업 프로그램<i>II</i></a>
-    <a href="/roadmap/">진학 로드맵<i>III</i></a>
-    <a href="/#reels">릴스·블로그<i>IV</i></a>
-    <a href="/#faculty">강사진<i>V</i></a>
-    <a href="/#rules">학습 원칙<i>VI</i></a>
-    <a href="/#faq">자주 묻는 질문<i>VII</i></a>
-    <a href="/#contact">상담 문의<i>VIII</i></a>
+    <a href="/about/">학원 소개<i>I</i></a>
+    <a href="/#method">수업<i>II</i></a>
+    <a href="/analysis/">시험 분석<i>III</i></a>
+    <div class="drawer-group">
+      <p class="drawer-group__t">무료 진단<i>IV</i></p>
+      <div class="drawer-group__links">
+        <a href="/matching/">고교 매칭 테스트</a>
+        <a href="/fit/">학원·수업 매칭</a>
+        <a href="/major/">과목·학과 맵</a>
+        <a href="/roadmap/">진학 로드맵</a>
+      </div>
+    </div>
+    <a href="/news/">소식<i>V</i></a>
+    <a href="/#contact">상담 신청<i>VI</i></a>
   </nav>
   <div class="drawer__actions">
     <a class="btn btn--gold" href="tel:032-710-0870">전화 상담 032-710-0870</a>
@@ -189,6 +196,7 @@ gtag('config', 'G-9LDPXEM4QT');
           <a class="btn btn--gold" href="#test" id="heroStart">테스트 시작하기</a>
           <a class="btn btn--ghost" href="#schools">학교 데이터 먼저 보기</a>
         </div>
+        <p class="phero__note"><strong>용어 안내</strong> · GW-6: 문법과 쓰기를 각 3회 이상 반복하는 더퍼스트 영어 수업 · NELT: NE능률의 영어 진단 평가 · 매쓰홀릭: 수학 수준별·진도별 진단 테스트 · TOMA: 매월 치르는 전국 단위 수학경시</p>
         <p class="phero__note"><strong>참고용 성향 테스트</strong> · 결과는 학교 선택과 지원을 대신하지 않습니다. 학교 정보는 학교알리미 공개 지표(확인일 2026-12-13) 기준입니다.</p>
       </div>
 
@@ -426,7 +434,7 @@ gtag('config', 'G-9LDPXEM4QT');
       <div>
         <div class="footer__brand">
           <img src="../assets/logo-thefirst.png" width="256" height="218" alt="" aria-hidden="true">
-          <span class="brand__en" style="color:var(--gold)">THE FIRST</span>
+          <span class="brand__en"><b class="brand__the">THE</b> <b class="brand__first">FIRST</b></span>
         </div>
         <p class="footer__name">더퍼스트영어수학학원</p>
         <p class="footer__meta">
@@ -1184,9 +1192,9 @@ gtag('config', 'G-9LDPXEM4QT');
       : '강점을 유지하면서 서술형·어법 정확도를 끌어올립니다. GW-6 5단계 확인과 60점 미만 재시험으로 빈틈을 막습니다.';
     cp.push('<b>영어 준비</b> — ' + engTxt);
 
-    var mathTxt = r.level.math === 'low' ? '1:1 TOMA로 단원별 약점을 기록하고 오답 유사문제를 다시 냅니다. 공통수학1 뼈대부터 잡습니다.'
+    var mathTxt = r.level.math === 'low' ? '1:1 약점 관리로 단원별 약점을 기록하고 오답 유사문제를 다시 냅니다. 공통수학1 뼈대부터 잡습니다.'
       : r.level.math === 'mid' ? '기출진단평가지로 단원 구멍을 확인하고 오답 유사문제로 같은 유형을 반복합니다.'
-      : '심화 문항 비중을 올리고 1:1 TOMA 기록으로 실수 유형까지 관리합니다.';
+      : '심화 문항 비중을 올리고 1:1 약점 관리 기록으로 실수 유형까지 관리합니다.';
     cp.push('<b>수학 준비</b> — ' + mathTxt);
 
     var trackTxt = r.level.track === 'science' ? '자연·공학 진로 기준으로 공통수학1·대수 진도를 함께 봅니다.'
@@ -1331,15 +1339,15 @@ gtag('config', 'G-9LDPXEM4QT');
     var cv = document.createElement('canvas');
     cv.width = W; cv.height = H;
     var ctx = cv.getContext('2d');
-    ctx.fillStyle = '#0c1a33';
+    ctx.fillStyle = '#141414';
     ctx.fillRect(0, 0, W, H);
 
     // 테두리
-    ctx.strokeStyle = 'rgba(201,162,90,.55)';
+    ctx.strokeStyle = 'rgba(243,112,33,.55)';
     ctx.lineWidth = 3;
     ctx.strokeRect(48, 48, W - 96, H - 96);
 
-    ctx.fillStyle = '#c9a25a';
+    ctx.fillStyle = '#F37021';
     ctx.font = '600 30px "Cormorant Garamond", Georgia, serif';
     ctx.fillText('THE FIRST · SONGDO', 92, 160);
 
@@ -1347,7 +1355,7 @@ gtag('config', 'G-9LDPXEM4QT');
     ctx.font = '400 26px "Noto Sans KR", sans-serif';
     ctx.fillText('내 성향으로 찾는 송도 고교 매칭', 92, 208);
 
-    ctx.fillStyle = '#e6d3a8';
+    ctx.fillStyle = '#FFB98C';
     ctx.font = '600 28px "Noto Sans KR", sans-serif';
     ctx.fillText('나의 유형', 92, 380);
 
@@ -1356,10 +1364,10 @@ gtag('config', 'G-9LDPXEM4QT');
     ctx.fillText(r.type || '', 92, 490);
 
     // 골드 라인
-    ctx.fillStyle = '#c9a25a';
+    ctx.fillStyle = '#F37021';
     ctx.fillRect(92, 540, 120, 4);
 
-    ctx.fillStyle = '#e6d3a8';
+    ctx.fillStyle = '#FFB98C';
     ctx.font = '400 36px "Noto Sans KR", sans-serif';
     var tagline = (TYPES[r.type] || {}).tagline || '';
     ctx.fillText(tagline, 92, 620);
@@ -1371,7 +1379,7 @@ gtag('config', 'G-9LDPXEM4QT');
     ctx.fillStyle = 'rgba(255,255,255,.06)';
     ctx.fillRect(92, 900, W - 184, 210);
 
-    ctx.fillStyle = '#c9a25a';
+    ctx.fillStyle = '#F37021';
     ctx.font = '600 26px "Noto Sans KR", sans-serif';
     ctx.fillText('1순위 매칭', 124, 960);
 
@@ -1383,7 +1391,7 @@ gtag('config', 'G-9LDPXEM4QT');
     ctx.font = '300 26px "Noto Sans KR", sans-serif';
     ctx.fillText('성향 4축 · 학교알리미 공개 지표 기준', 124, 1078);
 
-    ctx.fillStyle = '#c9a25a';
+    ctx.fillStyle = '#F37021';
     ctx.font = '600 28px "Noto Sans KR", sans-serif';
     ctx.fillText('thefirstacademy.kr/matching', 92, 1220);
 
@@ -1506,5 +1514,6 @@ gtag('config', 'G-9LDPXEM4QT');
 
 })();
 </script>
+<script src="../assets/nav-drop-20261227.js"></script>
 </body>
 </html>

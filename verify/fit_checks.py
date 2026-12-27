@@ -32,7 +32,7 @@ print("  TOMA 등장 문맥:", len(re.findall(r"TOMA", fa)), "회")
 
 print("=== 필수 요소 ===")
 for needle in ["032-710-0870", "booking.naver.com/booking/13/bizes/1482868",
-               "정원 6명", "GW-6", "1:1 TOMA", "차주연", "박이슬", "정대원", "곽미화", "고디",
+               "정원 6명", "GW-6", "1:1 약점 관리", "차주연", "박이슬", "정대원", "곽미화", "고디",
                "60점 미만", "닥터플러스몰", "주말반", "thefirstacademy.kr/fit"]:
     print(f"  {needle}: {fa.count(needle)}")
 

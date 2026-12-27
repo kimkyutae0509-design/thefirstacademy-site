@@ -4,7 +4,7 @@
    - 테스트 UI 컴포넌트(.mtest·.mopt·.mtype 등)는 /matching/과 같은
      matching-20261213.css 를 그대로 쓰고, 이 파일은 /fit/에서만
      필요한 부분(적합도·추천 트랙·3가지 포인트)을 덧붙입니다.
-   네이비 #0c1a33 / 골드 #c9a25a / 페이퍼 #fbfaf7
+   네이비 #141414 / 골드 #F37021 / 페이퍼 #FFFFFF
    장식용 그라데이션·세로 장식선 없이 선과 여백으로만 구성
    ========================================================= */
 
@@ -20,7 +20,7 @@
 .ffit__top{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px}
 .ffit__kicker{font-family:var(--latin);font-size:12.5px;letter-spacing:.2em;color:var(--gold-deep);font-weight:600}
 .ffit__title{font-family:var(--serif);font-size:clamp(20px,2.1vw,25px);font-weight:700;letter-spacing:-.03em;color:var(--navy)}
-.ffit__style{margin-left:auto;font-size:13px;font-weight:600;color:var(--navy);border:1px solid var(--line-strong);border-radius:2px;padding:5px 11px;background:#fbfaf7}
+.ffit__style{margin-left:auto;font-size:13px;font-weight:600;color:var(--navy);border:1px solid var(--line-strong);border-radius:2px;padding:5px 11px;background:#FFFFFF}
 .ffit__meter{margin-top:20px}
 .ffit__meterline{height:8px;background:var(--sand);border:1px solid var(--line);position:relative}
 .ffit__meterbar{position:absolute;inset:0 auto 0 0;width:0;background:var(--navy);transition:width .6s var(--ease)}
@@ -55,7 +55,7 @@
 
 /* ---------- 3가지 포인트 ---------- */
 .fpoints{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:20px}
-.fpoint{background:#fbfaf7;padding:22px 22px 24px}
+.fpoint{background:#FFFFFF;padding:22px 22px 24px}
 .fpoint span{display:block;font-family:var(--latin);font-size:12px;letter-spacing:.18em;color:var(--gold-deep);font-weight:600;margin-bottom:9px}
 .fpoint b{display:block;font-size:14.5px;font-weight:700;color:var(--navy);letter-spacing:-.02em;margin-bottom:7px}
 .fpoint p{font-size:13px;line-height:1.85;color:var(--ink-soft);font-weight:300}
