@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- Google Analytics 4 (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9LDPXEM4QT"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-9LDPXEM4QT');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=yes">
+<meta name="theme-color" content="#141414">
+<title>Talk in VOCA 단어 학습 | 더퍼스트영어수학학원</title>
+<meta name="description" content="더퍼스트영어수학학원 어휘 교재 Talk in VOCA(토킨 보카) 1~6권 단어 학습 페이지. 15 DAY × 40단어(전 6권 3,600단어)의 단어 목록·암기 카드·객관식 퀴즈·철자 테스트를 교재 QR코드로 바로 열 수 있습니다.">
+<meta name="author" content="더퍼스트영어수학학원">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://thefirstacademy.kr/voca/">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+<link rel="apple-touch-icon" href="/assets/logo-touch-180.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="더퍼스트영어수학학원">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="Talk in VOCA 단어 학습 | 더퍼스트영어수학학원">
+<meta property="og:description" content="15 DAY × 40단어 · 전 6권 3,600단어. 단어 목록·암기 카드·객관식 퀴즈·철자 테스트를 QR코드로 바로 열어요.">
+<meta property="og:url" content="https://thefirstacademy.kr/voca/">
+<meta property="og:image" content="https://thefirstacademy.kr/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="voca.css?v=20261227">
+</head>
+<body>
+<a class="skip" href="#app">본문 바로가기</a>
+
+<header class="topbar">
+  <div class="topbar__in">
+    <a class="brand" href="./" data-home aria-label="Talk in VOCA 단어 학습 홈">
+      <span class="brand__en"><b>THE</b> <i>FIRST</i></span>
+      <span class="brand__book">Talk in VOCA</span>
+    </a>
+    <a class="topbar__link" href="/">학원 홈페이지</a>
+  </div>
+</header>
+
+<main id="app" class="app" aria-live="off">
+  <noscript><p class="noscript">Talk in VOCA 단어 학습은 자바스크립트가 필요합니다. 브라우저에서 자바스크립트를 켜고 다시 열어 주세요.</p></noscript>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="voca.js?v=20261227"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('/sw.js').catch(function(){});
+  });
+}
+</script>
+</body>
+</html>
