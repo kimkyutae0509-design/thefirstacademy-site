@@ -91,6 +91,12 @@ ol,ul{padding:0;list-style:none}
   display:inline-block;font-size:11.5px;font-weight:800;color:var(--orange-deep);
   margin-right:4px;letter-spacing:0;vertical-align:.5px;
 }
+/* 영영풀이 앞 품사 배지 (v3 · 책 p.1 범례 표기 ⓝⓥⓐⓐⓓ[전][접][대][조][감][관]) */
+.defpos{
+  display:inline-block;font-family:var(--sans);font-size:.84em;font-weight:700;line-height:1;
+  color:var(--orange-deep);margin-right:5px;letter-spacing:0;vertical-align:.5px;white-space:nowrap;
+}
+.deftext{letter-spacing:0}
 .prog{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:8px 0 14px}
 .prog i{display:block;height:100%;background:var(--orange);border-radius:3px;transition:width .25s}
 

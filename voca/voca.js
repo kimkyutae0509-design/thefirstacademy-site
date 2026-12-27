@@ -94,7 +94,7 @@
     if (volCache[v]) return volCache[v];
     volCache[v] = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = 'data/vol' + v + '.js?v=20261227';
+      s.src = 'data/vol' + v + '.js?v=20261228';
       s.async = true;
       s.onload = function () { (window.VOCA && window.VOCA[v]) ? resolve(window.VOCA[v]) : reject(new Error('no data')); };
       s.onerror = function () { reject(new Error('load failed')); };
@@ -108,7 +108,7 @@
     return {
       v: v, i: i, g: i + 1, d: Math.floor(i / 40) + 1, n: (i % 40) + 1,
       pc: pad2(pi + 1), page: pi + 2, s: (i % 10) + 1,
-      w: r[0], ipa: r[1], ko: r[2], ks: r[3], m: r[4], defn: r[5], ex: r[6],
+      w: r[0], ipa: r[1], ko: r[2], ks: r[3], m: r[4], defn: r[5], ex: r[6], defPos: r[7] || '',
       key: v + '-' + (i + 1)
     };
   }
@@ -234,6 +234,10 @@
     }).join('<span class="dot" aria-hidden="true">·</span>');
   }
   function meanText(w) { return w.m.map(function (x) { return x[1]; }).join(' / '); }
+  function defHTML(w) {
+    var p = w.defPos ? '<span class="defpos">' + esc(w.defPos) + '</span>' : '';
+    return p + '<span class="deftext">' + esc(w.defn) + '</span>';
+  }
   function shuffle(a) {
     a = a.slice();
     for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
@@ -415,7 +419,7 @@
       '</div>' +
       '<div class="wc__body">' +
         '<p class="wc__mean">' + meanHTML(w) + '</p>' +
-        '<p class="wc__def">' + esc(w.defn) + '</p>' +
+        '<p class="wc__def">' + defHTML(w) + '</p>' +
         '<div class="wc__ex"><p class="ex-en">' + esc(ex[0]) + '</p><p class="ex-ko">' + esc(ex[1]) + '</p></div>' +
         '<button type="button" class="peek" data-peek="' + w.key + '">이 단어 뜻 보기</button>' +
       '</div>' +
@@ -521,7 +525,7 @@
         '<span class="flip__wb">' + esc(w.w) + '</span>' +
         '<span class="flip__phon">' + phonHTML(w) + '</span>' +
         '<span class="flip__mean">' + meanHTML(w) + '</span>' +
-        '<span class="flip__def">' + esc(w.defn) + '</span>' +
+        '<span class="flip__def">' + defHTML(w) + '</span>' +
         '<span class="flip__ex"><span class="ex-en">' + esc(ex[0]) + '</span><span class="ex-ko">' + esc(ex[1]) + '</span></span>' +
       '</span>' +
     '</div>' +
@@ -807,7 +811,7 @@
       '<div class="qcard">' +
         '<p class="qno">' + w.v + '권 · DAY ' + pad2(w.d) + ' · ' + pad2(w.n) + '번</p>' +
         '<p class="qmean">' + meanOptionHTML(w) + '</p>' +
-        '<p class="qdef">' + esc(w.defn) + '</p>' +
+        '<p class="qdef">' + defHTML(w) + '</p>' +
         '<p class="hint' + (answered && P.revealed ? ' is-reveal' : '') + '" id="spHint" aria-label="첫 글자 힌트">' + esc(hintText(w.w, answered && P.revealed)) + '</p>' +
         '<button type="button" class="spk spk--lg" data-say="' + w.key + '" aria-label="' + esc(w.w) + ' 발음 듣기">' + SPK + '</button>' +
       '</div>' +
