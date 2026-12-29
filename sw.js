@@ -6,7 +6,7 @@
 'use strict';
 
 var VERSION = 'thefirst-v1.0.0';
-var CACHE = 'thefirst-static-v2.35';
+var CACHE = 'thefirst-static-v2.36';
 
 var PRECACHE = [
   '/',
@@ -28,6 +28,7 @@ var PRECACHE = [
   '/assets/hits-20261217.css',
   '/assets/v2-20261227.css',
   '/assets/preview-20261227.css',
+  '/assets/ticker-20261230.css',
   '/assets/logo-thefirst.png',
   '/assets/logo-touch-180.png',
   '/assets/icon-192.png',

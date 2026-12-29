@@ -171,9 +171,29 @@ gtag('config', 'G-9LDPXEM4QT');
 </style></noscript>
 <link rel="stylesheet" href="assets/v2-20261227.css">
 <link rel="stylesheet" href="assets/preview-20261227.css">
+<link rel="stylesheet" href="assets/ticker-20261230.css">
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
+
+<!-- ==================== 상단 롤링 안내 (방학 일정) ==================== -->
+<div class="ticker" id="scheduleTicker" role="region" aria-label="방학 일정 안내">
+  <span class="ticker__label">방학 안내</span>
+  <div class="ticker__viewport">
+    <div class="ticker__track">
+      <ul class="ticker__group">
+        <li class="ticker__item">학원 방학 <b>12/29(화)~12/31(목)</b> · 신정 휴원 <b>1/1(금)~1/2(토)</b></li>
+        <li class="ticker__item"><b>1/4(월)</b> 정상 수업 재개 · 겨울특강 시작</li>
+        <li class="ticker__item">상담 문의 <a href="tel:032-710-0870">032-710-0870</a></li>
+      </ul>
+      <ul class="ticker__group" aria-hidden="true">
+        <li class="ticker__item">학원 방학 <b>12/29(화)~12/31(목)</b> · 신정 휴원 <b>1/1(금)~1/2(토)</b></li>
+        <li class="ticker__item"><b>1/4(월)</b> 정상 수업 재개 · 겨울특강 시작</li>
+        <li class="ticker__item">상담 문의 <span class="ticker__tel">032-710-0870</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
 
 <!-- ==================== 헤더 (메뉴 6개) ==================== -->
 <header class="header" id="siteHeader">
@@ -938,6 +958,8 @@ gtag('config', 'G-9LDPXEM4QT');
     var h = headerEl ? (headerEl.offsetHeight || 0) : 0;
     var v = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--header-h'), 10);
     if (v > 0) h = v;
+    var t = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--ticker-h'), 10);
+    if (t > 0) h += t;
     return h + 12;
   }
   function scrollToHashTarget(target){
