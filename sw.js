@@ -6,7 +6,7 @@
 'use strict';
 
 var VERSION = 'thefirst-v1.0.0';
-var CACHE = 'thefirst-static-v2.39';
+var CACHE = 'thefirst-static-v2.40';
 
 var PRECACHE = [
   '/',
@@ -117,6 +117,8 @@ self.addEventListener('fetch', function (event) {
   try { url = new URL(request.url); } catch (e) { return; }
   if (url.origin !== self.location.origin) return;
   if (url.pathname.indexOf('/admin/') === 0) return;
+  /* 영상(.mp4)은 서비스워커가 가로채지 않는다 — iOS Safari·Android Chrome의 Range 스트리밍을 그대로 서버에서 받도록 */
+  if (/\.(mp4|m4v|webm|mov)$/i.test(url.pathname)) return;
   if (request.headers.get('range')) return;
 
   if (request.mode === 'navigate') {

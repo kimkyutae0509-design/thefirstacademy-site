@@ -442,6 +442,35 @@ window.LEARN_CATALOG = (function () {
     }
   };
 
+  /* ---------- Talk in Grammar BOOK 1 · 실제 영상 강의 20편 (MP4) ---------- */
+  var B1_VIDEO_DIR = '/learn/media/grammar-b1/';
+  /* ffprobe 실측 길이(초) — 플레이리스트 안내용 */
+  var B1_VIDEO_SEC = { 1: 77, 2: 79, 3: 83, 4: 82, 5: 95, 6: 71, 7: 75, 8: 73, 9: 75, 10: 88, 11: 78, 12: 84, 13: 83, 14: 85, 15: 85, 16: 75, 17: 93, 18: 71, 19: 75, 20: 91 };
+
+  function b1Video(n) {
+    n = +n;
+    if (!(n >= 1 && n <= 20)) return null;
+    var u = grammarUnit('B1', n);
+    if (!u) return null;
+    var no = n < 10 ? '0' + n : '' + n;
+    return {
+      unit: n, no: no, key: 'grammar:B1:' + no, title: u.title, sub: u.sub, sec: B1_VIDEO_SEC[n] || 0,
+      src: B1_VIDEO_DIR + 'u' + no + '.mp4', poster: B1_VIDEO_DIR + 'p' + no + '.jpg'
+    };
+  }
+  function b1Videos() {
+    var out = [];
+    for (var i = 1; i <= 20; i++) { var v = b1Video(i); if (v) out.push(v); }
+    return out;
+  }
+  /* 단위과제(unitKey)에 연결된 실제 영상 — Grammar B1 20유닛 + Writing B1 U01 참고 영상 */
+  function videoInfo(key) {
+    var p = String(key).split(':');
+    if (p[0] === 'grammar' && p[1] === 'B1') return b1Video(p[2]);
+    if (p[0] === 'writing' && p[1] === 'b1u01') { var v = b1Video(1); if (v) { v.ref = true; return v; } }
+    return null;
+  }
+
   /* ---------- helpers ---------- */
   function vocaUnitKey(vol, day) { return 'voca:' + vol + ':' + day; }
   function grammarUnitKey(book, n) { return 'grammar:' + book + ':' + (n < 10 ? '0' + n : '' + n); }
@@ -518,6 +547,7 @@ window.LEARN_CATALOG = (function () {
     LISTENING: { u01: LISTENING_U01 },
     IDIOMS: { p1: IDIOMS_P1 },
     STORYBOARDS: STORYBOARDS,
-    helpers: { vocaUnitKey: vocaUnitKey, grammarUnitKey: grammarUnitKey, grammarUnit: grammarUnit, unitTitle: unitTitle, storyboard: storyboard }
+    B1_VIDEOS: b1Videos(),
+    helpers: { vocaUnitKey: vocaUnitKey, grammarUnitKey: grammarUnitKey, grammarUnit: grammarUnit, unitTitle: unitTitle, storyboard: storyboard, b1Video: b1Video, b1Videos: b1Videos, videoInfo: videoInfo }
   };
 })();

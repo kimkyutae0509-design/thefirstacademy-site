@@ -170,7 +170,7 @@
       meta: { version: 1, updatedAt: Date.now() },
       classes: classes, students: students, assignments: assignments,
       submissions: [], wrongNotes: [], streakLogs: [],
-      drafts: {}, settings: { teacherPin: '0870', cutoff: 60 }
+      drafts: {}, videoWatch: {}, settings: { teacherPin: '0870', cutoff: 60 }
     };
 
     // 임시로 db에 연결해 sub()가 push할 수 있게
@@ -264,6 +264,7 @@
     d.wrongNotes = d.wrongNotes || [];
     d.streakLogs = d.streakLogs || [];
     d.drafts = d.drafts || {};
+    d.videoWatch = d.videoWatch || {};
     d.settings = d.settings || {};
     if (!d.settings.teacherPin) d.settings.teacherPin = '0870';
     if (!d.settings.cutoff) d.settings.cutoff = 60;
@@ -892,9 +893,101 @@
     if (!ui.videoSeen[a.id]) ui.videoSeen[a.id] = {};
     return ui.videoSeen[a.id];
   }
+  function fmtVidDur(sec) {
+    sec = Math.round(sec || 0);
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  /* Talk in Grammar BOOK 1 실제 영상 시청 기록 — 학생별 { '01': timestamp } */
+  function videoWatchMap() {
+    var s = currentStudent();
+    var sid = s ? s.id : '_preview';
+    if (!db.videoWatch) db.videoWatch = {};
+    if (!db.videoWatch[sid]) db.videoWatch[sid] = {};
+    return db.videoWatch[sid];
+  }
+  function vlist() { return CAT.B1_VIDEOS || H.b1Videos(); }
+  function myVideoNo(a) {
+    var p = String(a.unitKey).split(':');
+    if (p[0] === 'grammar' && p[1] === 'B1') return p[2];
+    if (p[0] === 'writing' && p[1] === 'b1u01') return '01';
+    return '';
+  }
+  function vidUnitFor(a) {
+    if (ui.videoUnit && ui.videoUnit[a.id] != null) return ui.videoUnit[a.id];
+    var mine = myVideoNo(a);
+    return mine ? +mine : null;
+  }
+  function glistHtml(curUnit) {
+    var watch = videoWatchMap();
+    return vlist().map(function (v) {
+      var on = v.unit === curUnit, seen = !!watch[v.no];
+      return '<button type="button" class="gitem' + (on ? ' is-on' : '') + (seen ? ' is-seen' : '') + '" data-act="gvid-pick" data-u="' + v.unit + '" title="UNIT ' + v.no + ' ' + esc(v.title) + ' · ' + fmtVidDur(v.sec) + '"' + (on ? ' aria-current="true"' : '') + '>' +
+        '<span class="gitem-no">' + v.no + '</span><span class="gitem-t">' + esc(v.title) + '</span>' +
+        '<span class="gitem-badge" aria-label="' + (seen ? '시청 완료' : '미시청') + '">' + (seen ? '✓' : '') + '</span></button>';
+    }).join('');
+  }
+  function summaryNotesHtml(sb) {
+    var h = '<div class="vnotes"><div class="vnotes-h"><h3>핵심 3줄 정리</h3><span>영상보다 한 걸음 더 — 장면별 브리핑을 소리로 다시 들으며 정리하세요</span></div><ol>';
+    sb.chapters.forEach(function (c, i) {
+      h += '<li><span class="vn-no">' + (i + 1) + '</span><div class="vn-body">' +
+        '<div class="vn-top"><span class="vn-tag">' + esc(c.label) + '</span><span class="vn-time">' + esc(c.t) + '</span>' +
+        '<button type="button" class="linkbtn vn-tts" data-act="tts-chapter" data-i="' + i + '">브리핑 듣기</button></div>' +
+        '<b class="vn-title">' + esc(c.title) + '</b>' +
+        '<p class="vn-text">' + esc(c.text) + '</p>' +
+        (c.en ? '<p class="vn-en">“' + esc(c.en) + '”</p>' : '') +
+        '</div></li>';
+    });
+    h += '</ol></div>';
+    return h;
+  }
   function htmlVideo(a, p) {
     var sb = H.storyboard(a.unitKey);
     var seen = getSeenMap(a);
+    var vi = H.videoInfo(a.unitKey);
+    var unit = vi ? vidUnitFor(a) : null;
+    if (vi && (!unit || !H.b1Video(unit))) unit = vi.unit;
+    var h = '';
+
+    /* ---- 실제 영상이 연결된 단원 (Talk in Grammar B1 20유닛 + Writing B1 U01 참고 영상) ---- */
+    if (vi && unit) {
+      var v = H.b1Video(unit);
+      var watch = videoWatchMap();
+      var watched = !!watch[v.no];
+      var mine = v.no === myVideoNo(a);
+      var mineNo = myVideoNo(a);
+      var seenTotal = vlist().filter(function (x) { return !!watch[x.no]; }).length;
+      if (!Object.keys(seen).length) seen[0] = true;
+      h += '<div class="video-layout">';
+      h += '<div class="vstage">' +
+        '<div class="vstage-top"><span class="stage-tag">' + (vi.ref && mine ? '참고 영상 · ' : '') + 'Talk in Grammar BOOK 1 · UNIT ' + v.no + '</span>' +
+        '<span class="vstage-chip' + (watched ? ' is-on' : '') + '">' + (watched ? '✓ 시청 완료' : '영상 강의') + '</span></div>' +
+        '<div class="vplayer"><video id="b1Video" controls playsinline preload="metadata" poster="' + esc(v.poster) + '" src="' + esc(v.src) + '" data-unit="' + v.no + '"' + (mine ? ' data-mine="1"' : '') + '></video></div>' +
+        '<div class="vplayer-meta"><div class="vplayer-t"><b>UNIT ' + v.no + ' · ' + esc(v.title) + '</b><span>' + esc(v.sub) + ' · ' + fmtVidDur(v.sec) + '</span></div>' +
+        (p.video
+          ? '<button type="button" class="btn btn--orange btn--sm" data-act="goto-step" data-step="cards">다음 : 단어 카드 →</button>'
+          : (mine
+            ? '<button type="button" class="btn btn--orange btn--sm" data-act="video-complete">시청 완료 처리</button>'
+            : '<button type="button" class="btn btn--sm" data-act="gvid-watch" data-u="' + v.no + '">시청 완료 표시</button>')) +
+        '</div>' +
+        (!mine
+          ? '<p class="vstage-alt">지금은 숙제 단원(UNIT ' + esc(mineNo) + ')이 아닌 <b>UNIT ' + v.no + ' · ' + esc(v.title) + '</b> 영상을 보는 중입니다. 숙제 완료 처리는 내 단원 영상에서 해 주세요. <button type="button" class="linkbtn" data-act="gvid-pick" data-u="' + (+mineNo) + '">UNIT ' + esc(mineNo) + '로 돌아가기</button></p>'
+          : '') +
+        '</div>';
+      h += '<div class="video-side">' +
+        '<h3>토킨그래머 BOOK 1 · 20강 전체 보기 <span class="glist-count">시청 ' + seenTotal + ' / ' + vlist().length + '</span></h3>' +
+        '<div class="glist" role="group" aria-label="토킨그래머 BOOK 1 20강 목록">' + glistHtml(v.unit) + '</div>' +
+        '<div class="note-box"><b>학습 TIP</b><p>영상을 끝까지 보면 자동으로 <b>시청 완료</b>로 표시됩니다. 오른쪽이 아닌 아래 <b>핵심 3줄 정리</b>에서 장면별 브리핑을 소리로 다시 들으며 복습하세요.</p></div>' +
+        '</div></div>';
+      h += summaryNotesHtml(sb);
+      h += '<div class="keytake"><h3>BOARD POINT</h3><ul>' + sb.board.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>' +
+        '<blockquote>“' + esc(sb.oneLine) + '”<small>' + esc(sb.oneLineKo || '') + '</small></blockquote>' +
+        '<p class="signature">' + esc(sb.signature) + '</p></div>';
+      h += '<div class="complete-row"><p>' + (p.video ? '완료됨 — 1지문 1영상 단계를 마쳤습니다.' : (mine ? 'UNIT ' + v.no + ' 영상을 끝까지 보면 자동으로 완료 처리됩니다. (하단 <b>시청 완료 처리</b> 버튼으로도 가능)' : '숙제 단원은 UNIT ' + esc(mineNo) + '입니다.')) + '</p></div>';
+      return h;
+    }
+
+    /* ---- 준비 중인 단원: 3장면 스토리보드 + 음성 브리핑 ---- */
     if (!Object.keys(seen).length) seen[0] = true;
     if (!ui.videoCurrent) ui.videoCurrent = {};
     var cur = ui.videoCurrent[a.id] != null ? ui.videoCurrent[a.id] : 0;
@@ -902,7 +995,7 @@
     seen[cur] = true;
     var ch = sb.chapters[cur];
     var seenCount = Object.keys(seen).length;
-    var h = '<div class="video-layout">';
+    h = '<div class="video-layout">';
     h += '<div class="stage">' +
       '<div class="stage-top"><span class="stage-tag">' + esc(sb.kicker) + '</span><span class="stage-time">' + esc(ch.t) + '</span></div>' +
       '<div class="stage-body">' +
@@ -924,7 +1017,7 @@
         return '<button type="button" class="ch-item' + (i === cur ? ' is-on' : '') + (seen[i] ? ' seen' : '') + '" data-act="video-chapter" data-i="' + i + '">' +
           '<span class="ch-no">' + (i + 1) + '</span><span class="ch-t"><b>' + esc(c.label) + '</b><span>' + esc(c.t) + '</span></span></button>';
       }).join('') + '</div>' +
-      '<div class="note-box"><b>제작 안내</b><p>실제 촬영 영상(고디 원장님 목소리·캐릭터 MP4)은 편집 중입니다. 지금은 완성된 장면 스토리보드와 음성 브리핑으로 학습하며, 영상이 준비되면 이 화면에서 바로 재생됩니다.</p></div>' +
+      '<div class="note-box"><b>제작 안내</b><p>이 단원의 실제 촬영 영상(고디 원장님 목소리·캐릭터 MP4)은 편집 중입니다. 지금은 완성된 장면 스토리보드와 음성 브리핑으로 학습하며, 영상이 준비되면 이 화면에서 바로 재생됩니다.</p></div>' +
       '</div>';
     h += '</div>';
     h += '<div class="keytake"><h3>BOARD POINT</h3><ul>' + sb.board.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>' +
@@ -2423,8 +2516,27 @@
       var s = currentStudent(); var a = pickActiveAssignment(); if (!a) return;
       var p = getSub(s.id, a.id, true);
       if (!p.video) { p.video = true; addXp(s.id, 20); saveDb(); }
+      var vno = myVideoNo(a);
+      if (vno) { var wm = videoWatchMap(); if (!wm[vno]) { wm[vno] = Date.now(); saveDb(); } }
       rerenderKeepScroll();
       toast('1지문 1영상 단계 완료! 다음은 단어 카드입니다.');
+    },
+    'gvid-pick': function (el) {
+      var a = pickActiveAssignment(); if (!a) return;
+      stopSpeech();
+      var u = +el.dataset.u;
+      if (!ui.videoUnit) ui.videoUnit = {};
+      ui.videoUnit[a.id] = u;
+      rerenderKeepScroll();
+    },
+    'gvid-watch': function (el) {
+      var a = pickActiveAssignment(); if (!a) return;
+      var v = H.b1Video(+el.dataset.u); if (!v) return;
+      var wm = videoWatchMap();
+      wm[v.no] = Date.now();
+      saveDb();
+      rerenderKeepScroll();
+      toast('UNIT ' + v.no + ' · ' + v.title + ' 시청 완료로 표시했습니다.');
     },
     'card-flip': function () { ui.cards.flipped = !ui.cards.flipped; rerenderKeepScroll(); },
     'card-speak': function (el) { speak(el.dataset.word, { lang: 'en-US', rate: 0.95 }); },
@@ -2687,6 +2799,28 @@
     });
     document.addEventListener('toggle', function (e) {
       if (e.target && e.target.classList && e.target.classList.contains('wordlist')) ui.cards.showList = e.target.open;
+    }, true);
+    /* 영상이 끝까지 재생되면(ended는 버블하지 않아 캐시처로 받는다) 시청 완료 처리 */
+    document.addEventListener('ended', function (e) {
+      var v = e.target;
+      if (!v || v.id !== 'b1Video') return;
+      var a = pickActiveAssignment(); var s = currentStudent();
+      if (!a || !s) return;
+      var no = v.getAttribute('data-unit');
+      var info = H.b1Video(+no); if (!info) return;
+      var wm = videoWatchMap();
+      var first = !wm[no];
+      wm[no] = Date.now();
+      var done = false;
+      if (v.getAttribute('data-mine') === '1') {
+        var p = getSub(s.id, a.id, true);
+        if (!p.video) { p.video = true; addXp(s.id, 20); done = true; }
+      }
+      saveDb();
+      rerenderKeepScroll();
+      if (done) toast('UNIT ' + no + ' · ' + info.title + ' 영상 시청 완료! 1지문 1영상 단계를 마쳤습니다.');
+      else if (first) toast('UNIT ' + no + ' · ' + info.title + ' 영상을 다 봤어요. 시청 완료로 표시했습니다.');
+      else if (v.getAttribute('data-mine') === '1') toast('UNIT ' + no + ' · ' + info.title + ' 시청 완료!');
     }, true);
     $('#btnLogout').addEventListener('click', logout);
     $('#btnRole').addEventListener('click', roleSwitch);
