@@ -964,11 +964,11 @@
         '<span class="vstage-chip' + (watched ? ' is-on' : '') + '">' + (watched ? '✓ 시청 완료' : '영상 강의') + '</span></div>' +
         '<div class="vplayer"><video id="b1Video" controls playsinline preload="metadata" poster="' + esc(v.poster) + '" src="' + esc(v.src) + '" data-unit="' + v.no + '"' + (mine ? ' data-mine="1"' : '') + '></video></div>' +
         '<div class="vplayer-meta"><div class="vplayer-t"><b>UNIT ' + v.no + ' · ' + esc(v.title) + '</b><span>' + esc(v.sub) + ' · ' + fmtVidDur(v.sec) + '</span></div>' +
-        (p.video
-          ? '<button type="button" class="btn btn--orange btn--sm" data-act="goto-step" data-step="cards">다음 : 단어 카드 →</button>'
-          : (mine
-            ? '<button type="button" class="btn btn--orange btn--sm" data-act="video-complete">시청 완료 처리</button>'
-            : '<button type="button" class="btn btn--sm" data-act="gvid-watch" data-u="' + v.no + '">시청 완료 표시</button>')) +
+        (!mine
+          ? '<button type="button" class="btn btn--sm" data-act="gvid-watch" data-u="' + v.no + '">시청 완료 표시</button>'
+          : (p.video
+            ? '<button type="button" class="btn btn--orange btn--sm" data-act="goto-step" data-step="cards">다음 : 단어 카드 →</button>'
+            : '<button type="button" class="btn btn--orange btn--sm" data-act="video-complete">시청 완료 처리</button>')) +
         '</div>' +
         (!mine
           ? '<p class="vstage-alt">지금은 숙제 단원(UNIT ' + esc(mineNo) + ')이 아닌 <b>UNIT ' + v.no + ' · ' + esc(v.title) + '</b> 영상을 보는 중입니다. 숙제 완료 처리는 내 단원 영상에서 해 주세요. <button type="button" class="linkbtn" data-act="gvid-pick" data-u="' + (+mineNo) + '">UNIT ' + esc(mineNo) + '로 돌아가기</button></p>'
