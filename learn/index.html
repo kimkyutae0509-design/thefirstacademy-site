@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#141414">
+<title>THE FIRST 통합 학습관 | 더퍼스트영어수학학원</title>
+<meta name="description" content="더퍼스트영어수학학원 재원생 전용 통합 학습관 — Talk in VOCA·Grammar·Reading·Writing·Listening·Idioms 6대 시리즈 5단계 마스터리 루프.">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+<link rel="apple-touch-icon" href="/assets/logo-touch-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@600;700;900&display=swap">
+<link rel="stylesheet" href="learn.css?v=20261230">
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<!-- ===== 상단 바 (로그인 후 표시) ===== -->
+<header class="topbar" id="topbar" hidden>
+  <div class="topbar__in">
+    <button type="button" class="brand" id="brandHome" aria-label="통합 학습관 홈으로">
+      <span class="brand__en"><b>THE</b> <i>FIRST</i></span>
+      <span class="brand__kr">통합 학습관</span>
+    </button>
+
+    <div class="topbar__right">
+      <span class="who" id="whoChip"></span>
+      <label class="preview-pick" id="previewPick" hidden>
+        <span class="sr-only">학생 화면 미리보기</span>
+        <select id="previewStudent" aria-label="학생 화면 미리보기"></select>
+      </label>
+      <button type="button" class="tbtn tbtn--accent" id="btnRole" title="학생·원장님 화면을 바로 오갑니다">원장님 화면</button>
+      <button type="button" class="tbtn" id="btnTheme" aria-label="다크 모드 전환">다크</button>
+      <a class="tlink" href="/">학원 홈페이지</a>
+      <button type="button" class="tbtn" id="btnLogout">로그아웃</button>
+    </div>
+  </div>
+  <nav class="subnav" id="subnav" aria-label="학습관 메뉴" hidden></nav>
+</header>
+
+<main id="main">
+  <!-- ===== 로그인 화면 ===== -->
+  <section id="screenLogin" class="login" aria-label="입장">
+    <div class="login__card">
+      <div class="login__brand">
+        <div class="login__brandtop">
+          <span class="login__en"><b>THE</b> <i>FIRST</i></span>
+          <span class="login__badge">재원생 전용</span>
+        </div>
+        <h1 class="login__title">통합 학습관</h1>
+        <p class="login__slogan">교육은 사람이다!</p>
+        <p class="login__lead">때로는 감독처럼, 때로는 배우처럼 —<br>보는 학생들의 시선을 사로잡는 영어.</p>
+        <ul class="login__series" aria-label="Talk in 6대 시리즈">
+          <li><b>VOCA</b><span>3,600단어</span></li>
+          <li><b>Grammar</b><span>80유닛</span></li>
+          <li><b>Reading</b><span>1지문 1영상</span></li>
+          <li><b>Writing</b><span>영작 워크북</span></li>
+          <li><b>Listening</b><span>4단계 듣기</span></li>
+          <li><b>Idioms 100</b><span>실전 숙어</span></li>
+        </ul>
+        <p class="login__foot">소수정예 정원 6명 · 초5~고3 · 더퍼스트영어수학학원</p>
+      </div>
+
+      <div class="login__panel">
+        <div class="login__tabs" role="tablist" aria-label="입장 유형">
+          <button type="button" class="login__tab is-on" id="tabStu" role="tab" aria-selected="true" data-act="login-tab" data-tab="student">학생 입장</button>
+          <button type="button" class="login__tab" id="tabTea" role="tab" aria-selected="false" data-act="login-tab" data-tab="teacher">원장님·선생님 입장</button>
+        </div>
+
+        <div id="loginStuPane">
+          <p class="login__h">이름을 고르고 4자리 PIN을 입력하세요</p>
+          <div class="pickgrid" id="loginStudents" role="group" aria-label="재원생 선택"></div>
+          <label class="field">
+            <span class="field__l">이름</span>
+            <input type="text" id="loginName" list="loginNames" autocomplete="off" placeholder="재원생 이름" maxlength="20">
+            <datalist id="loginNames"></datalist>
+          </label>
+          <label class="field">
+            <span class="field__l">PIN (4자리)</span>
+            <input type="password" id="loginPin" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="••••">
+          </label>
+          <p class="login__err" id="loginErr" role="alert" hidden></p>
+          <button type="button" class="btn btn--orange btn--full" id="btnLoginStu" data-act="login-student">학생으로 입장</button>
+          <p class="login__hint">체험용 데모 · 학생 PIN <b>1234</b> · 원장님 PIN <b>0870</b> (입장 후 설정에서 변경)</p>
+        </div>
+
+        <div id="loginTeaPane" hidden>
+          <p class="login__h">원장님·선생님 콘솔 — 출제·진도·학부모 리포트</p>
+          <label class="field">
+            <span class="field__l">관리 PIN</span>
+            <input type="password" id="loginTpin" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••">
+          </label>
+          <p class="login__err" id="loginTerr" role="alert" hidden></p>
+          <button type="button" class="btn btn--ink btn--full" id="btnLoginTea" data-act="login-teacher">원장님·선생님으로 입장</button>
+          <p class="login__hint">데모 관리 PIN <b>0870</b></p>
+        </div>
+
+        <p class="login__notice">이 학습관은 재원생 전용입니다. 학습 기록은 이 기기(로컬 모드)에 저장되며, Supabase 키를 연결하면 여러 기기에서 자동 동기화됩니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 앱 화면 ===== -->
+  <section id="screenApp" class="app" hidden aria-live="off"></section>
+</main>
+
+<!-- 모달 -->
+<div class="modal" id="modalRoot" hidden>
+  <div class="modal__back" data-act="modal-close"></div>
+  <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal__head">
+      <h2 class="modal__title" id="modalTitle"></h2>
+      <button type="button" class="modal__x" data-act="modal-close" aria-label="닫기">×</button>
+    </div>
+    <div class="modal__body" id="modalBody"></div>
+    <div class="modal__foot" id="modalFoot"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div id="printSheet" aria-hidden="true"></div>
+
+<script src="data/catalog.js?v=20261230"></script>
+<script src="supabase-config.js?v=20261230"></script>
+<script src="learn.js?v=20261230"></script>
+</body>
+</html>
