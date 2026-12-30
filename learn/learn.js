@@ -625,6 +625,7 @@
     ui.activeAssignmentId = null;
     ui.quiz = null; ui.wrongQuiz = null;
     render();
+    window.scrollTo(0, 0);
     toast(s.name + ' 학생, 환영합니다.');
   }
   function loginTeacher(pin) {
@@ -633,6 +634,7 @@
     saveSession();
     ui.teacherTab = 'dashboard';
     render();
+    window.scrollTo(0, 0);
     toast('원장님 콘솔에 입장했습니다.');
   }
   function setLoginErr(msg, teacher) {
